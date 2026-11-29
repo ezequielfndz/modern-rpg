@@ -11,8 +11,9 @@ Cada fase termina con algo publicado y funcionando. Fuente: [diseño](superpower
 - [x] README, roadmap y notas de decisión
 
 ## Fase 1: esqueleto y estilo (en curso)
-- [ ] Next.js, Tailwind, shadcn, Vitest y CI
-- [ ] Identidad visual y layout con tema oscuro
+- [x] Next.js, Tailwind, Vitest y CI (shadcn se inicia antes de la Tarea 6)
+- [x] Identidad visual elegida (Grimorio, nombre Modern RPG)
+- [ ] Layout y portada con tema oscuro y claro
 - [ ] Primer deploy en Vercel
 
 ## Fase 2: juegos y panel de administración
