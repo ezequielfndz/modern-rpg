@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { AuthButton } from "@/components/auth/auth-button";
 import { ThemeToggle } from "./theme-toggle";
 
 // Se agregan enlaces a medida que existen las páginas (Juegos llega en la Tarea 7).
@@ -32,7 +34,10 @@ export function Header() {
               </ul>
             </nav>
           )}
-          {/* Tarea 4: aquí va el botón de sesión */}
+          {/* La sesión se lee al momento de la petición, por eso va dentro de Suspense. */}
+          <Suspense fallback={<div className="h-10 w-32" aria-hidden="true" />}>
+            <AuthButton />
+          </Suspense>
           <ThemeToggle />
         </div>
       </div>

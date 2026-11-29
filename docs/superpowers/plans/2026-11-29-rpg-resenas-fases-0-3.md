@@ -18,7 +18,7 @@
 - Login solo con GitHub y Google. Sin email y contraseña en esta etapa.
 - Una sola reseña por usuario y juego.
 - Sin comentarios en estas fases.
-- Versiones reales (generadas por `create-next-app`): Next.js 16.4.6 con `cacheComponents` y `partialPrefetching` activados, React 19.3, Tailwind 4.3.3. Esta versión difiere de lo que conocía quien escribió el plan. Antes de las Tareas 2, 4, 6, 7 y 9, leer la guía correspondiente en `node_modules/next/dist/docs/` (ver `AGENTS.md`). En particular: el archivo que refresca la sesión, planeado como `middleware.ts`, puede llamarse `proxy.ts`, y leer cookies o sesión en los componentes puede exigir límites de Suspense.
+- Versiones reales (generadas por `create-next-app`): Next.js 16.4.6 con `cacheComponents` y `partialPrefetching` activados, React 19.3, Tailwind 4.3.3. Esta versión difiere de lo que conocía quien escribió el plan. Antes de las Tareas 2, 4, 6, 7 y 9, leer la guía correspondiente en `node_modules/next/dist/docs/` (ver `AGENTS.md`). Confirmado en la documentación oficial (ver `docs/decisiones/0005-autenticacion.md`): el archivo que refresca la sesión es `src/proxy.ts` (antes `middleware.ts`), la clave pública de Supabase se llama `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, y todo lo que lee cookies o sesión debe ir dentro de un `<Suspense>`.
 - Ningún dato de ejemplo se presenta como real: los marca `is_placeholder = true` y se muestran con la etiqueta "Ejemplo".
 - Ningún contenido de terceros con derechos: las portadas las sube Ezequiel desde el panel.
 - Accesibilidad básica: navegación por teclado, contraste, `alt` en imágenes.
@@ -41,7 +41,7 @@ Entradas que el spec no menciona y que tienen que funcionar bien (cada una tiene
 supabase/migrations/        esquema, RLS, storage (SQL)
 supabase/tests/             pruebas pgTAP de políticas
 supabase/seed.sql           datos de ejemplo (is_placeholder = true)
-src/lib/supabase/           client.ts, server.ts, middleware.ts
+src/lib/supabase/           client.ts, server.ts, proxy.ts (updateSession)
 src/lib/auth/session.ts     getCurrentUser, requireAdmin
 src/lib/games/              schema.ts (validación, slug), actions.ts
 src/lib/reviews/            schema.ts, rating.ts, actions.ts
@@ -49,7 +49,7 @@ src/app/                    layout, portada, /login, /auth/callback
 src/app/juegos/             listado y detalle público
 src/app/admin/juegos/       panel CRUD
 src/components/             ui/ (shadcn), layout y piezas propias
-middleware.ts               refresca la sesión
+src/proxy.ts                 refresca la sesión (en Next 16 se llama proxy)
 e2e/                        humo con Playwright
 docs/                       README, ROADMAP, decisiones, specs, plans
 ```
@@ -84,7 +84,7 @@ docs/                       README, ROADMAP, decisiones, specs, plans
 - [ ] **Paso 2:** escribir `smoke.test.ts` con el test `"el entorno de tests funciona"` que afirma `1 + 1 === 2`; correr `npm test` y ver que falla porque Vitest no está configurado.
 - [ ] **Paso 3:** instalar y configurar Vitest (entorno `node`, alias `@` a `src`) y el script `test`; correr `npm test`; debe pasar.
 - [ ] **Paso 4:** agregar el script `typecheck` (`tsc --noEmit`) y el workflow de CI que corre `lint`, `typecheck`, `test` y `build` en cada push.
-- [ ] **Paso 5:** crear `.env.example` con `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y completar la sección "Cómo correrlo" del README.
+- [ ] **Paso 5:** crear `.env.example` con `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y completar la sección "Cómo correrlo" del README.
 - [ ] **Paso 6:** correr los cuatro scripts; todos deben pasar. Commit: `chore: esqueleto Next.js con CI y Vitest`.
 
 ### Tarea 2: Identidad visual, layout y primer deploy (fase 1)
@@ -121,7 +121,7 @@ docs/                       README, ROADMAP, decisiones, specs, plans
 ### Tarea 4: Clientes de Supabase y acceso con GitHub y Google
 
 **Archivos:**
-- Crear: `src/lib/supabase/client.ts`, `server.ts`, `middleware.ts`, `src/lib/auth/session.ts`, `middleware.ts`, `src/app/login/page.tsx`, `src/app/auth/callback/route.ts`
+- Crear: `src/lib/supabase/client.ts`, `server.ts`, `proxy.ts`, `src/proxy.ts`, `src/lib/auth/session.ts`, `src/lib/auth/next-path.ts`, `src/lib/auth/actions.ts`, `src/components/auth/`, `src/app/login/page.tsx`, `src/app/auth/callback/route.ts`
 - Test: `src/lib/auth/session.test.ts`
 
 **Interfaces:**
@@ -132,7 +132,7 @@ docs/                       README, ROADMAP, decisiones, specs, plans
 - [ ] **Paso 2:** escribir `session.test.ts` con los tests `"requireAdmin redirige a /login sin sesión"`, `"requireAdmin devuelve 404 para un usuario normal"` y `"requireAdmin devuelve el usuario si es admin"`, con el cliente de Supabase simulado; verlos fallar.
 - [ ] **Paso 3:** implementar `getCurrentUser` y `requireAdmin` en `session.ts`.
 - [ ] **Paso 4:** correr los tests; deben pasar.
-- [ ] **Paso 5:** implementar los clientes, el `middleware.ts` que refresca la sesión, la página `/login` con los dos botones y la ruta `/auth/callback` que vuelve a la página de origen (parámetro `next` validado para aceptar solo rutas internas).
+- [ ] **Paso 5:** implementar los clientes, el `proxy.ts` que refresca la sesión, la página `/login` con los dos botones y la ruta `/auth/callback` que vuelve a la página de origen (parámetro `next` validado para aceptar solo rutas internas).
 - [ ] **Paso 6:** probar a mano el login con ambos proveedores y el cierre de sesión; mostrar el estado de sesión en `Header`. Commit: `feat(auth): login con GitHub y Google`.
 
 ### Tarea 5: Lógica pura de juegos (validación, slug, promedio)

@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { signOut } from "@/lib/auth/actions";
+import { getCurrentUser } from "@/lib/auth/session";
+
+// Botón de sesión de la cabecera. Lee la sesión, así que se usa dentro de un <Suspense>.
+export async function AuthButton() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    return (
+      <Link
+        href="/login"
+        className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        Iniciar sesión
+      </Link>
+    );
+  }
+
+  return (
+    <form action={signOut}>
+      <button
+        type="submit"
+        className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        Cerrar sesión
+      </button>
+    </form>
+  );
+}
