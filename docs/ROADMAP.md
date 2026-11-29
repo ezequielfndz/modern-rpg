@@ -2,15 +2,15 @@
 
 Cada fase termina con algo publicado y funcionando. Fuente: [diseño](superpowers/specs/2026-11-29-rpg-resenas-design.md), sección 8.
 
-## Fase 0: base y documentación (en curso)
+## Fase 0: base y documentación (hecha)
 - [x] Diseño aprobado
 - [x] Plan de construcción de las fases 0 a 3
-- [ ] Repositorio en GitHub
-- [ ] Proyecto en Supabase
-- [ ] Proyecto en Vercel
+- [x] Repositorio en GitHub
+- [x] Proyecto en Supabase
+- [x] Proyecto en Vercel
 - [x] README, roadmap y notas de decisión
 
-## Fase 1: esqueleto y estilo
+## Fase 1: esqueleto y estilo (en curso)
 - [ ] Next.js, Tailwind, shadcn, Vitest y CI
 - [ ] Identidad visual y layout con tema oscuro
 - [ ] Primer deploy en Vercel

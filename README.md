@@ -16,7 +16,7 @@ Es también una pieza de portafolio: muestra un frontend cuidado, base de datos 
 
 ## Cómo correrlo
 
-Requisitos: Node 20 o superior. Docker Desktop hará falta desde la fase 2 (base de datos local).
+Requisitos: Node 24 LTS o superior (Vite 8 pide al menos 20.19 o 22.12). Docker Desktop hará falta desde la fase 2 (base de datos local).
 
 ```bash
 npm install

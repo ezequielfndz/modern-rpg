@@ -18,6 +18,7 @@
 - Login solo con GitHub y Google. Sin email y contraseña en esta etapa.
 - Una sola reseña por usuario y juego.
 - Sin comentarios en estas fases.
+- Versiones reales (generadas por `create-next-app`): Next.js 16.4.6 con `cacheComponents` y `partialPrefetching` activados, React 19.3, Tailwind 4.3.3. Esta versión difiere de lo que conocía quien escribió el plan. Antes de las Tareas 2, 4, 6, 7 y 9, leer la guía correspondiente en `node_modules/next/dist/docs/` (ver `AGENTS.md`). En particular: el archivo que refresca la sesión, planeado como `middleware.ts`, puede llamarse `proxy.ts`, y leer cookies o sesión en los componentes puede exigir límites de Suspense.
 - Ningún dato de ejemplo se presenta como real: los marca `is_placeholder = true` y se muestran con la etiqueta "Ejemplo".
 - Ningún contenido de terceros con derechos: las portadas las sube Ezequiel desde el panel.
 - Accesibilidad básica: navegación por teclado, contraste, `alt` en imágenes.
