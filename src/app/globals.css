@@ -1,21 +1,47 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 /* El modo oscuro se controla con data-theme en <html>, no con la preferencia del sistema */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Identidad "Grimorio". Los nombres de las variables siguen la convención de shadcn/ui. */
+/* Identidad "Grimorio". Los nombres de las variables siguen la convención de shadcn/ui.
+   Las variables extra (secondary, accent, popover, destructive, input, sidebar, chart)
+   las necesitan los componentes de shadcn; salen de la misma paleta. */
 :root,
 :root[data-theme="dark"] {
   --background: #0f0d0b;
   --foreground: #efe6d2;
   --card: #1a1612;
   --card-foreground: #efe6d2;
+  --popover: #1a1612;
+  --popover-foreground: #efe6d2;
   --muted: #241d17;
   --muted-foreground: #b9ac94;
   --primary: #e0a43a;
   --primary-foreground: #1a1204;
+  --secondary: #241d17;
+  --secondary-foreground: #efe6d2;
+  --accent: #2e251c;
+  --accent-foreground: #efe6d2;
+  --destructive: #e5645a;
   --border: #3a3027;
+  --input: #3a3027;
   --ring: #e0a43a;
+  --chart-1: #e0a43a;
+  --chart-2: #c0763a;
+  --chart-3: #8f9e6a;
+  --chart-4: #6f8fa8;
+  --chart-5: #b9ac94;
+  --radius: 0.625rem;
+  --sidebar: #1a1612;
+  --sidebar-foreground: #efe6d2;
+  --sidebar-primary: #e0a43a;
+  --sidebar-primary-foreground: #1a1204;
+  --sidebar-accent: #2e251c;
+  --sidebar-accent-foreground: #efe6d2;
+  --sidebar-border: #3a3027;
+  --sidebar-ring: #e0a43a;
 }
 
 :root[data-theme="light"] {
@@ -23,12 +49,33 @@
   --foreground: #2b2116;
   --card: #fffaf0;
   --card-foreground: #2b2116;
+  --popover: #fffaf0;
+  --popover-foreground: #2b2116;
   --muted: #efe5cf;
   --muted-foreground: #5f5340;
   --primary: #8a5200;
   --primary-foreground: #fffaf0;
+  --secondary: #efe5cf;
+  --secondary-foreground: #2b2116;
+  --accent: #e6d9bb;
+  --accent-foreground: #2b2116;
+  --destructive: #b3261e;
   --border: #dccfb4;
+  --input: #dccfb4;
   --ring: #8a5200;
+  --chart-1: #8a5200;
+  --chart-2: #a85a1c;
+  --chart-3: #5f7a3a;
+  --chart-4: #3d6a8a;
+  --chart-5: #5f5340;
+  --sidebar: #fffaf0;
+  --sidebar-foreground: #2b2116;
+  --sidebar-primary: #8a5200;
+  --sidebar-primary-foreground: #fffaf0;
+  --sidebar-accent: #e6d9bb;
+  --sidebar-accent-foreground: #2b2116;
+  --sidebar-border: #dccfb4;
+  --sidebar-ring: #8a5200;
 }
 
 @theme inline {
@@ -36,14 +83,55 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
   --font-display: var(--font-cinzel);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
 
 /* Resplandor de brasa de la portada */
