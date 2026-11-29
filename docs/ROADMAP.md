@@ -10,15 +10,16 @@ Cada fase termina con algo publicado y funcionando. Fuente: [diseño](superpower
 - [x] Proyecto en Vercel
 - [x] README, roadmap y notas de decisión
 
-## Fase 1: esqueleto y estilo (en curso)
+## Fase 1: esqueleto y estilo (hecha)
 - [x] Next.js, Tailwind, Vitest y CI (shadcn se inicia antes de la Tarea 6)
 - [x] Identidad visual elegida (Grimorio, nombre Modern RPG)
-- [ ] Layout y portada con tema oscuro y claro
-- [ ] Primer deploy en Vercel
+- [x] Layout y portada con tema oscuro y claro
+- [x] Primer deploy en Vercel
 
-## Fase 2: juegos y panel de administración
-- [ ] Esquema, RLS y storage de portadas
-- [ ] Login con GitHub y Google
+## Fase 2: juegos y panel de administración (en curso)
+- [x] Esquema, RLS y storage de portadas
+- [x] Login con GitHub (Google queda para después)
+- [x] Lógica pura: slugs, validación de juegos, promedio de puntajes
 - [ ] CRUD de juegos para el admin
 - [ ] Páginas públicas de juegos
 
