@@ -1,10 +1,10 @@
-# rpg-resenas
+# modern-rpg
 
 Sitio de nicho sobre juegos RPG: reseñas de Ezequiel, reseñas y puntuaciones de la comunidad, y más adelante guías, trivias y perfiles con juegos favoritos.
 
 Es también una pieza de portafolio: muestra un frontend cuidado, base de datos con permisos reales (RLS), autenticación, un CRUD completo y documentación del proceso.
 
-> Estado: fase 0 (base y documentación). Ver el [roadmap](docs/ROADMAP.md).
+> Estado: fase 1 en curso. Ver el [roadmap](docs/ROADMAP.md).
 
 ## Stack
 
@@ -16,7 +16,23 @@ Es también una pieza de portafolio: muestra un frontend cuidado, base de datos 
 
 ## Cómo correrlo
 
-Se completa en la Tarea 1 del plan, cuando exista el proyecto de Next.js.
+Requisitos: Node 20 o superior. Docker Desktop hará falta desde la fase 2 (base de datos local).
+
+```bash
+npm install
+cp .env.example .env.local   # en PowerShell: Copy-Item .env.example .env.local
+npm run dev
+```
+
+Scripts disponibles:
+
+| Script | Qué hace |
+|---|---|
+| `npm run dev` | servidor de desarrollo |
+| `npm run build` | compilación de producción |
+| `npm run lint` | revisión de estilo con ESLint |
+| `npm run typecheck` | revisión de tipos con TypeScript |
+| `npm test` | tests con Vitest |
 
 ## Documentación
 

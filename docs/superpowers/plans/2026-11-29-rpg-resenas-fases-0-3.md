@@ -22,7 +22,7 @@
 - Ningún contenido de terceros con derechos: las portadas las sube Ezequiel desde el panel.
 - Accesibilidad básica: navegación por teclado, contraste, `alt` en imágenes.
 - Decisión del plan, a revisar: la puntuación es un entero de **1 a 10**.
-- Nombre de trabajo del repositorio: `rpg-resenas` (Ezequiel lo puede cambiar al crearlo).
+- Repositorio: `modern-rpg` (https://github.com/ezequielfndz/modern-rpg).
 
 ## Foco de revisión
 
@@ -62,7 +62,7 @@ docs/                       README, ROADMAP, decisiones, specs, plans
 - Copiar: el spec y este plan a `docs/superpowers/`
 
 **Interfaces:**
-- Produce: repositorio `rpg-resenas` en GitHub, proyecto de Supabase y proyecto de Vercel (vacío, conectado al repo).
+- Produce: repositorio `modern-rpg` en GitHub, proyecto de Supabase y proyecto de Vercel (vacío, conectado al repo).
 
 - [ ] **Paso 1 (Ezequiel):** crear el repositorio en GitHub, el proyecto en Supabase y el proyecto en Vercel; pasar a Claude solo el nombre del repo (las claves van a variables de entorno, nunca al repo).
 - [ ] **Paso 2:** crear `docs/ROADMAP.md` con las fases 0 a 7 del spec y casillas de estado; fase 0 en curso.
