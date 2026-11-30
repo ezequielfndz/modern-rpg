@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const PROXIMAMENTE = [
   {
     titulo: "Reseñas",
@@ -6,7 +8,7 @@ const PROXIMAMENTE = [
   {
     titulo: "Tu opinión",
     texto:
-      "Con una cuenta de GitHub o Google podrás reseñar y puntuar los juegos que jugaste.",
+      "Con tu cuenta de GitHub podrás reseñar y puntuar los juegos que jugaste.",
   },
   {
     titulo: "Guías y trivias",
@@ -30,6 +32,12 @@ export default function Home() {
             Reseñas honestas, guías y trivias para quienes disfrutan de un buen
             RPG, con la opinión de la comunidad.
           </p>
+          <Link
+            href="/juegos"
+            className="mt-8 inline-flex h-11 items-center rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            Ver los juegos
+          </Link>
         </div>
       </section>
 

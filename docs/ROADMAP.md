@@ -16,12 +16,12 @@ Cada fase termina con algo publicado y funcionando. Fuente: [diseño](superpower
 - [x] Layout y portada con tema oscuro y claro
 - [x] Primer deploy en Vercel
 
-## Fase 2: juegos y panel de administración (en curso)
+## Fase 2: juegos y panel de administración (hecha)
 - [x] Esquema, RLS y storage de portadas
 - [x] Login con GitHub (Google queda para después)
 - [x] Lógica pura: slugs, validación de juegos, promedio de puntajes
-- [ ] CRUD de juegos para el admin
-- [ ] Páginas públicas de juegos
+- [x] CRUD de juegos para el admin
+- [x] Páginas públicas de juegos (listado con filtros, detalle, sitemap)
 
 ## Fase 3: cuentas y reseñas de usuarios
 - [ ] Esquema y RLS de reseñas

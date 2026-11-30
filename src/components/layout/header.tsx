@@ -3,8 +3,7 @@ import { Suspense } from "react";
 import { AuthButton } from "@/components/auth/auth-button";
 import { ThemeToggle } from "./theme-toggle";
 
-// Se agregan enlaces a medida que existen las páginas (Juegos llega en la Tarea 7).
-const NAV: { href: string; label: string }[] = [];
+const NAV: { href: string; label: string }[] = [{ href: "/juegos", label: "Juegos" }];
 
 export function Header() {
   return (
