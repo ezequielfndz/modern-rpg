@@ -1,0 +1,82 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+
+// Los botones de borrar usan el router y las acciones del servidor; acá no hacen falta.
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
+vi.mock("@/lib/reviews/actions", () => ({ deleteReview: vi.fn(), saveReview: vi.fn() }));
+
+import { RatingSummary } from "./rating-summary";
+import { ReviewList } from "./review-list";
+import type { ReviewItem } from "@/lib/reviews/types";
+
+function review(over: Partial<ReviewItem>): ReviewItem {
+  return {
+    id: "r1",
+    user_id: "u1",
+    author: "Ana",
+    rating: 8,
+    body: "Una reseña normal con suficiente texto.",
+    created_at: "2026-11-30T12:00:00Z",
+    ...over,
+  };
+}
+
+describe("ReviewList", () => {
+  it("muestra HTML y script como texto, sin crear elementos", () => {
+    const evil = '<script>alert(1)</script><img src=x onerror="alert(2)">';
+    const html = renderToStaticMarkup(
+      <ReviewList reviews={[review({ body: evil, author: "<b>Mal</b>" })]} currentUserId={null} isAdmin={false} />,
+    );
+
+    expect(html).not.toContain("<script");
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain("<b>Mal");
+    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+  });
+
+  it("avisa cuando todavía no hay reseñas", () => {
+    const html = renderToStaticMarkup(<ReviewList reviews={[]} currentUserId={null} isAdmin={false} />);
+    expect(html).toContain("Todavía no hay reseñas");
+  });
+
+  it("una reseña sin puntuación no muestra puntaje", () => {
+    const html = renderToStaticMarkup(
+      <ReviewList reviews={[review({ rating: null })]} currentUserId={null} isAdmin={false} />,
+    );
+    expect(html).not.toContain("/10");
+  });
+
+  it("el botón de borrar aparece para el autor y el admin, no para el resto", () => {
+    const list = [review({ user_id: "u1" })];
+    const own = renderToStaticMarkup(<ReviewList reviews={list} currentUserId="u1" isAdmin={false} />);
+    const admin = renderToStaticMarkup(<ReviewList reviews={list} currentUserId="a1" isAdmin />);
+    const other = renderToStaticMarkup(<ReviewList reviews={list} currentUserId="u2" isAdmin={false} />);
+    const visitor = renderToStaticMarkup(<ReviewList reviews={list} currentUserId={null} isAdmin={false} />);
+
+    expect(own).toContain("Borrar");
+    expect(admin).toContain("Borrar");
+    expect(other).not.toContain("Borrar");
+    expect(visitor).not.toContain("Borrar");
+  });
+});
+
+describe("RatingSummary", () => {
+  it("un juego sin puntuaciones muestra 'Sin puntuaciones', no NaN ni 0", () => {
+    const html = renderToStaticMarkup(<RatingSummary ratings={[]} />);
+    expect(html).toContain("Sin puntuaciones");
+    expect(html).not.toContain("NaN");
+    expect(html).not.toContain("0/10");
+  });
+
+  it("muestra el promedio y la cantidad", () => {
+    const html = renderToStaticMarkup(<RatingSummary ratings={[8, 9, 9]} />);
+    expect(html).toContain("8.7");
+    expect(html).toContain("3 puntuaciones");
+  });
+
+  it("usa el singular con una sola puntuación", () => {
+    const html = renderToStaticMarkup(<RatingSummary ratings={[7]} />);
+    expect(html).toContain("1 puntuación");
+    expect(html).not.toContain("1 puntuaciones");
+  });
+});

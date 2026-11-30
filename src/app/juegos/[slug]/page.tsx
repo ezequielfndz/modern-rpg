@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { ReviewsSection } from "@/components/reviews/reviews-section";
 import { coverUrl } from "@/lib/games/cover";
 import { getGameBySlug } from "@/lib/games/queries";
 import { SITE_URL } from "@/lib/site";
@@ -113,6 +114,12 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
         <p className="mt-3 max-w-prose whitespace-pre-line leading-7">
           {game.review_body || "La reseña de este juego todavía no está escrita."}
         </p>
+      </div>
+
+      <div className="md:col-span-2">
+        <Suspense fallback={<p className="text-muted-foreground">Cargando reseñas…</p>}>
+          <ReviewsSection gameId={game.id} slug={game.slug} />
+        </Suspense>
       </div>
 
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}
