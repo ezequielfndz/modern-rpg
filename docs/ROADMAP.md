@@ -23,8 +23,8 @@ Cada fase termina con algo publicado y funcionando. Fuente: [diseño](superpower
 - [x] CRUD de juegos para el admin
 - [x] Páginas públicas de juegos (listado con filtros, detalle, sitemap)
 
-## Fase 3: cuentas y reseñas de usuarios
-- [ ] Esquema y RLS de reseñas
+## Fase 3: cuentas y reseñas de usuarios (en curso)
+- [x] Esquema y RLS de reseñas
 - [ ] Reseñas y puntuaciones en la interfaz
 - [ ] Datos de ejemplo y pruebas de humo
 
