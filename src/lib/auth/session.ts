@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { connection } from "next/server";
 
 export type CurrentUser = {
   id: string;
@@ -11,6 +12,7 @@ export type CurrentUser = {
 // dicen quién es; el rol sale de la tabla profiles (nunca del navegador).
 // Lee cookies, así que hay que usarla dentro de un <Suspense> (cacheComponents).
 export async function getCurrentUser(): Promise<CurrentUser | null> {
+  await connection();
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
   const claims = data?.claims;

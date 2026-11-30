@@ -18,13 +18,23 @@ export async function AuthButton() {
   }
 
   return (
-    <form action={signOut}>
-      <button
-        type="submit"
-        className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-      >
-        Cerrar sesión
-      </button>
-    </form>
+    <div className="flex items-center gap-2">
+      {user.role === "admin" && (
+        <Link
+          href="/admin/juegos"
+          className="inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          Panel
+        </Link>
+      )}
+      <form action={signOut}>
+        <button
+          type="submit"
+          className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          Cerrar sesión
+        </button>
+      </form>
+    </div>
   );
 }
