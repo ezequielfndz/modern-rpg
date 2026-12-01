@@ -112,7 +112,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: var(--font-inter);
   --font-heading: var(--font-inter);
-  --font-display: var(--font-cinzel);
+  --font-display: var(--font-metamorphous);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -131,6 +131,9 @@
   }
   html {
     @apply font-sans;
+    /* Metamorphous tiene un solo peso: no se inventan negritas para los títulos.
+       Inter es variable y sigue usando sus pesos reales. */
+    font-synthesis-weight: none;
   }
 }
 

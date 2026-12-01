@@ -30,7 +30,7 @@ export function Footer() {
         {/* Nombre grande, solo decorativo */}
         <p
           aria-hidden="true"
-          className="select-none font-display text-[clamp(2.75rem,13vw,9rem)] leading-none font-bold tracking-wide text-foreground/10"
+          className="select-none font-display text-[clamp(2.25rem,10.5vw,8rem)] leading-none font-bold tracking-wide text-foreground/10"
         >
           MODERN RPG
         </p>

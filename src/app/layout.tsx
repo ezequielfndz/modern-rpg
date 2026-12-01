@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Cinzel, Inter } from "next/font/google";
+import { Inter, Metamorphous } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import "./globals.css";
 
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
+// Metamorphous solo existe en un peso (400); las negritas se desactivan en globals.css
+// para que no se dibuje una negrita falsa.
+const metamorphous = Metamorphous({
+  variable: "--font-metamorphous",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "400",
 });
 
 const inter = Inter({
@@ -31,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${cinzel.variable} ${inter.variable} h-full antialiased`}
+      className={`${metamorphous.variable} ${inter.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />
