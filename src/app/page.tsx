@@ -1,18 +1,31 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
-const PROXIMAMENTE = [
+const SECCIONES: {
+  titulo: string;
+  texto: string;
+  estado: "Disponible" | "Próximamente";
+  href?: string;
+  accion?: string;
+}[] = [
   {
     titulo: "Reseñas",
     texto: "Mi opinión sobre cada RPG, con puntuación y portada.",
+    estado: "Disponible",
+    href: "/juegos",
+    accion: "Ver las reseñas",
   },
   {
     titulo: "Tu opinión",
-    texto:
-      "Con tu cuenta de GitHub podrás reseñar y puntuar los juegos que jugaste.",
+    texto: "Con tu cuenta de GitHub reseñás y puntuás los juegos que jugaste.",
+    estado: "Disponible",
+    href: "/login",
+    accion: "Iniciar sesión",
   },
   {
-    titulo: "Guías y trivias",
-    texto: "Consejos para avanzar y preguntas para probar cuánto sabes.",
+    titulo: "Reseña de la semana",
+    texto: "Cada semana la comunidad vota la mejor reseña y queda destacada.",
+    estado: "Próximamente",
   },
 ];
 
@@ -41,31 +54,53 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="proximamente"
-        className="mx-auto w-full max-w-6xl px-4 pb-20"
-      >
-        <h2 id="proximamente" className="font-display text-2xl font-bold">
-          Lo que viene
+      <section aria-labelledby="que-podes-hacer" className="mx-auto w-full max-w-6xl px-4 pb-16">
+        <h2 id="que-podes-hacer" className="font-display text-2xl font-bold">
+          Qué podés hacer
         </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-          {PROXIMAMENTE.map((item) => (
-            <li
-              key={item.titulo}
-              className="rounded-lg border border-border bg-card p-5 text-card-foreground"
-            >
-              <h3 className="font-display text-lg font-semibold">
-                {item.titulo}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {item.texto}
-              </p>
-              <span className="mt-4 inline-block rounded-md border border-dashed border-border px-2 py-0.5 text-xs text-muted-foreground">
-                Próximamente
-              </span>
+          {SECCIONES.map((item) => (
+            <li key={item.titulo} className="glass relative flex flex-col rounded-xl p-5">
+              <h3 className="font-display text-lg font-semibold">{item.titulo}</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{item.texto}</p>
+              {item.href ? (
+                <Link
+                  href={item.href}
+                  className="mt-4 text-sm font-medium text-primary outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:underline"
+                >
+                  {item.accion}
+                </Link>
+              ) : (
+                <span className="mt-4 inline-block self-start rounded-md border border-dashed border-border px-2 py-0.5 text-xs text-muted-foreground">
+                  {item.estado}
+                </span>
+              )}
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="invitacion" className="mx-auto w-full max-w-6xl px-4 pb-8">
+        <div className="glass relative overflow-hidden rounded-2xl p-8 sm:p-12">
+          <div className="hero-glow absolute inset-0 opacity-60" aria-hidden="true" />
+          <div className="relative max-w-2xl">
+            <h2 id="invitacion" className="font-display text-3xl font-bold">
+              ¿Jugaste algo bueno últimamente?
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Entrá a la ficha de un juego, puntuálo y contá tu experiencia. Tu reseña queda
+              junto a la mía.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link href="/juegos">Explorar reseñas</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/login">Iniciar sesión</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );

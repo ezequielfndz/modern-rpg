@@ -60,7 +60,7 @@ export function ReviewForm({ gameId, existing }: Props) {
       ref={formRef}
       onSubmit={onSubmit}
       noValidate
-      className="flex max-w-2xl scroll-mt-24 flex-col gap-4"
+      className="glass flex max-w-2xl scroll-mt-24 flex-col gap-4 rounded-xl p-6"
     >
       <h3 className="font-display text-xl font-semibold">
         {existing ? "Editar tu reseña" : "Escribir una reseña"}

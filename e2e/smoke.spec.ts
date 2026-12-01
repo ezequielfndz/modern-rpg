@@ -46,3 +46,19 @@ test("el sitemap lista las páginas públicas", async ({ request }) => {
   expect(response.ok()).toBe(true);
   expect(await response.text()).toContain("/juegos");
 });
+
+test("el footer ofrece enlaces de navegación y al código", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByRole("link", { name: "Juegos" })).toBeVisible();
+  await expect(footer.getByRole("link", { name: "Código en GitHub" })).toHaveAttribute(
+    "href",
+    /github\.com\/ezequielfndz\/modern-rpg/,
+  );
+});
+
+test("la portada invita a explorar las reseñas", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explorar reseñas" }).click();
+  await expect(page).toHaveURL(/\/juegos$/);
+});

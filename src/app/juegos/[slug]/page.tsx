@@ -34,7 +34,8 @@ export async function generateMetadata({ params }: PageProps<"/juegos/[slug]">):
 
 export default function GamePage({ params }: PageProps<"/juegos/[slug]">) {
   return (
-    <article className="mx-auto w-full max-w-6xl px-4 py-10">
+    <article className="relative mx-auto w-full max-w-6xl px-4 py-10">
+      <div className="hero-glow absolute inset-x-0 top-0 -z-10 h-96" aria-hidden="true" />
       <Link href="/juegos" className="text-sm text-muted-foreground hover:text-foreground">
         ← Todos los juegos
       </Link>
@@ -94,7 +95,7 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
           {game.studio} · {game.release_year}
         </p>
 
-        <dl className="mt-6 grid gap-4 sm:grid-cols-3">
+        <dl className="glass mt-6 grid gap-4 rounded-xl p-5 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-muted-foreground">Puntaje de Ezequiel</dt>
             <dd className="mt-1 font-display text-3xl font-bold text-primary">{game.rating}<span className="sr-only"> de 10</span></dd>

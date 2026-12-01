@@ -7,7 +7,7 @@ export function GameCard({ game }: { game: GameSummary }) {
   const cover = coverUrl(game.cover_path);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-colors hover:border-primary focus-within:border-primary">
+    <article className="glass group relative flex flex-col overflow-hidden rounded-xl text-card-foreground transition-colors hover:border-primary focus-within:border-primary">
       <div className="relative aspect-[3/4] bg-muted">
         {cover ? (
           <Image

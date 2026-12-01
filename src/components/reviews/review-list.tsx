@@ -30,7 +30,7 @@ export function ReviewList({
 
         return (
           <li key={review.id}>
-            <article className="rounded-lg border border-border bg-card p-4 text-card-foreground">
+            <article className="glass rounded-xl p-4 text-card-foreground">
               <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h3 className="font-medium">{review.author ?? "Anónimo"}</h3>
                 {isOwn && (
