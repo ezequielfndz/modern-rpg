@@ -10,7 +10,7 @@ export function RatingSummary({ ratings }: { ratings: readonly number[] }) {
 
   return (
     <p>
-      <span className="font-display text-3xl font-bold text-primary">{average.toFixed(1)}/10</span>{" "}
+      <span className="font-display text-3xl font-bold text-primary">{average.toFixed(1)}<span className="sr-only"> de 10</span></span>{" "}
       <span className="text-sm text-muted-foreground">
         {ratings.length === 1 ? "1 puntuación" : `${ratings.length} puntuaciones`}
       </span>

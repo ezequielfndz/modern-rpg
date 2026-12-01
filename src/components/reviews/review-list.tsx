@@ -40,7 +40,7 @@ export function ReviewList({
                 )}
                 {review.rating !== null && (
                   <span className="rounded-md bg-primary px-2 py-0.5 text-sm font-semibold text-primary-foreground">
-                    {review.rating}/10
+                    {review.rating}<span className="sr-only"> de 10</span>
                   </span>
                 )}
                 <time dateTime={review.created_at} className="text-sm text-muted-foreground">
@@ -48,9 +48,17 @@ export function ReviewList({
                 </time>
               </header>
               <p className="mt-3 whitespace-pre-line leading-7">{review.body}</p>
-              {canDelete && (
-                <div className="mt-3">
-                  <DeleteReviewButton id={review.id} />
+              {(isOwn || canDelete) && (
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  {isOwn && (
+                    <a
+                      href="#review-form"
+                      className="inline-flex h-8 items-center rounded-md border border-border px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      Editar reseña
+                    </a>
+                  )}
+                  {canDelete && <DeleteReviewButton id={review.id} />}
                 </div>
               )}
             </article>

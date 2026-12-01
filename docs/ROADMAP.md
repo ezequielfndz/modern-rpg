@@ -23,19 +23,30 @@ Cada fase termina con algo publicado y funcionando. Fuente: [diseño](superpower
 - [x] CRUD de juegos para el admin
 - [x] Páginas públicas de juegos (listado con filtros, detalle, sitemap)
 
-## Fase 3: cuentas y reseñas de usuarios (en curso)
+## Fase 3: cuentas y reseñas de usuarios (cierre en curso)
 - [x] Esquema y RLS de reseñas
 - [x] Reseñas y puntuaciones en la interfaz
-- [ ] Datos de ejemplo y pruebas de humo
+- [ ] Datos de ejemplo, pruebas de humo, "Editar reseña" y puntuación como número
 
-## Fase 4: guías
-Pendiente. Tendrá su propio diseño corto.
+Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](superpowers/specs/2026-11-30-comunidad-design.md).
 
-## Fase 5: trivias
-Pendiente. Hay que definir reglas de puntaje y de intentos de usuarios anónimos.
+## Fase 4: perfiles
+Perfil público con reseñas propias y favoritos por categoría.
 
-## Fase 6: perfiles y favoritos
-Pendiente. Hay que definir las categorías de favoritos.
+## Fase 5: aportes de la comunidad
+Juegos y portadas propuestos por usuarios, con aprobación, panel de moderación, reportes y reglas.
 
-## Fase 7: pulido final
-Pendiente. SEO, accesibilidad, rendimiento, README final y entrada en el portafolio.
+## Fase 6: reseña de la semana
+Votación semanal, una ganadora global, reseña destacada en la portada.
+
+## Fase 7: insignias y personalización
+Recompensas cosméticas para el perfil.
+
+## Fase 8: discusiones y sugerencias
+Hilos con moderación y reportes.
+
+## Fase 9: trivias
+Pospuesta hasta definir las reglas de puntos.
+
+## Fase 10: pulido final
+SEO, accesibilidad, rendimiento, README final y entrada en el portafolio.

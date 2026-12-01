@@ -46,6 +46,24 @@ describe("ReviewList", () => {
     expect(html).not.toContain("/10");
   });
 
+  it("muestra la puntuación solo como número, sin barra", () => {
+    const html = renderToStaticMarkup(<ReviewList reviews={[review({ rating: 8 })]} currentUserId={null} isAdmin={false} />);
+    expect(html).not.toContain("8/10");
+    expect(html).toMatch(/>8<span class="sr-only"> de 10<\/span>/);
+  });
+
+  it("el autor ve 'Editar reseña' y lleva al formulario; los demás no", () => {
+    const list = [review({ user_id: "u1" })];
+    const own = renderToStaticMarkup(<ReviewList reviews={list} currentUserId="u1" isAdmin={false} />);
+    const admin = renderToStaticMarkup(<ReviewList reviews={list} currentUserId="a1" isAdmin />);
+    const visitor = renderToStaticMarkup(<ReviewList reviews={list} currentUserId={null} isAdmin={false} />);
+
+    expect(own).toContain("Editar reseña");
+    expect(own).toContain('href="#review-form"');
+    expect(admin).not.toContain("Editar reseña");
+    expect(visitor).not.toContain("Editar reseña");
+  });
+
   it("el botón de borrar aparece para el autor y el admin, no para el resto", () => {
     const list = [review({ user_id: "u1" })];
     const own = renderToStaticMarkup(<ReviewList reviews={list} currentUserId="u1" isAdmin={false} />);
@@ -71,6 +89,7 @@ describe("RatingSummary", () => {
   it("muestra el promedio y la cantidad", () => {
     const html = renderToStaticMarkup(<RatingSummary ratings={[8, 9, 9]} />);
     expect(html).toContain("8.7");
+    expect(html).not.toContain("8.7/10");
     expect(html).toContain("3 puntuaciones");
   });
 

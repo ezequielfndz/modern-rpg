@@ -1,0 +1,48 @@
+import { expect, test } from "@playwright/test";
+
+// Pruebas de humo de lo público. El inicio de sesión con GitHub no se automatiza
+// (es un servicio externo): se prueba a mano con la lista del plan.
+
+test("la portada carga y lleva a los juegos", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "Ver los juegos" }).click();
+  await expect(page).toHaveURL(/\/juegos$/);
+  await expect(page.getByRole("heading", { name: "Juegos", level: 1 })).toBeVisible();
+});
+
+test("el buscador filtra y avisa si no hay resultados", async ({ page }) => {
+  await page.goto("/juegos");
+  await page.getByLabel("Buscar").fill("zzzz-no-existe");
+  await page.getByRole("button", { name: "Filtrar" }).click();
+  await expect(page).toHaveURL(/q=zzzz-no-existe/);
+  await expect(page.getByText(/No encontramos juegos|Todavía no hay juegos/)).toBeVisible();
+});
+
+test("el detalle de un juego muestra la sección de reseñas", async ({ page }) => {
+  await page.goto("/juegos");
+  const firstGame = page.locator("article a[href^='/juegos/']").first();
+  test.skip((await firstGame.count()) === 0, "No hay juegos cargados todavía");
+
+  await firstGame.click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Opiniones de la comunidad" })).toBeVisible();
+  // Sin sesión se ofrece iniciar sesión para reseñar.
+  await expect(page.getByRole("link", { name: "Iniciar sesión para reseñar" })).toBeVisible();
+});
+
+test("un juego que no existe muestra la página no encontrada", async ({ page }) => {
+  await page.goto("/juegos/este-juego-no-existe");
+  await expect(page.getByText(/no se encontr|not found|404/i).first()).toBeVisible();
+});
+
+test("el panel de administración pide iniciar sesión", async ({ page }) => {
+  await page.goto("/admin/juegos");
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test("el sitemap lista las páginas públicas", async ({ request }) => {
+  const response = await request.get("/sitemap.xml");
+  expect(response.ok()).toBe(true);
+  expect(await response.text()).toContain("/juegos");
+});

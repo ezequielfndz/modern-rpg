@@ -97,7 +97,7 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
         <dl className="mt-6 grid gap-4 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-muted-foreground">Puntaje de Ezequiel</dt>
-            <dd className="mt-1 font-display text-3xl font-bold text-primary">{game.rating}/10</dd>
+            <dd className="mt-1 font-display text-3xl font-bold text-primary">{game.rating}<span className="sr-only"> de 10</span></dd>
           </div>
           <div>
             <dt className="text-sm text-muted-foreground">Plataformas</dt>

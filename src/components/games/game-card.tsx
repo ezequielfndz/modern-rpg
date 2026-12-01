@@ -31,7 +31,7 @@ export function GameCard({ game }: { game: GameSummary }) {
           </span>
         )}
         <span className="absolute bottom-2 right-2 rounded-md bg-primary px-2 py-0.5 text-sm font-semibold text-primary-foreground">
-          {game.rating}/10
+          {game.rating}<span className="sr-only"> de 10</span>
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">

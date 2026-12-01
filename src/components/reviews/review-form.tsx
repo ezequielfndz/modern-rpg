@@ -55,7 +55,13 @@ export function ReviewForm({ gameId, existing }: Props) {
   const ratingError = message("rating");
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex max-w-2xl flex-col gap-4">
+    <form
+      id="review-form"
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="flex max-w-2xl scroll-mt-24 flex-col gap-4"
+    >
       <h3 className="font-display text-xl font-semibold">
         {existing ? "Editar tu reseña" : "Escribir una reseña"}
       </h3>
@@ -67,7 +73,7 @@ export function ReviewForm({ gameId, existing }: Props) {
       )}
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="review-rating">Puntuación (opcional)</Label>
+        <Label htmlFor="review-rating">Puntuación del 1 al 10 (opcional)</Label>
         <select
           id="review-rating"
           name="rating"
@@ -79,7 +85,7 @@ export function ReviewForm({ gameId, existing }: Props) {
           <option value="">Sin puntuación</option>
           {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
             <option key={n} value={n}>
-              {n} / 10
+              {n}
             </option>
           ))}
         </select>
