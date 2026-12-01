@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { Button } from "@/components/ui/button";
 
 const SECCIONES: {
@@ -34,6 +35,7 @@ export default function Home() {
     <>
       <section className="relative overflow-hidden">
         <div className="hero-glow absolute inset-0" aria-hidden="true" />
+        <ArcaneBackdrop className="top-1/2 right-[-10rem] w-[52rem] -translate-y-1/2" />
         <div className="relative mx-auto w-full max-w-6xl px-4 py-20 sm:py-28">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">
             Reseñas de RPG

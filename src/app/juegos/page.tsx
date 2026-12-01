@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { GameCard } from "@/components/games/game-card";
 import { GamesFilter } from "@/components/games/games-filter";
 import { filterGames, listGenres } from "@/lib/games/filter";
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 
 export default function GamesPage({ searchParams }: PageProps<"/juegos">) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-10">
+    <section className="relative overflow-x-clip mx-auto w-full max-w-6xl px-4 py-10">
+      <ArcaneBackdrop className="top-40 -right-48 w-[58rem]" />
       <h1 className="font-display text-3xl font-bold">Juegos</h1>
       <Suspense fallback={<p className="mt-6 text-muted-foreground">Cargando juegos…</p>}>
         <GamesList searchParams={searchParams} />

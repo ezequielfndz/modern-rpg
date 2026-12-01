@@ -7,7 +7,7 @@ export function GameCard({ game }: { game: GameSummary }) {
   const cover = coverUrl(game.cover_path);
 
   return (
-    <article className="glass group relative flex flex-col overflow-hidden rounded-xl text-card-foreground transition-colors hover:border-primary focus-within:border-primary">
+    <article className="glass group relative flex h-full flex-col overflow-hidden rounded-xl text-card-foreground transition-colors hover:border-primary focus-within:border-primary">
       <div className="relative aspect-[3/4] bg-muted">
         {cover ? (
           <Image
@@ -35,7 +35,7 @@ export function GameCard({ game }: { game: GameSummary }) {
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="font-display text-lg font-semibold leading-tight">
+        <h3 className="text-lg font-bold leading-tight">
           <Link
             href={`/juegos/${game.slug}`}
             className="outline-none after:absolute after:inset-0 focus-visible:underline"
@@ -43,7 +43,7 @@ export function GameCard({ game }: { game: GameSummary }) {
             {game.title}
           </Link>
         </h3>
-        <p className="text-sm text-muted-foreground">
+        <p className="line-clamp-1 text-sm text-muted-foreground">
           {game.studio} · {game.release_year}
         </p>
         <ul className="mt-auto flex flex-wrap gap-1.5" aria-label="Géneros">

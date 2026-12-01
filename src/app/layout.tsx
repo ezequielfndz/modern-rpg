@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Metamorphous } from "next/font/google";
+import { Alegreya_Sans, Metamorphous } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import "./globals.css";
@@ -12,9 +12,11 @@ const metamorphous = Metamorphous({
   weight: "400",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+// Fuente del texto y de los nombres de juegos: humanista y legible, con pesos reales.
+const alegreya = Alegreya_Sans({
+  variable: "--font-alegreya",
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -33,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${metamorphous.variable} ${inter.variable} h-full antialiased`}
+      className={`${metamorphous.variable} ${alegreya.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: temaInicial }} />

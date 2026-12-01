@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { ReviewsSection } from "@/components/reviews/reviews-section";
 import { coverUrl } from "@/lib/games/cover";
 import { getGameBySlug } from "@/lib/games/queries";
@@ -34,8 +35,9 @@ export async function generateMetadata({ params }: PageProps<"/juegos/[slug]">):
 
 export default function GamePage({ params }: PageProps<"/juegos/[slug]">) {
   return (
-    <article className="relative mx-auto w-full max-w-6xl px-4 py-10">
+    <article className="relative overflow-x-clip mx-auto w-full max-w-6xl px-4 py-10">
       <div className="hero-glow absolute inset-x-0 top-0 -z-10 h-96" aria-hidden="true" />
+      <ArcaneBackdrop className="top-16 -right-48 w-[52rem]" />
       <Link href="/juegos" className="text-sm text-muted-foreground hover:text-foreground">
         ← Todos los juegos
       </Link>
@@ -90,7 +92,7 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
             Ejemplo: contenido provisorio
           </p>
         )}
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">{game.title}</h1>
+        <h1 className="text-3xl font-bold text-balance sm:text-4xl">{game.title}</h1>
         <p className="mt-2 text-muted-foreground">
           {game.studio} · {game.release_year}
         </p>
