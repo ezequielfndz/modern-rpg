@@ -75,7 +75,7 @@ select is(
 
 -- 2. Cualquiera puede leer juegos.
 select is(
-  pg_temp.count_as('anon', null, $$select count(*)::int from public.games$$),
+  pg_temp.count_as('anon', null, $$select count(*)::int from public.games where slug = 'juego-de-prueba'$$),
   1,
   'anon_can_read_games'
 );
