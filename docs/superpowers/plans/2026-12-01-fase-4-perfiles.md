@@ -50,17 +50,17 @@
 - [ ] Paso 4: tests en verde, también la suite anterior (29/29 más los nuevos).
 - [ ] Paso 5: commit.
 
-### Tarea 17: Lógica de perfiles (validación, categorías, consultas, acciones)
+### Tarea 17: Lógica de perfiles (validación, categorías, consultas, acciones) — hecha
 
 **Archivos**
 - Crear: `src/lib/profiles/{categories,schema,types,queries,actions}.ts`
 - Test: `src/lib/profiles/{categories,schema,actions}.test.ts`
 
 **Interfaces**
-- Produce: `FAVORITE_CATEGORIES: readonly { id: string; label: string }[]` (historia, jugabilidad, banda sonora, mundo), `isCategoryId(v: unknown): v is CategoryId`, `profileInputSchema` (zod: `display_name`, `username`, `bio`, `favorite_characters` de hasta 3 con espacios recortados y sin vacíos ni repetidos), `getProfileByUsername(username: string): Promise<PublicProfile | null>`, `listProfileReviews(userId: string)`, `listFavorites(userId: string)`, `saveProfile(formData: FormData)`, `setFavorite(category: string, gameId: string | null)` (null quita el favorito).
+- Produce: `FAVORITE_CATEGORIES: readonly { id: string; label: string }[]` (historia, jugabilidad, banda sonora, mundo), `isCategoryId(v: unknown): v is CategoryId`, `isValidUsername(v: string): boolean`, `profileInputSchema` (zod: `display_name`, `username`, `bio`, `favorite_characters` de hasta 3 con espacios recortados y sin vacíos ni repetidos), `getProfileByUsername(username: string): Promise<PublicProfile | null>`, `listProfileReviews(userId: string)`, `listFavorites(userId: string)`, `saveProfile(formData: FormData): Promise<SaveProfileResult>` (`{ ok: true; username } | { ok: false; errors }`), `setFavorite(category: string, gameId: string | null)` (null quita el favorito).
 - Consume: `getCurrentUser()`, `createClient()`, `createPublicClient()`.
 
-- [ ] Paso 1: tests. Schema: `username` válido/ inválido (mayúsculas, espacios, 2 y 21 caracteres, `__`, vacío), `display_name` 1 y 41 caracteres, `bio` de 281 caracteres, 4 personajes, un personaje de 41 caracteres, personajes vacíos o repetidos (`Aerith` y `aerith`), espacios en los bordes se recortan. Acciones: sin sesión devuelve error y no llama a la base; datos inválidos devuelven errores por campo; choque de `username` (código `23505`) devuelve "Ese usuario ya está en uso"; `setFavorite` con categoría inexistente devuelve error.
+- [ ] Paso 1: tests. Schema: `username` válido/inválido (espacios, 2 y 21 caracteres, guion, vacío, reservados; las mayúsculas se pasan a minúsculas en vez de rechazarse), `display_name` 1 y 41 caracteres, `bio` de 281 caracteres, 4 personajes, un personaje de 41 caracteres, personajes vacíos o repetidos (`Aerith` y `aerith`), espacios en los bordes se recortan. Acciones: sin sesión devuelve error y no llama a la base; datos inválidos devuelven errores por campo; choque de `username` (código `23505`) devuelve "Ese usuario ya está en uso"; `setFavorite` con categoría inexistente devuelve error.
 - [ ] Paso 2: correr `npm.cmd test`. Esperado: falla por módulos inexistentes.
 - [ ] Paso 3: implementar. Las acciones reciben `FormData` y devuelven `{ ok: true } | { ok: false; errors }` como `saveReview`; revalidan `/u/<usuario>` y `/perfil`.
 - [ ] Paso 4: tests en verde, lint y typecheck.
