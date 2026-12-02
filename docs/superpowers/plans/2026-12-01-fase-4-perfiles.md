@@ -1,4 +1,4 @@
-# Fase 4: perfiles. Plan de implementación
+# Fase 4: perfiles. Plan de implementación (completo: tareas 16 a 20 hechas)
 
 > Para quien ejecute: tareas con casillas (`- [ ]`). Método de siempre: tests primero (paso A), código después (paso B), verificación con `npm.cmd run lint`, `typecheck`, `test`, `build`, `e2e` y `npx.cmd supabase test db`.
 
@@ -95,11 +95,11 @@
 - Los favoritos de juegos se guardan al elegir (sin botón); el nombre, usuario, descripción y personajes se guardan con "Guardar cambios".
 - Sin sesión, `/perfil` redirige a `/login?next=/perfil`.
 
-### Tarea 20: Cierre de la fase
+### Tarea 20: Cierre de la fase — hecha
 
 **Archivos**
 - Crear: `docs/decisiones/0009-perfiles.md`
-- Modificar: `docs/ROADMAP.md`, `supabase/seed.sql` (favoritos de ejemplo no; solo comentarios si hace falta), `README.md`
+- Modificar: `docs/ROADMAP.md`, `README.md`
 
 - [ ] Paso 1: ADR con las decisiones propias de arriba y su motivo; marcar Fase 4 como hecha en el roadmap; actualizar la lista de funciones del README.
 - [ ] Paso 2: recorrido manual completo: registrarse, editar perfil, elegir favoritos, ver el perfil desde una reseña, probar en el teléfono.

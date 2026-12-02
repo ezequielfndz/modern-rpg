@@ -11,7 +11,7 @@ Cada fase termina con algo publicado y funcionando. Fuente: [diseño](superpower
 - [x] README, roadmap y notas de decisión
 
 ## Fase 1: esqueleto y estilo (hecha)
-- [x] Next.js, Tailwind, Vitest y CI (shadcn se inicia antes de la Tarea 6)
+- [x] Next.js, Tailwind, Vitest y CI
 - [x] Identidad visual elegida (Grimorio, nombre Modern RPG)
 - [x] Layout y portada con tema oscuro y claro
 - [x] Primer deploy en Vercel
@@ -23,17 +23,26 @@ Cada fase termina con algo publicado y funcionando. Fuente: [diseño](superpower
 - [x] CRUD de juegos para el admin
 - [x] Páginas públicas de juegos (listado con filtros, detalle, sitemap)
 
-## Fase 3: cuentas y reseñas de usuarios (cierre en curso)
+## Fase 3: cuentas y reseñas de usuarios (hecha)
 - [x] Esquema y RLS de reseñas
 - [x] Reseñas y puntuaciones en la interfaz
-- [ ] Datos de ejemplo, pruebas de humo, "Editar reseña" y puntuación como número
+- [x] Datos de ejemplo, pruebas de humo, "Editar reseña" y puntuación como número
 
 Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](superpowers/specs/2026-11-30-comunidad-design.md).
 
-## Fase 4: perfiles
-Perfil público con reseñas propias y favoritos por categoría.
+## Estilo visual (hecho)
+- [x] Estilo glass (vidrio) en tarjetas, reseñas y formularios
+- [x] Tipografías: Metamorphous para el logo y los títulos, Alegreya Sans para el texto ([0007](decisiones/0007-tipografia-metamorphous.md), [0008](decisiones/0008-tipografia-texto-y-fondo-propio.md))
+- [x] Fondo decorativo propio (círculo arcano en SVG)
 
-## Fase 5: aportes de la comunidad
+## Fase 4: perfiles (hecha)
+- [x] Base de datos: usuario público, descripción, personajes y juegos favoritos, con RLS y pgTAP
+- [x] Validación, consultas y acciones de perfil
+- [x] Perfil público en `/u/<usuario>` con enlace desde cada reseña
+- [x] Edición en `/perfil` y acceso desde la cabecera
+- Detalles en [0009](decisiones/0009-perfiles.md).
+
+## Fase 5: aportes de la comunidad (siguiente)
 Juegos y portadas propuestos por usuarios, con aprobación, panel de moderación, reportes y reglas.
 
 ## Fase 6: reseña de la semana
