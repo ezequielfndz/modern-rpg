@@ -1,9 +1,17 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { PublicProfile } from "@/lib/profiles/types";
 
 // Cabecera del perfil público. Todos los textos de la persona (nombre, descripción,
 // personajes) se muestran como texto: React escapa el contenido.
-export function ProfileHeader({ profile }: { profile: PublicProfile }) {
+export function ProfileHeader({
+  profile,
+  editHref,
+}: {
+  profile: PublicProfile;
+  // Solo se pasa cuando quien mira es la dueña o el dueño del perfil.
+  editHref?: string;
+}) {
   const name = profile.display_name ?? `@${profile.username}`;
   const memberSince = new Date(profile.created_at).toLocaleDateString("es-AR", {
     timeZone: "UTC",
@@ -36,6 +44,15 @@ export function ProfileHeader({ profile }: { profile: PublicProfile }) {
           {profile.display_name && <>@{profile.username} · </>}
           Miembro desde {memberSince}
         </p>
+
+        {editHref && (
+          <Link
+            href={editHref}
+            className="mt-4 inline-flex h-8 items-center rounded-md border border-border px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            Editar perfil
+          </Link>
+        )}
 
         {profile.bio && <p className="mt-4 max-w-prose whitespace-pre-line leading-7">{profile.bio}</p>}
 

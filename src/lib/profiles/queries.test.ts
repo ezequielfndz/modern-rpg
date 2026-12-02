@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const createPublicClient = vi.fn();
 vi.mock("@/lib/supabase/public", () => ({ createPublicClient: () => createPublicClient() }));
 
-import { getProfileByUsername, listFavorites } from "./queries";
+import { getProfileById, getProfileByUsername, listFavorites } from "./queries";
 
 beforeEach(() => vi.clearAllMocks());
 
@@ -23,6 +23,29 @@ describe("getProfileByUsername", () => {
     });
 
     expect(await getProfileByUsername("nadie")).toBeNull();
+  });
+});
+
+describe("getProfileById", () => {
+  it("devuelve null si no hay perfil con ese id", async () => {
+    createPublicClient.mockReturnValue({
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }),
+      }),
+    });
+
+    expect(await getProfileById("u1")).toBeNull();
+  });
+
+  it("devuelve el perfil encontrado", async () => {
+    const row = { id: "u1", username: "ezequiel" };
+    createPublicClient.mockReturnValue({
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: row, error: null }) }) }),
+      }),
+    });
+
+    expect(await getProfileById("u1")).toEqual(row);
   });
 });
 

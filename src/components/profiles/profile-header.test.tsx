@@ -7,6 +7,14 @@ vi.mock("next/image", () => ({
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }));
 
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
+
 import { ProfileHeader } from "./profile-header";
 import type { PublicProfile } from "@/lib/profiles/types";
 
@@ -60,6 +68,15 @@ describe("ProfileHeader", () => {
     expect(withAvatar).toContain("avatars.githubusercontent.com");
     expect(without).not.toContain("<img");
     expect(without).toContain(">E<");
+  });
+
+  it("con editHref ofrece 'Editar perfil'; sin él no", () => {
+    const own = renderToStaticMarkup(<ProfileHeader profile={profile()} editHref="/perfil" />);
+    const other = renderToStaticMarkup(<ProfileHeader profile={profile()} />);
+
+    expect(own).toContain('href="/perfil"');
+    expect(own).toContain("Editar perfil");
+    expect(other).not.toContain("Editar perfil");
   });
 
   it("muestra HTML como texto, sin crear elementos", () => {

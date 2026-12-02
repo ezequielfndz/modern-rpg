@@ -19,6 +19,12 @@ export async function AuthButton() {
 
   return (
     <div className="flex items-center gap-2">
+      <Link
+        href="/perfil"
+        className="inline-flex h-10 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        Mi perfil
+      </Link>
       {user.role === "admin" && (
         <Link
           href="/admin/juegos"

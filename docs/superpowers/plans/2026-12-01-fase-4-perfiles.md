@@ -83,18 +83,17 @@
 - [ ] Paso 4: tests y e2e en verde.
 - [ ] Paso 5: commit.
 
-### Tarea 19: Edición del perfil en `/perfil` y acceso desde la cabecera
+### Tarea 19: Edición del perfil en `/perfil` y acceso desde la cabecera — hecha
 
 **Archivos**
 - Crear: `src/app/perfil/page.tsx`, `src/components/profiles/{profile-form,favorites-form}.tsx`
-- Modificar: `src/components/auth/auth-button.tsx` (enlace "Mi perfil"), `src/proxy.ts` si hiciera falta proteger la ruta, `src/lib/auth/session.ts` (`CurrentUser` suma `username`)
-- Test: ampliar `session.test.ts` y `e2e/smoke.spec.ts`
+- Modificar: `src/components/auth/auth-button.tsx` (enlace "Mi perfil" a `/perfil`), `src/components/profiles/profile-header.tsx` (`editHref` opcional: "Editar perfil" solo para la dueña o el dueño), `src/app/u/[username]/page.tsx`, `src/lib/profiles/queries.ts` (`getProfileById(id)`).
+- Test: `profile-form.test.tsx`, `favorites-form.test.tsx`, ampliar `profile-header.test.tsx`, `queries.test.ts` y `e2e/smoke.spec.ts`.
 
-- [ ] Paso 1: tests. `getCurrentUser` devuelve `username` del perfil; e2e: `/perfil` sin sesión redirige a `/login`.
-- [ ] Paso 2: correr, esperado falla.
-- [ ] Paso 3: formulario con errores por campo y mensaje de guardado; tres campos para personajes favoritos y selector de favorito por categoría con los juegos (buscador simple por título, opción "Ninguno"); botón "Ver mi perfil".
-- [ ] Paso 4: tests y e2e en verde, más prueba manual con tu cuenta.
-- [ ] Paso 5: commit.
+**Decisiones**
+- `session.ts` no cambia: la página de edición busca el perfil por el id de la sesión (`getProfileById`), así `CurrentUser` sigue igual.
+- Los favoritos de juegos se guardan al elegir (sin botón); el nombre, usuario, descripción y personajes se guardan con "Guardar cambios".
+- Sin sesión, `/perfil` redirige a `/login?next=/perfil`.
 
 ### Tarea 20: Cierre de la fase
 

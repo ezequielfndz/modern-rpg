@@ -7,6 +7,7 @@ import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { FavoritesGrid } from "@/components/profiles/favorites-grid";
 import { ProfileHeader } from "@/components/profiles/profile-header";
 import { ProfileReviews } from "@/components/profiles/profile-reviews";
+import { getCurrentUser } from "@/lib/auth/session";
 import { getProfileByUsername, listFavorites, listProfileReviews } from "@/lib/profiles/queries";
 
 export async function generateMetadata({ params }: PageProps<"/u/[username]">): Promise<Metadata> {
@@ -44,14 +45,15 @@ async function ProfileContent({ params }: { params: PageProps<"/u/[username]">["
   const profile = await getProfileByUsername(username);
   if (!profile) notFound();
 
-  const [favorites, reviews] = await Promise.all([
+  const [user, favorites, reviews] = await Promise.all([
+    getCurrentUser(),
     listFavorites(profile.id),
     listProfileReviews(profile.id),
   ]);
 
   return (
     <div className="mt-6">
-      <ProfileHeader profile={profile} />
+      <ProfileHeader profile={profile} editHref={user?.id === profile.id ? "/perfil" : undefined} />
       <FavoritesGrid favorites={favorites} />
       <ProfileReviews reviews={reviews} />
     </div>

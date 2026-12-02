@@ -8,14 +8,27 @@ function one<T>(value: T | T[] | null | undefined): T | null {
   return (Array.isArray(value) ? value[0] : value) ?? null;
 }
 
+const PROFILE_COLUMNS = "id, username, display_name, avatar_url, bio, favorite_characters, created_at";
+
 export async function getProfileByUsername(username: string): Promise<PublicProfile | null> {
   // Si el formato es inválido no hace falta preguntarle a la base: no puede existir.
   if (!isValidUsername(username)) return null;
 
   const { data, error } = await createPublicClient()
     .from("profiles")
-    .select("id, username, display_name, avatar_url, bio, favorite_characters, created_at")
+    .select(PROFILE_COLUMNS)
     .eq("username", username)
+    .maybeSingle();
+  if (error) throw new Error("No se pudo cargar el perfil.");
+  return (data as PublicProfile | null) ?? null;
+}
+
+// Para la página de edición: el perfil de quien tiene la sesión, buscado por su id.
+export async function getProfileById(id: string): Promise<PublicProfile | null> {
+  const { data, error } = await createPublicClient()
+    .from("profiles")
+    .select(PROFILE_COLUMNS)
+    .eq("id", id)
     .maybeSingle();
   if (error) throw new Error("No se pudo cargar el perfil.");
   return (data as PublicProfile | null) ?? null;

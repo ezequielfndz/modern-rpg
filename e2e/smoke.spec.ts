@@ -72,3 +72,8 @@ test("un usuario con formato inválido muestra la página no encontrada", async 
   await page.goto("/u/Mayusculas%20Raras");
   await expect(page.getByText(/no se encontr|not found|404/i).first()).toBeVisible();
 });
+
+test("la página de mi perfil pide iniciar sesión", async ({ page }) => {
+  await page.goto("/perfil");
+  await expect(page).toHaveURL(/\/login/);
+});
