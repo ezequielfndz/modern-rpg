@@ -1,6 +1,6 @@
 # Modern RPG: giro a comunidad (fases 4 a 10)
 
-Fecha: 2026-11-30. Estado: para aprobar. Continúa el [diseño original](2026-11-29-rpg-resenas-design.md); donde se contradicen, manda este documento.
+Fecha: 2026-11-30. Estado: aprobado por Ezequiel el 2026-12-01. Continúa el [diseño original](2026-11-29-rpg-resenas-design.md); donde se contradicen, manda este documento.
 
 ## 1. Intención
 
@@ -35,6 +35,8 @@ Modern RPG nació como un sitio donde Ezequiel reseña juegos RPG y los visitant
 5. Perfil sencillo pero personalizable; las ganadoras reciben recompensas (insignias, fondos).
 6. La puntuación se muestra solo como número (sin "/10"); el perfil lista las reseñas propias y cada reseña propia tiene un botón "Editar reseña". (Ya hecho en la Tarea 10.)
 7. Posibles secciones extra en la reseña (fotos, personajes, secretos): en estudio, no comprometidas.
+8. (2026-12-02) Una persona puede tener varias propuestas de juego a la vez. Todo juego y toda portada pasa por aprobación de Ezequiel o de otro admin a cargo. Las portadas no pueden ser ilegales, sexualizadas ni de tono subido; las reglas completas se acuerdan antes de abrir la fase 5.
+9. (2026-12-02) Si se rechaza un aporte, se le muestra a la persona el motivo.
 
 ## 5. Mis decisiones (marcadas para que las revises)
 - **Moderación primero.** Todo juego que proponga un usuario queda **pendiente** hasta que Ezequiel lo apruebe en el panel. Hay un botón "Reportar" en juegos y reseñas, y una página de reglas de la comunidad. Motivo: derechos de las portadas, duplicados y spam.
