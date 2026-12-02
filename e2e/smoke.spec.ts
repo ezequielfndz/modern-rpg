@@ -62,3 +62,13 @@ test("la portada invita a explorar las reseñas", async ({ page }) => {
   await page.getByRole("link", { name: "Explorar reseñas" }).click();
   await expect(page).toHaveURL(/\/juegos$/);
 });
+
+test("un perfil que no existe muestra la página no encontrada", async ({ page }) => {
+  await page.goto("/u/usuario_que_no_existe");
+  await expect(page.getByText(/no se encontr|not found|404/i).first()).toBeVisible();
+});
+
+test("un usuario con formato inválido muestra la página no encontrada", async ({ page }) => {
+  await page.goto("/u/Mayusculas%20Raras");
+  await expect(page.getByText(/no se encontr|not found|404/i).first()).toBeVisible();
+});

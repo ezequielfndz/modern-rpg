@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Las portadas viven en Supabase Storage; next/image solo acepta ese origen.
+// next/image solo acepta estos orígenes: las portadas (Supabase Storage) y los avatares de GitHub.
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
   : undefined;
@@ -9,9 +9,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: supabaseHost
-      ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/covers/**" }]
-      : [],
+    remotePatterns: [
+      ...(supabaseHost
+        ? [{ protocol: "https" as const, hostname: supabaseHost, pathname: "/storage/v1/object/public/covers/**" }]
+        : []),
+      // Avatares de GitHub, que se muestran en los perfiles.
+      { protocol: "https" as const, hostname: "avatars.githubusercontent.com", pathname: "/u/**" },
+    ],
   },
   turbopack: {
     rules: {

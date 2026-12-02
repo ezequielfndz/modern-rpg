@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReviewItem } from "@/lib/reviews/types";
 import { DeleteReviewButton } from "./delete-review-button";
 
@@ -32,7 +33,18 @@ export function ReviewList({
           <li key={review.id}>
             <article className="glass rounded-xl p-4 text-card-foreground">
               <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h3 className="font-medium">{review.author ?? "Anónimo"}</h3>
+                <h3 className="font-medium">
+                  {review.username ? (
+                    <Link
+                      href={`/u/${review.username}`}
+                      className="underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      {review.author ?? "Anónimo"}
+                    </Link>
+                  ) : (
+                    (review.author ?? "Anónimo")
+                  )}
+                </h3>
                 {isOwn && (
                   <span className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground">
                     Tu reseña

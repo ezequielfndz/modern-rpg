@@ -24,7 +24,8 @@
 - **Personajes favoritos** (pedido de Ezequiel): hasta 3 nombres de texto libre, de 1 a 40 caracteres, guardados en `profiles.favorite_characters`. Como los personajes no son una tabla, no son una categoría de juego: se muestran aparte. Se ignoran repetidos sin distinguir mayúsculas.
 - **Usuarios reservados** (`admin`, `moderador`, `soporte`, `editor`, `modern_rpg`…) no se pueden elegir, para que nadie se haga pasar por el sitio.
 - **Avatar**: el de GitHub, sin subida propia en esta fase.
-- Los perfiles no entran al sitemap por ahora.
+- Los perfiles no entran al sitemap y llevan `noindex` hasta tener moderación (Fase 5).
+- El enlace "Editar perfil" en el perfil propio llega con la Tarea 19, junto con `/perfil`.
 
 ## Revisión de casos que el spec no dice
 - Dos personas eligen el mismo `username` a la vez: gana la primera, la segunda ve "Ese usuario ya está en uso" (no un error genérico).
@@ -66,7 +67,7 @@
 - [ ] Paso 4: tests en verde, lint y typecheck.
 - [ ] Paso 5: commit.
 
-### Tarea 18: Página pública `/u/[username]` y enlaces
+### Tarea 18: Página pública `/u/[username]` y enlaces — hecha
 
 **Archivos**
 - Crear: `src/app/u/[username]/page.tsx`, `src/components/profiles/{profile-header,favorites-grid,profile-reviews}.tsx`

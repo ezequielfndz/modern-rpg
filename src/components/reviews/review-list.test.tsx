@@ -4,6 +4,14 @@ import { describe, expect, it, vi } from "vitest";
 // Los botones de borrar usan el router y las acciones del servidor; acá no hacen falta.
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
 vi.mock("@/lib/reviews/actions", () => ({ deleteReview: vi.fn(), saveReview: vi.fn() }));
+// Enlace simple: así la prueba no depende del router de Next.
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}));
 
 import { RatingSummary } from "./rating-summary";
 import { ReviewList } from "./review-list";
@@ -14,6 +22,7 @@ function review(over: Partial<ReviewItem>): ReviewItem {
     id: "r1",
     user_id: "u1",
     author: "Ana",
+    username: "ana",
     rating: 8,
     body: "Una reseña normal con suficiente texto.",
     created_at: "2026-11-30T12:00:00Z",
@@ -32,6 +41,22 @@ describe("ReviewList", () => {
     expect(html).not.toContain("<img");
     expect(html).not.toContain("<b>Mal");
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+  });
+
+  it("el nombre del autor lleva a su perfil", () => {
+    const html = renderToStaticMarkup(
+      <ReviewList reviews={[review({ author: "Ana", username: "ana_rpg" })]} currentUserId={null} isAdmin={false} />,
+    );
+    expect(html).toContain('href="/u/ana_rpg"');
+    expect(html).toContain(">Ana</a>");
+  });
+
+  it("sin usuario público el nombre se muestra sin enlace", () => {
+    const html = renderToStaticMarkup(
+      <ReviewList reviews={[review({ author: "Ana", username: null })]} currentUserId={null} isAdmin={false} />,
+    );
+    expect(html).toContain("Ana");
+    expect(html).not.toContain("/u/");
   });
 
   it("avisa cuando todavía no hay reseñas", () => {
