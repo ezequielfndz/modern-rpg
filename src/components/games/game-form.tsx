@@ -13,6 +13,8 @@ type Props = {
   submitLabel: string;
   game?: GameRow;
   coverUrl?: string | null;
+  // Juego propuesto por la comunidad: puntaje y reseña del editor son opcionales.
+  optionalReview?: boolean;
 };
 
 // Mensajes en español para cada campo; la portada y el error general ya llegan en español.
@@ -26,7 +28,7 @@ const HELP: Record<string, string> = {
   review_body: "La reseña puede tener hasta 20.000 caracteres.",
 };
 
-export function GameForm({ action, submitLabel, game, coverUrl = null }: Props) {
+export function GameForm({ action, submitLabel, game, coverUrl = null, optionalReview = false }: Props) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const blobUrl = useRef<string | null>(null);
@@ -106,6 +108,15 @@ export function GameForm({ action, submitLabel, game, coverUrl = null }: Props) 
         </p>
       )}
 
+      {optionalReview && (
+        <>
+          <input type="hidden" name="from_community" value="1" />
+          <p className="rounded-md border border-border p-3 text-sm text-muted-foreground">
+            Juego propuesto por la comunidad: el puntaje y la reseña son opcionales.
+          </p>
+        </>
+      )}
+
       <div className="flex flex-col gap-2">
         <Label htmlFor="title">Título</Label>
         <Input {...field("title")} defaultValue={game?.title} maxLength={120} />
@@ -125,7 +136,7 @@ export function GameForm({ action, submitLabel, game, coverUrl = null }: Props) 
           {fieldError("release_year")}
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="rating">Puntaje (1 a 10)</Label>
+          <Label htmlFor="rating">Puntaje (1 a 10{optionalReview ? ", opcional" : ""})</Label>
           <Input {...field("rating")} type="number" min={1} max={10} step={1} defaultValue={game?.rating ?? undefined} />
           {fieldError("rating")}
         </div>
@@ -144,7 +155,7 @@ export function GameForm({ action, submitLabel, game, coverUrl = null }: Props) 
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="review_body">Reseña</Label>
+        <Label htmlFor="review_body">Reseña{optionalReview ? " (opcional)" : ""}</Label>
         <Textarea {...field("review_body")} defaultValue={game?.review_body ?? undefined} rows={10} />
         {fieldError("review_body")}
       </div>

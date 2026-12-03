@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+import { communityGameInputSchema } from "./community-schema";
 import { gameInputSchema } from "./schema";
 import { slugify, uniqueSlug } from "./slug";
 import { z } from "zod";
@@ -31,8 +32,14 @@ function readText(formData: FormData, name: string): string {
   return typeof v === "string" ? v : "";
 }
 
-function parseGame(formData: FormData) {
-  return gameInputSchema.safeParse({
+type GameFields = z.infer<typeof communityGameInputSchema>;
+
+// allowCommunity: al editar, el formulario marca los juegos propuestos por la comunidad (from_community=1)
+// y para esos puntaje y reseña son opcionales. La base lo vuelve a comprobar (games_editor_fields_required).
+function parseGame(formData: FormData, allowCommunity = false) {
+  const community = allowCommunity && formData.get("from_community") === "1";
+  const schema = community ? communityGameInputSchema : gameInputSchema;
+  return schema.safeParse({
     title: readText(formData, "title"),
     studio: readText(formData, "studio"),
     release_year: readText(formData, "release_year"),
@@ -40,7 +47,7 @@ function parseGame(formData: FormData) {
     genres: readList(formData, "genres"),
     review_body: readText(formData, "review_body"),
     rating: readText(formData, "rating"),
-  });
+  }) as z.ZodSafeParseResult<GameFields>;
 }
 
 // Devuelve la portada elegida (o null si no se eligió ninguna) o un mensaje de error.
@@ -106,7 +113,7 @@ export async function createGame(formData: FormData): Promise<SaveResult> {
 export async function updateGame(id: string, formData: FormData): Promise<SaveResult> {
   await requireAdmin();
 
-  const parsed = parseGame(formData);
+  const parsed = parseGame(formData, true);
   const cover = readCover(formData);
   const errors: FieldErrors = parsed.success ? {} : (z.flattenError(parsed.error).fieldErrors as FieldErrors);
   if (cover && "error" in cover) errors.cover = [cover.error];

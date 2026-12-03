@@ -11,6 +11,7 @@ export type GameRow = {
   review_body: string | null;
   rating: number | null;
   cover_path: string | null;
+  from_community?: boolean;
 };
 
 // Resultado de createGame y updateGame (ver actions.ts).

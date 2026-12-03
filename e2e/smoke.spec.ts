@@ -92,3 +92,8 @@ test("editar una propuesta pide iniciar sesión", async ({ page }) => {
   await page.goto("/aportes/00000000-0000-4000-8000-000000000000/editar");
   await expect(page).toHaveURL(/\/login/);
 });
+
+test("la cola de propuestas del panel pide iniciar sesión", async ({ page }) => {
+  await page.goto("/admin/propuestas");
+  await expect(page).toHaveURL(/\/login/);
+});

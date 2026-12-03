@@ -11,9 +11,14 @@ export default function AdminGamesPage() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-display text-3xl font-bold">Juegos</h1>
-        <Button asChild>
-          <Link href="/admin/juegos/nuevo">Agregar juego</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline">
+            <Link href="/admin/propuestas">Propuestas</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/admin/juegos/nuevo">Agregar juego</Link>
+          </Button>
+        </div>
       </div>
 
       <Suspense fallback={<p className="mt-6 text-muted-foreground">Cargando juegos…</p>}>

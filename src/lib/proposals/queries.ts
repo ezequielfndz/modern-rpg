@@ -1,6 +1,6 @@
-import { getCurrentUser } from "@/lib/auth/session";
+import { getCurrentUser, requireAdmin } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
-import type { Proposal } from "./types";
+import type { PendingProposal, Proposal } from "./types";
 
 const COLUMNS =
   "id, slug, title, studio, release_year, platforms, genres, cover_path, status, rejection_reason, proposed_at";
@@ -19,4 +19,19 @@ export async function listMyProposals(): Promise<Proposal[]> {
     .order("proposed_at", { ascending: false });
 
   return (data ?? []) as Proposal[];
+}
+
+// La cola de moderación: solo admins, las más viejas primero.
+export async function listPendingProposals(): Promise<PendingProposal[]> {
+  await requireAdmin();
+
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("games")
+    .select(`${COLUMNS}, proposer:profiles!proposed_by(username, display_name)`)
+    .eq("from_community", true)
+    .eq("status", "pending")
+    .order("proposed_at", { ascending: true });
+
+  return (data ?? []) as unknown as PendingProposal[];
 }
