@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReviewItem } from "@/lib/reviews/types";
+import { ReportButton } from "@/components/reports/report-button";
 import { DeleteReviewButton } from "./delete-review-button";
 
 // El texto de cada reseña se muestra siempre como texto: React escapa el contenido,
@@ -22,6 +23,7 @@ export function ReviewList({
       {reviews.map((review) => {
         const isOwn = currentUserId !== null && review.user_id === currentUserId;
         const canDelete = currentUserId !== null && (isOwn || isAdmin);
+        const canReport = currentUserId !== null && !isOwn;
         const date = new Date(review.created_at).toLocaleDateString("es-AR", {
           timeZone: "UTC",
           day: "numeric",
@@ -60,7 +62,7 @@ export function ReviewList({
                 </time>
               </header>
               <p className="mt-3 whitespace-pre-line leading-7">{review.body}</p>
-              {(isOwn || canDelete) && (
+              {(isOwn || canDelete || canReport) && (
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   {isOwn && (
                     <a
@@ -71,6 +73,7 @@ export function ReviewList({
                     </a>
                   )}
                   {canDelete && <DeleteReviewButton id={review.id} />}
+                  {canReport && <ReportButton targetType="review" targetId={review.id} />}
                 </div>
               )}
             </article>

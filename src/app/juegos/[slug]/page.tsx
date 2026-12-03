@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { EditorScore, GameReview, ProposedBy } from "@/components/games/game-review";
+import { GameReport } from "@/components/reports/game-report";
 import { ReviewsSection } from "@/components/reviews/reviews-section";
 import { coverUrl } from "@/lib/games/cover";
 import { gameJsonLd } from "@/lib/games/jsonld";
@@ -104,6 +105,14 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
         </dl>
 
         <GameReview body={game.review_body} />
+
+        {!game.is_placeholder && (
+          <div className="mt-6">
+            <Suspense fallback={null}>
+              <GameReport gameId={game.id} slug={game.slug} />
+            </Suspense>
+          </div>
+        )}
       </div>
 
       <div className="md:col-span-2">

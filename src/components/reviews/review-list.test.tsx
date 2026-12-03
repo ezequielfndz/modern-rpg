@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 // Los botones de borrar usan el router y las acciones del servidor; acá no hacen falta.
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
 vi.mock("@/lib/reviews/actions", () => ({ deleteReview: vi.fn(), saveReview: vi.fn() }));
+vi.mock("@/lib/reports/actions", () => ({ reportContent: vi.fn() }));
 // Enlace simple: así la prueba no depende del router de Next.
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -122,5 +123,31 @@ describe("RatingSummary", () => {
     const html = renderToStaticMarkup(<RatingSummary ratings={[7]} />);
     expect(html).toContain("1 puntuación");
     expect(html).not.toContain("1 puntuaciones");
+  });
+});
+
+describe("ReviewList: reportar reseñas", () => {
+  it("quien tiene sesión puede reportar la reseña de otra persona", () => {
+    const html = renderToStaticMarkup(
+      <ReviewList reviews={[review({ user_id: "u1" })]} currentUserId="u2" isAdmin={false} />,
+    );
+
+    expect(html).toContain("Reportar");
+  });
+
+  it("no se puede reportar la reseña propia", () => {
+    const html = renderToStaticMarkup(
+      <ReviewList reviews={[review({ user_id: "u1" })]} currentUserId="u1" isAdmin={false} />,
+    );
+
+    expect(html).not.toContain("Reportar");
+  });
+
+  it("sin sesión no aparece el botón de reportar", () => {
+    const html = renderToStaticMarkup(
+      <ReviewList reviews={[review({ user_id: "u1" })]} currentUserId={null} isAdmin={false} />,
+    );
+
+    expect(html).not.toContain("Reportar");
   });
 });

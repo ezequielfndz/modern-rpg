@@ -97,3 +97,8 @@ test("la cola de propuestas del panel pide iniciar sesión", async ({ page }) =>
   await page.goto("/admin/propuestas");
   await expect(page).toHaveURL(/\/login/);
 });
+
+test("el panel de reportes pide iniciar sesión", async ({ page }) => {
+  await page.goto("/admin/reportes");
+  await expect(page).toHaveURL(/\/login/);
+});
