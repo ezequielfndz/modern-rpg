@@ -77,3 +77,18 @@ test("la página de mi perfil pide iniciar sesión", async ({ page }) => {
   await page.goto("/perfil");
   await expect(page).toHaveURL(/\/login/);
 });
+
+test("mis aportes pide iniciar sesión", async ({ page }) => {
+  await page.goto("/aportes");
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test("proponer un juego pide iniciar sesión", async ({ page }) => {
+  await page.goto("/aportes/nuevo");
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test("editar una propuesta pide iniciar sesión", async ({ page }) => {
+  await page.goto("/aportes/00000000-0000-4000-8000-000000000000/editar");
+  await expect(page).toHaveURL(/\/login/);
+});
