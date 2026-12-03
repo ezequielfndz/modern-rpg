@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
+import { EditorScore, GameReview, ProposedBy } from "@/components/games/game-review";
 import { ReviewsSection } from "@/components/reviews/reviews-section";
 import { coverUrl } from "@/lib/games/cover";
+import { gameJsonLd } from "@/lib/games/jsonld";
 import { getGameBySlug } from "@/lib/games/queries";
 import { SITE_URL } from "@/lib/site";
 
@@ -17,7 +19,10 @@ export async function generateMetadata({ params }: PageProps<"/juegos/[slug]">):
   if (!game) return { title: "Juego no encontrado | Modern RPG" };
 
   const cover = coverUrl(game.cover_path);
-  const description = `Reseña de ${game.title} (${game.studio}, ${game.release_year}): ${game.rating}/10.`;
+  const description =
+    game.rating === null
+      ? `Ficha de ${game.title} (${game.studio}, ${game.release_year}).`
+      : `Reseña de ${game.title} (${game.studio}, ${game.release_year}): ${game.rating}/10.`;
   return {
     title: `${game.title} | Modern RPG`,
     description,
@@ -29,7 +34,8 @@ export async function generateMetadata({ params }: PageProps<"/juegos/[slug]">):
       url: `${SITE_URL}/juegos/${game.slug}`,
       images: cover ? [{ url: cover }] : undefined,
     },
-    robots: game.is_placeholder ? { index: false } : undefined,
+    // Sin puntaje del editor es una ficha casi vacía: no se indexa.
+    robots: game.is_placeholder || game.rating === null ? { index: false } : undefined,
   };
 }
 
@@ -56,23 +62,7 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
 
   const cover = coverUrl(game.cover_path);
 
-  // Datos estructurados para buscadores. Los juegos de ejemplo no los llevan.
-  // Se escapa "<" para que el contenido no pueda cerrar la etiqueta <script>.
-  const jsonLd = game.is_placeholder
-    ? null
-    : JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Review",
-        itemReviewed: {
-          "@type": "VideoGame",
-          name: game.title,
-          genre: game.genres,
-          gamePlatform: game.platforms,
-          publisher: { "@type": "Organization", name: game.studio },
-        },
-        reviewRating: { "@type": "Rating", ratingValue: game.rating, bestRating: 10, worstRating: 1 },
-        author: { "@type": "Person", name: "Ezequiel" },
-      }).replace(/</g, "\\u003c");
+  const jsonLd = gameJsonLd(game);
 
   return (
     <div className="mt-6 grid gap-8 md:grid-cols-[18rem_1fr]">
@@ -96,11 +86,12 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
         <p className="mt-2 text-muted-foreground">
           {game.studio} · {game.release_year}
         </p>
+        <ProposedBy username={game.proposed_by_username} />
 
         <dl className="glass mt-6 grid gap-4 rounded-xl p-5 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-muted-foreground">Puntaje de Ezequiel</dt>
-            <dd className="mt-1 font-display text-3xl font-bold text-primary">{game.rating}<span className="sr-only"> de 10</span></dd>
+            <dd className="mt-1 font-display text-3xl font-bold text-primary"><EditorScore rating={game.rating} /></dd>
           </div>
           <div>
             <dt className="text-sm text-muted-foreground">Plataformas</dt>
@@ -112,11 +103,7 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
           </div>
         </dl>
 
-        <h2 className="mt-8 font-display text-2xl font-bold">Reseña</h2>
-        {/* Texto plano: React escapa el contenido, nunca se interpreta como HTML. */}
-        <p className="mt-3 max-w-prose whitespace-pre-line leading-7">
-          {game.review_body || "La reseña de este juego todavía no está escrita."}
-        </p>
+        <GameReview body={game.review_body} />
       </div>
 
       <div className="md:col-span-2">

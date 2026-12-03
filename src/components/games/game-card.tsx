@@ -30,9 +30,16 @@ export function GameCard({ game }: { game: GameSummary }) {
             Ejemplo
           </span>
         )}
-        <span className="absolute bottom-2 right-2 rounded-md bg-primary px-2 py-0.5 text-sm font-semibold text-primary-foreground">
-          {game.rating}<span className="sr-only"> de 10</span>
-        </span>
+        {game.from_community && (
+          <span className="absolute right-2 top-2 rounded-md bg-background/90 px-2 py-0.5 text-xs font-medium">
+            Comunidad
+          </span>
+        )}
+        {game.rating !== null && (
+          <span className="absolute bottom-2 right-2 rounded-md bg-primary px-2 py-0.5 text-sm font-semibold text-primary-foreground">
+            {game.rating}<span className="sr-only"> de 10</span>
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="text-lg font-bold leading-tight">

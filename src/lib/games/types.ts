@@ -1,4 +1,5 @@
 // Fila de public.games tal como la usa el panel de administración.
+// rating y review_body son null en los juegos propuestos por la comunidad que el editor todavía no reseñó.
 export type GameRow = {
   id: string;
   slug: string;
@@ -7,8 +8,8 @@ export type GameRow = {
   release_year: number;
   platforms: string[];
   genres: string[];
-  review_body: string;
-  rating: number;
+  review_body: string | null;
+  rating: number | null;
   cover_path: string | null;
 };
 
@@ -26,10 +27,14 @@ export type GameSummary = {
   release_year: number;
   platforms: string[];
   genres: string[];
-  rating: number;
+  rating: number | null;
   cover_path: string | null;
   is_placeholder: boolean;
+  from_community?: boolean;
 };
 
 // Lo que muestra la página de un juego.
-export type GamePublic = GameSummary & { review_body: string };
+export type GamePublic = GameSummary & {
+  review_body: string | null;
+  proposed_by_username: string | null;
+};

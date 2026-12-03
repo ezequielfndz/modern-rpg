@@ -62,7 +62,7 @@ async function GamesTable() {
               <th scope="row" className="py-3 pr-4 font-medium">{game.title}</th>
               <td className="py-3 pr-4">{game.studio}</td>
               <td className="py-3 pr-4">{game.release_year}</td>
-              <td className="py-3 pr-4">{game.rating}/10</td>
+              <td className="py-3 pr-4">{game.rating === null ? "Sin puntaje" : `${game.rating}/10`}</td>
               <td className="py-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Button asChild variant="outline" size="sm">

@@ -126,7 +126,7 @@ export function GameForm({ action, submitLabel, game, coverUrl = null }: Props) 
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="rating">Puntaje (1 a 10)</Label>
-          <Input {...field("rating")} type="number" min={1} max={10} step={1} defaultValue={game?.rating} />
+          <Input {...field("rating")} type="number" min={1} max={10} step={1} defaultValue={game?.rating ?? undefined} />
           {fieldError("rating")}
         </div>
       </div>
@@ -145,7 +145,7 @@ export function GameForm({ action, submitLabel, game, coverUrl = null }: Props) 
 
       <div className="flex flex-col gap-2">
         <Label htmlFor="review_body">Reseña</Label>
-        <Textarea {...field("review_body")} defaultValue={game?.review_body} rows={10} />
+        <Textarea {...field("review_body")} defaultValue={game?.review_body ?? undefined} rows={10} />
         {fieldError("review_body")}
       </div>
 
