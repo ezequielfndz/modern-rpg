@@ -126,3 +126,10 @@ test("mi perfil pide iniciar sesión y vuelve ahí", async ({ page }) => {
   await page.goto("/mi-perfil");
   await expect(page).toHaveURL(/\/login\?next=%2Fmi-perfil/);
 });
+
+test("la portada invita a proponer un juego", async ({ page }) => {
+  await page.goto("/");
+  const banda = page.getByRole("region", { name: "¿Falta tu juego favorito?" });
+  await expect(banda).toBeVisible();
+  await expect(banda.getByRole("link", { name: "Proponer un juego" })).toHaveAttribute("href", "/aportes/nuevo");
+});

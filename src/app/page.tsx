@@ -82,6 +82,23 @@ export default function Home() {
         </ul>
       </section>
 
+      <section aria-labelledby="falta-juego" className="mx-auto w-full max-w-6xl px-4 pb-8">
+        <div className="glass flex flex-col gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="max-w-xl">
+            <h2 id="falta-juego" className="font-display text-2xl font-bold">
+              ¿Falta tu juego favorito?
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Proponelo con su portada y datos básicos. Lo revisamos y, si cumple las reglas,
+              queda publicado para que todos lo reseñen.
+            </p>
+          </div>
+          <Button asChild size="lg" className="shrink-0">
+            <Link href="/aportes/nuevo">Proponer un juego</Link>
+          </Button>
+        </div>
+      </section>
+
       <section aria-labelledby="invitacion" className="mx-auto w-full max-w-6xl px-4 pb-8">
         <div className="glass relative overflow-hidden rounded-2xl p-8 sm:p-12">
           <div className="hero-glow absolute inset-0 opacity-60" aria-hidden="true" />
