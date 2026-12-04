@@ -46,4 +46,12 @@ describe("AuthButton", () => {
     const admin = renderToStaticMarkup(await AuthButton());
     expect(admin).toContain('href="/admin/juegos"');
   });
+
+  it("los enlaces pueden pasar a otra línea en pantallas chicas", async () => {
+    getCurrentUser.mockResolvedValue({ id: "a1", email: "a@b.c", role: "admin" });
+
+    const html = renderToStaticMarkup(await AuthButton());
+
+    expect(html).toContain("flex-wrap");
+  });
 });

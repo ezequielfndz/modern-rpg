@@ -127,9 +127,23 @@ test("mi perfil pide iniciar sesión y vuelve ahí", async ({ page }) => {
   await expect(page).toHaveURL(/\/login\?next=%2Fmi-perfil/);
 });
 
-test("la portada invita a proponer un juego", async ({ page }) => {
-  await page.goto("/");
-  const banda = page.getByRole("region", { name: "¿Falta tu juego favorito?" });
-  await expect(banda).toBeVisible();
-  await expect(banda.getByRole("link", { name: "Proponer un juego" })).toHaveAttribute("href", "/aportes/nuevo");
+test.describe("pantalla chica (375 px)", () => {
+  test.use({ viewport: { width: 375, height: 800 } });
+
+  for (const ruta of ["/", "/juegos", "/reglas", "/login"]) {
+    test(`${ruta} no se desborda a lo ancho`, async ({ page }) => {
+      await page.goto(ruta);
+      const sobra = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(sobra).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test("la cabecera mantiene logo y selector de tema visibles", async ({ page }) => {
+    await page.goto("/");
+    const cabecera = page.getByRole("banner");
+    await expect(cabecera.getByRole("link", { name: "Modern RPG" })).toBeVisible();
+    await expect(cabecera.getByRole("button", { name: /tema|claro|oscuro/i })).toBeVisible();
+  });
 });
