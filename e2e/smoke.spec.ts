@@ -121,3 +121,8 @@ test("el pie enlaza a las reglas y el sitemap las lista", async ({ page, request
   const sitemap = await request.get("/sitemap.xml");
   expect(await sitemap.text()).toContain("/reglas");
 });
+
+test("mi perfil pide iniciar sesión y vuelve ahí", async ({ page }) => {
+  await page.goto("/mi-perfil");
+  await expect(page).toHaveURL(/\/login\?next=%2Fmi-perfil/);
+});
