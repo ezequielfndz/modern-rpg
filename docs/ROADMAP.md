@@ -42,8 +42,17 @@ Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](supe
 - [x] Edición en `/perfil` y acceso desde la cabecera
 - Detalles en [0009](decisiones/0009-perfiles.md).
 
-## Fase 5: aportes de la comunidad (siguiente)
-Juegos y portadas propuestos por usuarios, con aprobación, panel de moderación, reportes y reglas.
+## Fase 5: aportes de la comunidad (hecha)
+- [x] Base de datos: juegos pendientes, publicados o rechazados, con RLS y pgTAP
+- [x] Proponer juegos con portada y corregir los rechazados (`/aportes`)
+- [x] Juegos sin reseña del editor en la parte pública, con «Propuesto por»
+- [x] Panel de moderación: aprobar, rechazar con motivo y editar (`/admin/propuestas`)
+- [x] Reportes de juegos y reseñas, y panel `/admin/reportes`
+- [x] Reglas de la comunidad (`/reglas`)
+- Detalles en [0010](decisiones/0010-aportes-y-moderacion.md).
+
+## Fase 5 bis: diseño (siguiente)
+Revisión de contraste y de pantallas chicas (375, 768, 1024 y 1440 px) antes de seguir con funciones nuevas.
 
 ## Fase 6: reseña de la semana
 Votación semanal, una ganadora global, reseña destacada en la portada.

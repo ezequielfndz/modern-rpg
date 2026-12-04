@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
+
+export const metadata: Metadata = {
+  title: "Reglas de la comunidad | Modern RPG",
+  description: "Qué se puede publicar en Modern RPG: portadas, reseñas, propuestas de juegos y reportes.",
+};
+
+const h2 = "mt-10 font-display text-2xl font-bold";
+const p = "mt-3 leading-7";
+const ul = "mt-3 flex list-disc flex-col gap-2 pl-6 leading-7";
+
+// Texto estático: no lee datos ni sesión.
+export default function RulesPage() {
+  return (
+    <div className="relative mx-auto w-full max-w-6xl overflow-x-clip px-4 py-10">
+      <ArcaneBackdrop className="top-24 -right-48 w-[52rem]" />
+      <article className="max-w-prose">
+        <h1 className="font-display text-3xl font-bold">Reglas de la comunidad</h1>
+        <p className={`${p} text-muted-foreground`}>
+          Modern RPG es un sitio chico y hecho con cariño. Las reglas son pocas y se aplican con criterio: la idea es
+          que opinar de juegos sea un buen rato para todas las personas.
+        </p>
+
+        <h2 className={h2}>Portadas</h2>
+        <p className={p}>Cada portada que se sube la revisa un administrador antes de que se vea en el sitio. No se aceptan:</p>
+        <ul className={ul}>
+          <li>Imágenes ilegales.</li>
+          <li>Imágenes sexualizadas o de tono subido.</li>
+          <li>Imágenes que no tenés derecho a usar. Subí la portada oficial del juego o una propia, y confirmá en el formulario que podés usarla.</li>
+        </ul>
+        <p className={p}>Formatos JPG, PNG o WebP, de hasta 5 MB.</p>
+
+        <h2 className={h2}>Reseñas y perfiles</h2>
+        <ul className={ul}>
+          <li>Opiná del juego, no ataques a otras personas. Se puede disentir con respeto.</li>
+          <li>Nada de spam, publicidad ni enlaces que no vengan al caso.</li>
+          <li>No publiques datos personales tuyos ni de otras personas.</li>
+          <li>No te hagas pasar por el sitio ni por otra persona; algunos nombres de usuario están reservados por eso.</li>
+        </ul>
+
+        <h2 className={h2}>Propuestas de juegos</h2>
+        <p className={p}>
+          Cualquier persona con sesión puede{" "}
+          <Link href="/aportes/nuevo" className="text-primary underline underline-offset-4">
+            proponer un juego
+          </Link>
+          , y puede tener varias propuestas a la vez.
+        </p>
+        <ul className={ul}>
+          <li>Todo juego queda en revisión hasta que un administrador lo aprueba.</li>
+          <li>Si se rechaza, vas a ver el motivo en «Mis aportes». Podés corregirlo y reenviarlo.</li>
+          <li>Si el juego ya está en el sitio, no hace falta proponerlo de nuevo.</li>
+          <li>Un juego propuesto puede aparecer sin reseña del editor; eso es normal.</li>
+        </ul>
+
+        <h2 className={h2}>Reportes</h2>
+        <p className={p}>
+          Si ves un juego o una reseña que no cumple estas reglas, usá el botón «Reportar». Elegí un motivo (ilegal,
+          sexual o inapropiado, spam, derechos de autor u otro) y, si querés, sumá un detalle. Un administrador lo
+          revisa. Cada persona puede reportar cada contenido una vez.
+        </p>
+
+        <h2 className={h2}>Qué pasa si no se cumplen</h2>
+        <p className={p}>
+          Se rechaza o se quita el contenido. Si se repite o es grave, se puede suspender el acceso a la cuenta. Estas
+          reglas pueden cambiar a medida que crece la comunidad.
+        </p>
+      </article>
+    </div>
+  );
+}

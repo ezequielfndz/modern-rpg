@@ -1,19 +1,21 @@
 # Modern RPG
 
-Sitio de nicho sobre juegos RPG: reseñas de Ezequiel, reseñas y puntuaciones de la comunidad, y perfiles con juegos y personajes favoritos. Más adelante: aportes de la comunidad, reseña de la semana, insignias y discusiones.
+Sitio de nicho sobre juegos RPG: reseñas de Ezequiel, reseñas y puntuaciones de la comunidad, perfiles con juegos y personajes favoritos, y juegos propuestos por la comunidad con moderación. Más adelante: reseña de la semana, insignias y discusiones.
 
 En línea: <https://modern-rpg.vercel.app>
 
 Es también una pieza de portafolio: frontend cuidado (tema oscuro y claro, estilo glass), base de datos con permisos reales (RLS) probados con pgTAP, autenticación con GitHub, un CRUD completo y documentación del proceso.
 
-> Estado: fases 0 a 4 hechas. Sigue la fase 5 (aportes de la comunidad). Ver el [roadmap](docs/ROADMAP.md).
+> Estado: fases 0 a 5 hechas. Sigue una revisión de diseño y luego la fase 6 (reseña de la semana). Ver el [roadmap](docs/ROADMAP.md).
 
 ## Qué se puede hacer hoy
 
 - Ver el catálogo de juegos con búsqueda y filtro por género, y la ficha de cada juego con la reseña de Ezequiel.
 - Iniciar sesión con GitHub, escribir una reseña (con puntuación opcional del 1 al 10), editarla y borrarla.
 - Tener un perfil público (`/u/<usuario>`) con nombre, descripción, reseñas, un juego favorito por categoría y hasta 3 personajes favoritos; se edita desde `/perfil`.
-- Si sos admin: crear, editar y borrar juegos con portada desde el panel (`/admin/juegos`).
+- Proponer un juego con su portada (`/aportes`), ver si está en revisión, publicado o rechazado (con el motivo) y corregirlo.
+- Reportar juegos y reseñas que no cumplan las [reglas](https://modern-rpg.vercel.app/reglas).
+- Si sos admin: aprobar o rechazar propuestas (`/admin/propuestas`), resolver reportes (`/admin/reportes`) y crear, editar y borrar juegos con portada desde el panel (`/admin/juegos`).
 
 ## Stack
 
@@ -53,4 +55,4 @@ Scripts disponibles:
 - [Decisiones técnicas](docs/decisiones/): por qué se eligió cada cosa.
 - [Diseño original](docs/superpowers/specs/2026-11-29-rpg-resenas-design.md): qué se construye y por qué.
 - [Diseño de la comunidad](docs/superpowers/specs/2026-11-30-comunidad-design.md): hacia dónde crece el sitio.
-- [Plan de las fases 0 a 3](docs/superpowers/plans/2026-11-29-rpg-resenas-fases-0-3.md) y [plan de la fase 4](docs/superpowers/plans/2026-12-01-fase-4-perfiles.md).
+- [Plan de las fases 0 a 3](docs/superpowers/plans/2026-11-29-rpg-resenas-fases-0-3.md), [plan de la fase 4](docs/superpowers/plans/2026-12-01-fase-4-perfiles.md) y [plan de la fase 5](docs/superpowers/plans/2026-12-02-fase-5-aportes-comunidad.md).

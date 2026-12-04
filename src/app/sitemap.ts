@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: SITE_URL },
     { url: `${SITE_URL}/juegos` },
+    { url: `${SITE_URL}/reglas` },
   ];
 
   try {

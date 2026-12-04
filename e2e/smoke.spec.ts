@@ -102,3 +102,22 @@ test("el panel de reportes pide iniciar sesión", async ({ page }) => {
   await page.goto("/admin/reportes");
   await expect(page).toHaveURL(/\/login/);
 });
+
+test("las reglas de la comunidad cargan con sus apartados", async ({ page }) => {
+  await page.goto("/reglas");
+  await expect(page.getByRole("heading", { name: "Reglas de la comunidad", level: 1 })).toBeVisible();
+  for (const name of ["Portadas", "Reseñas y perfiles", "Propuestas de juegos", "Reportes", "Qué pasa si no se cumplen"]) {
+    await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
+  }
+});
+
+test("el pie enlaza a las reglas y el sitemap las lista", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Reglas de la comunidad" })).toHaveAttribute(
+    "href",
+    "/reglas",
+  );
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(await sitemap.text()).toContain("/reglas");
+});
