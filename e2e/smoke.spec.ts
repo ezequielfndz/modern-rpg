@@ -166,3 +166,18 @@ test("la portada invita a proponer un juego", async ({ page }) => {
   await expect(banda).toBeVisible();
   await expect(banda.getByRole("link", { name: "Proponer un juego" })).toHaveAttribute("href", "/aportes/nuevo");
 });
+
+test("la portada tiene el apartado de la reseña de la semana", async ({ page }) => {
+  await page.goto("/");
+  const apartado = page.getByRole("region", { name: "Reseña de la semana" });
+  await expect(apartado).toBeVisible();
+  await expect(apartado.getByRole("link", { name: /votar esta semana/i })).toHaveAttribute("href", "/semana");
+});
+
+test("la tarjeta de la portada y el pie llevan a la página de la semana", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Votar esta semana" }).first()).toHaveAttribute("href", "/semana");
+  await expect(
+    page.getByRole("navigation", { name: "Pie de página" }).getByRole("link", { name: "Reseña de la semana" }),
+  ).toHaveAttribute("href", "/semana");
+});

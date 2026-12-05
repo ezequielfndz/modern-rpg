@@ -12,12 +12,15 @@ export function ReviewList({
   currentUserId,
   isAdmin,
   voting,
+  winnerIds,
 }: {
   reviews: ReviewItem[];
   currentUserId: string | null;
   isAdmin: boolean;
   // Si se pasa, las reseñas de esta semana se pueden votar. currentWeek es el lunes (AAAA-MM-DD).
   voting?: { currentWeek: string; myVoteId: string | null };
+  // Ids de las reseñas que ganaron alguna semana: llevan la marca "Reseña de la semana".
+  winnerIds?: ReadonlySet<string>;
 }) {
   if (reviews.length === 0) {
     return <p className="text-muted-foreground">Todavía no hay reseñas. Podés ser la primera persona.</p>;
@@ -55,6 +58,11 @@ export function ReviewList({
                     (review.author ?? "Anónimo")
                   )}
                 </h3>
+                {winnerIds?.has(review.id) && (
+                  <span className="rounded-md border border-primary/60 px-2 py-0.5 text-xs font-medium text-primary">
+                    Reseña de la semana
+                  </span>
+                )}
                 {isOwn && (
                   <span className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground">
                     Tu reseña

@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
+import { FeaturedReview } from "@/components/votes/featured-review";
 import { Button } from "@/components/ui/button";
 
 const SECCIONES: {
@@ -26,7 +28,9 @@ const SECCIONES: {
   {
     titulo: "Reseña de la semana",
     texto: "Cada semana la comunidad vota la mejor reseña y queda destacada.",
-    estado: "Próximamente",
+    estado: "Disponible",
+    href: "/semana",
+    accion: "Votar esta semana",
   },
 ];
 
@@ -81,6 +85,10 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <Suspense fallback={null}>
+        <FeaturedReview />
+      </Suspense>
 
       <section aria-labelledby="falta-juego" className="mx-auto w-full max-w-6xl px-4 pb-8">
         <div className="glass flex flex-col gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">

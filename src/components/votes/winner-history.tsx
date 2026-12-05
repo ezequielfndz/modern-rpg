@@ -1,15 +1,7 @@
 import Link from "next/link";
 import type { Winner } from "@/lib/votes/types";
 import { excerpt } from "./excerpt";
-
-function weekLabel(weekStart: string): string {
-  const date = new Date(`${weekStart}T12:00:00Z`).toLocaleDateString("es-AR", {
-    timeZone: "UTC",
-    day: "numeric",
-    month: "long",
-  });
-  return `Semana del ${date}`;
-}
+import { weekLabel } from "./week-label";
 
 // Las ganadoras de las semanas ya cerradas, con su conteo de votos.
 export function WinnerHistory({ winners }: { winners: Winner[] }) {

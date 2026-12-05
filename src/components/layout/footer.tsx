@@ -9,6 +9,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
     title: "Comunidad",
     links: [
       { href: "/login", label: "Iniciar sesión" },
+      { href: "/semana", label: "Reseña de la semana" },
       { href: "/aportes/nuevo", label: "Proponer un juego" },
       { href: "/reglas", label: "Reglas de la comunidad" },
     ],
