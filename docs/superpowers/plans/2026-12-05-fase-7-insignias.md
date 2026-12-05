@@ -121,3 +121,15 @@ Preguntas abiertas:
 - Crear: `docs/decisiones/0013-insignias-y-personalizacion.md`
 
 - [ ] Paso 1: test e2e: `/reglas` tiene el apartado «Insignias». Paso 2: falla. Paso 3: texto (son cosméticas, no se compran, nunca se quitan salvo abuso, una por logro) y ADR (se guardan vs se calculan, función repetible vs cron, fondos en código). Paso 4: todo en verde. Paso 5: commit.
+
+## Decisiones confirmadas (Ezequiel)
+- Se suma **Beta tester** (manual, fondo «Plano»): la da él desde el SQL Editor; no la calcula `award_badges()`. Por ahora es la única manual.
+- Las demás insignias del catálogo quedan como están (primera reseña, cronista, cartografía, cuatro estrellas, reseña de la semana, leyenda semanal, pionero).
+- En el perfil las insignias se ven **destacadas al lado del nombre**, cada una con una descripción breve al pasar el cursor (también con foco de teclado y toque).
+
+## Tareas (numeración actualizada)
+- **39** Migración de Beta tester: columna `badges.manual`, fila `beta_tester`, y limpieza del perfil si se quita una insignia. + guía `docs/guias/insignias-manuales.md`.
+- **40** `src/lib/badges`: `listBadgeCatalog`, `listUserBadges`, `awardBadges` (nunca lanza), `saveCosmetics`, `BACKGROUNDS` (pergamino, brasas, bosque, mapa_estelar, vitral, corona, aurora, pergamino_dorado, plano).
+- **41** Perfil público: insignias junto al nombre con tooltip, estantería de ganadas y bloqueadas, fondo del perfil, íconos SVG originales; `awardBadges()` en un Suspense en perfiles y `/semana`.
+- **42** `/perfil`: formulario para elegir insignia destacada y fondo.
+- **43** `/reglas` + ADR 0013 + ROADMAP/README.
