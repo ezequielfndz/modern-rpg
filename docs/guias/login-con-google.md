@@ -8,7 +8,8 @@ El código ya está listo. El botón «Continuar con Google» aparece cuando `NE
 1. Entrá a <https://console.cloud.google.com> y creá un proyecto llamado «Modern RPG».
 2. Abrí **APIs y servicios → Pantalla de consentimiento de OAuth** (o **Google Auth Platform**).
 3. Tipo de usuario: **Externo**. Nombre de la aplicación: «Modern RPG». Completá el correo de asistencia y el de contacto.
-4. Dominios autorizados: `supabase.co` (por la dirección de retorno de Supabase) y, si te lo pide, `vercel.app`.
+4. Dominios autorizados: `mevzluugqkkdksxmtvbh.supabase.co` (el dominio de tu proyecto de Supabase) y `modern-rpg.vercel.app`.
+   Página principal: `https://modern-rpg.vercel.app`. Política de privacidad: `https://modern-rpg.vercel.app/privacidad`. Condiciones del servicio: `https://modern-rpg.vercel.app/terminos`. Esas dos páginas tienen que estar desplegadas antes de publicar la aplicación.
 5. Permisos (scopes): `openid`, `.../auth/userinfo.email` y `.../auth/userinfo.profile`. Son los básicos y no requieren verificación.
 6. **Publicá la aplicación** (estado «En producción»). Si queda en «Pruebas», solo entran los usuarios de prueba que cargues a mano.
 

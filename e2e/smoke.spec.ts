@@ -130,7 +130,7 @@ test("mi perfil pide iniciar sesión y vuelve ahí", async ({ page }) => {
 test.describe("pantalla chica (375 px)", () => {
   test.use({ viewport: { width: 375, height: 800 } });
 
-  for (const ruta of ["/", "/juegos", "/reglas", "/login"]) {
+  for (const ruta of ["/", "/juegos", "/reglas", "/login", "/privacidad", "/terminos"]) {
     test(`${ruta} no se desborda a lo ancho`, async ({ page }) => {
       await page.goto(ruta);
       const sobra = await page.evaluate(
@@ -185,4 +185,37 @@ test("la tarjeta de la portada y el pie llevan a la página de la semana", async
 test("la pantalla de acceso ofrece GitHub", async ({ page }) => {
   await page.goto("/login");
   await expect(page.getByRole("button", { name: "Continuar con GitHub" })).toBeVisible();
+});
+
+test("la política de privacidad carga con sus apartados", async ({ page }) => {
+  await page.goto("/privacidad");
+  await expect(page.getByRole("heading", { name: "Política de privacidad", level: 1 })).toBeVisible();
+  for (const name of [
+    "Qué datos guardamos",
+    "Para qué los usamos",
+    "Con quién los compartimos",
+    "Tus derechos",
+    "Datos de Google",
+  ]) {
+    await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
+  }
+});
+
+test("los términos del servicio cargan con sus apartados", async ({ page }) => {
+  await page.goto("/terminos");
+  await expect(page.getByRole("heading", { name: "Términos del servicio", level: 1 })).toBeVisible();
+  for (const name of ["Tu cuenta", "Lo que publicás", "Moderación", "Sin garantías", "Contacto"]) {
+    await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
+  }
+});
+
+test("el pie enlaza a privacidad y términos, y el sitemap los lista", async ({ page, request }) => {
+  await page.goto("/");
+  const pie = page.getByRole("contentinfo");
+  await expect(pie.getByRole("link", { name: "Política de privacidad" })).toHaveAttribute("href", "/privacidad");
+  await expect(pie.getByRole("link", { name: "Términos del servicio" })).toHaveAttribute("href", "/terminos");
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/privacidad");
+  expect(sitemap).toContain("/terminos");
 });

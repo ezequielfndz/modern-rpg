@@ -22,6 +22,8 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
         label: "Código en GitHub",
         external: true,
       },
+      { href: "/privacidad", label: "Política de privacidad" },
+      { href: "/terminos", label: "Términos del servicio" },
     ],
   },
 ];
