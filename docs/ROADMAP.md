@@ -63,6 +63,11 @@ Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](supe
 - [x] Reglas de la votación en `/reglas`
 - Detalles en [0011](decisiones/0011-resena-de-la-semana.md).
 
+## Fase 6 bis: formas de entrar (en curso)
+- [x] Acceso con Google (código listo; se activa con la guía [login-con-google](guias/login-con-google.md))
+- [ ] Registro con email: por evaluar (enlace por email o contraseña, correo propio, captcha y condiciones para votar)
+- Detalles en [0012](decisiones/0012-acceso-con-google.md).
+
 ## Fase 7: insignias y personalización
 Recompensas cosméticas para el perfil.
 

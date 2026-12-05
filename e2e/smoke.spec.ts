@@ -181,3 +181,8 @@ test("la tarjeta de la portada y el pie llevan a la página de la semana", async
     page.getByRole("navigation", { name: "Pie de página" }).getByRole("link", { name: "Reseña de la semana" }),
   ).toHaveAttribute("href", "/semana");
 });
+
+test("la pantalla de acceso ofrece GitHub", async ({ page }) => {
+  await page.goto("/login");
+  await expect(page.getByRole("button", { name: "Continuar con GitHub" })).toBeVisible();
+});

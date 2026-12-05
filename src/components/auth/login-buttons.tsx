@@ -6,10 +6,16 @@ import { createClient } from "@/lib/supabase/client";
 
 type Provider = "github" | "google";
 
-// Google se agrega a esta lista cuando esté configurado en Supabase.
-const PROVIDERS: { id: Provider; label: string }[] = [
-  { id: "github", label: "Continuar con GitHub" },
-];
+// Google se muestra solo si NEXT_PUBLIC_GOOGLE_LOGIN=1, o sea, cuando ya está activado en Supabase
+// (ver docs/guias/login-con-google.md). Así el botón nunca aparece antes de funcionar.
+function availableProviders(): { id: Provider; label: string }[] {
+  const providers: { id: Provider; label: string }[] = [];
+  if (process.env.NEXT_PUBLIC_GOOGLE_LOGIN === "1") {
+    providers.push({ id: "google", label: "Continuar con Google" });
+  }
+  providers.push({ id: "github", label: "Continuar con GitHub" });
+  return providers;
+}
 
 export function LoginButtons() {
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +46,7 @@ export function LoginButtons() {
 
   return (
     <div className="flex flex-col gap-3">
-      {PROVIDERS.map((provider) => (
+      {availableProviders().map((provider) => (
         <button
           key={provider.id}
           type="button"
