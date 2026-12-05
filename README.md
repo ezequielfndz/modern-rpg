@@ -6,7 +6,7 @@ En línea: <https://modern-rpg.vercel.app>
 
 Es también una pieza de portafolio: frontend cuidado (tema oscuro y claro, estilo glass), base de datos con permisos reales (RLS) probados con pgTAP, autenticación con GitHub, un CRUD completo y documentación del proceso.
 
-> Estado: fases 0 a 5 hechas. Sigue una revisión de diseño y luego la fase 6 (reseña de la semana). Ver el [roadmap](docs/ROADMAP.md).
+> Estado: fases 0 a 6 hechas (incluida la revisión de diseño). Sigue la fase 7 (insignias). Ver el [roadmap](docs/ROADMAP.md).
 
 ## Qué se puede hacer hoy
 
@@ -55,4 +55,4 @@ Scripts disponibles:
 - [Decisiones técnicas](docs/decisiones/): por qué se eligió cada cosa.
 - [Diseño original](docs/superpowers/specs/2026-11-29-rpg-resenas-design.md): qué se construye y por qué.
 - [Diseño de la comunidad](docs/superpowers/specs/2026-11-30-comunidad-design.md): hacia dónde crece el sitio.
-- [Plan de las fases 0 a 3](docs/superpowers/plans/2026-11-29-rpg-resenas-fases-0-3.md), [plan de la fase 4](docs/superpowers/plans/2026-12-01-fase-4-perfiles.md) y [plan de la fase 5](docs/superpowers/plans/2026-12-02-fase-5-aportes-comunidad.md).
+- [Plan de las fases 0 a 3](docs/superpowers/plans/2026-11-29-rpg-resenas-fases-0-3.md), [plan de la fase 4](docs/superpowers/plans/2026-12-01-fase-4-perfiles.md) [plan de la fase 5](docs/superpowers/plans/2026-12-02-fase-5-aportes-comunidad.md) y [plan de la fase 6](docs/superpowers/plans/2026-12-04-fase-6-resena-de-la-semana.md).

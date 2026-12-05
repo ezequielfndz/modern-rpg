@@ -51,11 +51,17 @@ Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](supe
 - [x] Reglas de la comunidad (`/reglas`)
 - Detalles en [0010](decisiones/0010-aportes-y-moderacion.md).
 
-## Fase 5 bis: diseño (siguiente)
-Revisión de contraste y de pantallas chicas (375, 768, 1024 y 1440 px) antes de seguir con funciones nuevas.
+## Fase 5 bis: diseño (hecha)
+- [x] Contraste medido en claro y oscuro: todo el texto pasa 4.5:1; el borde de los campos sube para pasar 3:1
+- [x] Banda «¿Falta tu juego favorito?» en la portada
+- [x] Cabecera en dos filas en pantallas chicas, con prueba de que ninguna página se desborda a 375 px
 
-## Fase 6: reseña de la semana
-Votación semanal, una ganadora global, reseña destacada en la portada.
+## Fase 6: reseña de la semana (hecha)
+- [x] Base de datos: votos (uno por persona y semana, definitivo) y vista de ganadoras, con pgTAP
+- [x] Votar con confirmación en `/semana` y en la ficha del juego
+- [x] Reseña destacada en la portada, historial de ganadoras y marca en la ficha
+- [x] Reglas de la votación en `/reglas`
+- Detalles en [0011](decisiones/0011-resena-de-la-semana.md).
 
 ## Fase 7: insignias y personalización
 Recompensas cosméticas para el perfil.

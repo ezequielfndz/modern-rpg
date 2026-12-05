@@ -106,7 +106,7 @@ test("el panel de reportes pide iniciar sesión", async ({ page }) => {
 test("las reglas de la comunidad cargan con sus apartados", async ({ page }) => {
   await page.goto("/reglas");
   await expect(page.getByRole("heading", { name: "Reglas de la comunidad", level: 1 })).toBeVisible();
-  for (const name of ["Portadas", "Reseñas y perfiles", "Propuestas de juegos", "Reportes", "Qué pasa si no se cumplen"]) {
+  for (const name of ["Portadas", "Reseñas y perfiles", "Propuestas de juegos", "Reseña de la semana", "Reportes", "Qué pasa si no se cumplen"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
 });

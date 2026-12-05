@@ -4,7 +4,7 @@ import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 
 export const metadata: Metadata = {
   title: "Reglas de la comunidad | Modern RPG",
-  description: "Qué se puede publicar en Modern RPG: portadas, reseñas, propuestas de juegos y reportes.",
+  description: "Qué se puede publicar en Modern RPG: portadas, reseñas, propuestas de juegos, votos y reportes.",
 };
 
 const h2 = "mt-10 font-display text-2xl font-bold";
@@ -53,6 +53,26 @@ export default function RulesPage() {
           <li>Si se rechaza, vas a ver el motivo en «Mis aportes». Podés corregirlo y reenviarlo.</li>
           <li>Si el juego ya está en el sitio, no hace falta proponerlo de nuevo.</li>
           <li>Un juego propuesto puede aparecer sin reseña del editor; eso es normal.</li>
+        </ul>
+
+        <h2 className={h2}>Reseña de la semana</h2>
+        <p className={p}>
+          Cada semana, de lunes a domingo (hora de Argentina), la comunidad vota la mejor reseña escrita en esa
+          semana. Podés ver las que compiten en{" "}
+          <Link href="/semana" className="text-primary underline underline-offset-4">
+            la página de la semana
+          </Link>
+          .
+        </p>
+        <ul className={ul}>
+          <li>Hace falta sesión. Tenés un voto por semana y es definitivo: no se puede cambiar ni quitar.</li>
+          <li>No podés votar tu propia reseña.</li>
+          <li>Los votos se muestran cuando la semana cierra. Gana la reseña con más votos; si hay empate, la más antigua.</li>
+          <li>Si la reseña ganadora se borra o se retira por no cumplir las reglas, pasa a ganar la siguiente más votada.</li>
+          <li>
+            Armar cuentas de más o ponerse de acuerdo para inflar los votos no está permitido y puede terminar en la
+            suspensión de las cuentas.
+          </li>
         </ul>
 
         <h2 className={h2}>Reportes</h2>
