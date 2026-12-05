@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: SITE_URL },
     { url: `${SITE_URL}/juegos` },
     { url: `${SITE_URL}/reglas` },
+    { url: `${SITE_URL}/semana` },
   ];
 
   try {

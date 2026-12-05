@@ -5,6 +5,7 @@ import { weekStartInstant, weekStartOf } from "./week";
 
 type ReviewRow = {
   id: string;
+  user_id: string;
   body: string;
   rating: number | null;
   created_at: string;
@@ -17,6 +18,7 @@ type WinnerRow = { week_start: string; review_id: string; vote_count: number };
 function toCandidate(row: ReviewRow): Candidate {
   return {
     id: row.id,
+    user_id: row.user_id,
     body: row.body,
     rating: row.rating,
     created_at: row.created_at,
@@ -45,7 +47,7 @@ export async function listWeekCandidates(): Promise<Candidate[]> {
   const supabase = await createClient();
   const { data } = await supabase
     .from("reviews")
-    .select("id, body, rating, created_at, profiles(username), games!inner(slug, title, status)")
+    .select("id, user_id, body, rating, created_at, profiles(username), games!inner(slug, title, status)")
     .gte("created_at", weekStartInstant(weekStartOf()))
     .eq("games.status", "published")
     .order("created_at", { ascending: false });
@@ -66,7 +68,7 @@ export async function listWinners(limit = 12): Promise<Winner[]> {
 
   const { data: rows } = await supabase
     .from("reviews")
-    .select("id, body, rating, created_at, profiles(username), games(slug, title)")
+    .select("id, user_id, body, rating, created_at, profiles(username), games(slug, title)")
     .in(
       "id",
       winners.map((w) => w.review_id),

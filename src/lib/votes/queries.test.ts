@@ -35,6 +35,7 @@ function fakeSupabase(tables: Tables) {
 
 const review = (id: string, extra = {}) => ({
   id,
+  user_id: "u9",
   body: "Una reseña con más de veinte caracteres.",
   rating: 8,
   created_at: "2026-12-02T15:00:00Z",
@@ -89,6 +90,7 @@ describe("listWeekCandidates", () => {
 
     expect(c).toEqual({
       id: "r1",
+      user_id: "u9",
       body: "Una reseña con más de veinte caracteres.",
       rating: 8,
       created_at: "2026-12-02T15:00:00Z",

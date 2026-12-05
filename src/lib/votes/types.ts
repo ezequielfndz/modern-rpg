@@ -4,6 +4,7 @@ export type VoteResult = { ok: true } | { ok: false; error: string };
 // Una reseña con su autor y su juego, tal como se muestra en las listas de la semana.
 export type Candidate = {
   id: string;
+  user_id: string;
   body: string;
   rating: number | null;
   created_at: string;

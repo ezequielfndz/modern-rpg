@@ -147,3 +147,22 @@ test.describe("pantalla chica (375 px)", () => {
     await expect(cabecera.getByRole("button", { name: /tema|claro|oscuro/i })).toBeVisible();
   });
 });
+
+test("la página de la semana carga con sus dos apartados", async ({ page }) => {
+  await page.goto("/semana");
+  await expect(page.getByRole("heading", { name: "Reseña de la semana", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Esta semana", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ganadoras anteriores", level: 2 })).toBeVisible();
+});
+
+test("el sitemap lista la página de la semana", async ({ request }) => {
+  const sitemap = await request.get("/sitemap.xml");
+  expect(await sitemap.text()).toContain("/semana");
+});
+
+test("la portada invita a proponer un juego", async ({ page }) => {
+  await page.goto("/");
+  const banda = page.getByRole("region", { name: "¿Falta tu juego favorito?" });
+  await expect(banda).toBeVisible();
+  await expect(banda.getByRole("link", { name: "Proponer un juego" })).toHaveAttribute("href", "/aportes/nuevo");
+});
