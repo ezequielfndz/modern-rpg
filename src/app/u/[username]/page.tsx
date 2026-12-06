@@ -6,8 +6,12 @@ import { Suspense } from "react";
 import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { FavoritesGrid } from "@/components/profiles/favorites-grid";
 import { ProfileHeader } from "@/components/profiles/profile-header";
+import { BadgeShelf } from "@/components/badges/badge-shelf";
 import { ProfileReviews } from "@/components/profiles/profile-reviews";
 import { getCurrentUser } from "@/lib/auth/session";
+import { awardBadges, getCosmetics, listBadgeCatalog, listUserBadges } from "@/lib/badges/queries";
+import { pickFeatured } from "@/lib/badges/featured";
+import { isBackgroundId } from "@/lib/badges/backgrounds";
 import { getProfileByUsername, listFavorites, listProfileReviews } from "@/lib/profiles/queries";
 
 export async function generateMetadata({ params }: PageProps<"/u/[username]">): Promise<Metadata> {
@@ -45,15 +49,27 @@ async function ProfileContent({ params }: { params: PageProps<"/u/[username]">["
   const profile = await getProfileByUsername(username);
   if (!profile) notFound();
 
-  const [user, favorites, reviews] = await Promise.all([
+  // Primero se reparten las insignias que correspondan (repetible, nunca rompe la página) y después se lee.
+  await awardBadges();
+  const [user, favorites, reviews, catalog, earned, cosmetics] = await Promise.all([
     getCurrentUser(),
     listFavorites(profile.id),
     listProfileReviews(profile.id),
+    listBadgeCatalog(),
+    listUserBadges(profile.id),
+    getCosmetics(profile.id),
   ]);
+  const featured = pickFeatured(catalog, earned, cosmetics.featured_badge);
 
   return (
     <div className="mt-6">
-      <ProfileHeader profile={profile} editHref={user?.id === profile.id ? "/perfil" : undefined} />
+      <ProfileHeader
+        profile={profile}
+        editHref={user?.id === profile.id ? "/perfil" : undefined}
+        badge={featured}
+        background={isBackgroundId(cosmetics.background) ? cosmetics.background : undefined}
+      />
+      <BadgeShelf catalog={catalog} earned={earned} />
       <FavoritesGrid favorites={favorites} />
       <ProfileReviews reviews={reviews} />
     </div>

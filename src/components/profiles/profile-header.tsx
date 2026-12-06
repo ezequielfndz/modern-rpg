@@ -1,5 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BadgeChip } from "@/components/badges/badge-chip";
+import { backgroundStyle } from "@/lib/badges/background-styles";
+import type { BackgroundId } from "@/lib/badges/backgrounds";
+import type { Badge } from "@/lib/badges/types";
 import type { PublicProfile } from "@/lib/profiles/types";
 
 // Cabecera del perfil público. Todos los textos de la persona (nombre, descripción,
@@ -7,10 +11,15 @@ import type { PublicProfile } from "@/lib/profiles/types";
 export function ProfileHeader({
   profile,
   editHref,
+  badge,
+  background,
 }: {
   profile: PublicProfile;
   // Solo se pasa cuando quien mira es la dueña o el dueño del perfil.
   editHref?: string;
+  // Insignia destacada al lado del nombre y fondo elegido (opcionales).
+  badge?: Badge | null;
+  background?: BackgroundId;
 }) {
   const name = profile.display_name ?? `@${profile.username}`;
   const memberSince = new Date(profile.created_at).toLocaleDateString("es-AR", {
@@ -20,7 +29,11 @@ export function ProfileHeader({
   });
 
   return (
-    <header className="glass flex flex-col gap-6 rounded-xl p-6 sm:flex-row sm:items-start">
+    <header
+      data-profile-bg={background && backgroundStyle(background) ? background : undefined}
+      style={background ? backgroundStyle(background) : undefined}
+      className="glass flex flex-col gap-6 rounded-xl p-6 sm:flex-row sm:items-start"
+    >
       {profile.avatar_url ? (
         <Image
           src={profile.avatar_url}
@@ -39,7 +52,10 @@ export function ProfileHeader({
       )}
 
       <div className="min-w-0 flex-1">
-        <h1 className="font-display text-3xl font-bold text-balance sm:text-4xl">{name}</h1>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h1 className="font-display text-3xl font-bold text-balance sm:text-4xl">{name}</h1>
+          {badge && <BadgeChip badge={badge} idPrefix="cabecera" />}
+        </div>
         <p className="mt-1 text-muted-foreground">
           {profile.display_name && <>@{profile.username} · </>}
           Miembro desde {memberSince}

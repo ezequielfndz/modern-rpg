@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { CandidateList } from "@/components/votes/candidate-list";
 import { WinnerHistory } from "@/components/votes/winner-history";
 import { getCurrentUser } from "@/lib/auth/session";
+import { awardBadges } from "@/lib/badges/queries";
 import { getMyVote, listWeekCandidates, listWinners } from "@/lib/votes/queries";
 
 export const metadata: Metadata = {
@@ -29,6 +30,8 @@ export default function WeekPage() {
 
 async function WeekContent() {
   await connection();
+  // Las insignias de reseña de la semana se reparten al abrir esta página (repetible, nunca rompe).
+  await awardBadges();
   const user = await getCurrentUser();
   const [candidates, myVote, winners] = await Promise.all([listWeekCandidates(), getMyVote(), listWinners(12)]);
 

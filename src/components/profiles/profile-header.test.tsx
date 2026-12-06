@@ -17,6 +17,7 @@ vi.mock("next/link", () => ({
 
 import { ProfileHeader } from "./profile-header";
 import type { PublicProfile } from "@/lib/profiles/types";
+import type { Badge } from "@/lib/badges/types";
 
 function profile(over: Partial<PublicProfile> = {}): PublicProfile {
   return {
@@ -97,5 +98,40 @@ describe("ProfileHeader", () => {
     expect(html).not.toContain("<b>Mal");
     expect(html).not.toContain("<i>Mal");
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+  });
+});
+
+const pionero: Badge = {
+  slug: "pionero",
+  name: "Pionero",
+  description: "Tu cuenta es anterior al 1 de enero de 2027.",
+  background: "pergamino_dorado",
+  sort: 7,
+  manual: false,
+};
+
+describe("ProfileHeader con insignia y fondo", () => {
+  it("muestra la insignia destacada al lado del nombre, dentro de la misma fila", () => {
+    const html = renderToStaticMarkup(<ProfileHeader profile={profile()} badge={pionero} />);
+
+    expect(html).toMatch(/<h1[^>]*>Ezequiel F\.<\/h1>\s*<span[^>]*class="group/);
+    expect(html).toContain("Pionero");
+    expect(html).toContain('role="tooltip"');
+  });
+
+  it("sin insignia no dibuja nada extra", () => {
+    const html = renderToStaticMarkup(<ProfileHeader profile={profile()} />);
+
+    expect(html).not.toContain('role="tooltip"');
+    expect(html).not.toContain("data-profile-bg");
+  });
+
+  it("aplica el fondo elegido y no decora con el estándar", () => {
+    const aurora = renderToStaticMarkup(<ProfileHeader profile={profile()} background="aurora" />);
+    const standard = renderToStaticMarkup(<ProfileHeader profile={profile()} background="pergamino" />);
+
+    expect(aurora).toContain('data-profile-bg="aurora"');
+    expect(aurora).toContain("background-image");
+    expect(standard).not.toContain("background-image");
   });
 });
