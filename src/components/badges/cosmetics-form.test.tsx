@@ -29,7 +29,7 @@ describe("CosmeticsForm", () => {
 
   it("solo ofrece para destacar las insignias ganadas, más la opción automática", () => {
     const html = renderToStaticMarkup(<CosmeticsForm catalog={catalog} earned={["pionero"]} current={none} />);
-    const select = /<select id="cosmetics-badge".*?<\/select>/s.exec(html)?.[0] ?? "";
+    const select = /<select id="cosmetics-badge"[\s\S]*?<\/select>/.exec(html)?.[0] ?? "";
 
     expect(select).toContain("Automática");
     expect(select).toContain(">Pionero<");
@@ -39,7 +39,7 @@ describe("CosmeticsForm", () => {
 
   it("sin insignias ganadas deshabilita el selector y lo explica", () => {
     const html = renderToStaticMarkup(<CosmeticsForm catalog={catalog} earned={[]} current={none} />);
-    const select = /<select id="cosmetics-badge".*?<\/select>/s.exec(html)?.[0] ?? "";
+    const select = /<select id="cosmetics-badge"[\s\S]*?<\/select>/.exec(html)?.[0] ?? "";
 
     expect(select).toContain("disabled");
     expect(html).toContain("Todavía no ganaste ninguna insignia");
@@ -47,7 +47,7 @@ describe("CosmeticsForm", () => {
 
   it("los fondos de insignias que no ganaste aparecen bloqueados y dicen cuál falta", () => {
     const html = renderToStaticMarkup(<CosmeticsForm catalog={catalog} earned={["pionero"]} current={none} />);
-    const select = /<select id="cosmetics-background".*?<\/select>/s.exec(html)?.[0] ?? "";
+    const select = /<select id="cosmetics-background"[\s\S]*?<\/select>/.exec(html)?.[0] ?? "";
 
     expect(select).toMatch(/<option value="brasas" disabled="">[^<]*Primera reseña/);
     expect(select).toMatch(/<option value="plano" disabled="">[^<]*Beta tester/);
