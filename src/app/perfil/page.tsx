@@ -4,9 +4,11 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
+import { CosmeticsForm } from "@/components/badges/cosmetics-form";
 import { FavoritesForm } from "@/components/profiles/favorites-form";
 import { ProfileForm } from "@/components/profiles/profile-form";
 import { getCurrentUser } from "@/lib/auth/session";
+import { awardBadges, getCosmetics, listBadgeCatalog, listUserBadges } from "@/lib/badges/queries";
 import { listGames } from "@/lib/games/queries";
 import { getProfileById, listFavorites } from "@/lib/profiles/queries";
 import type { CategoryId } from "@/lib/profiles/categories";
@@ -42,7 +44,15 @@ async function ProfileEditor() {
     );
   }
 
-  const [favorites, games] = await Promise.all([listFavorites(profile.id), listGames()]);
+  // Se reparten las insignias que correspondan antes de leerlas (repetible, nunca rompe la página).
+  await awardBadges();
+  const [favorites, games, catalog, earned, cosmetics] = await Promise.all([
+    listFavorites(profile.id),
+    listGames(),
+    listBadgeCatalog(),
+    listUserBadges(profile.id),
+    getCosmetics(profile.id),
+  ]);
 
   // listFavorites devuelve el juego por slug; el selector trabaja con ids.
   const current: Partial<Record<CategoryId, string>> = {};
@@ -71,6 +81,14 @@ async function ProfileEditor() {
       <p className="mt-2 text-muted-foreground">Elegí un juego por categoría. Se guarda al elegir.</p>
       <div className="mt-4">
         <FavoritesForm games={games.map((g) => ({ id: g.id, title: g.title }))} current={current} />
+      </div>
+
+      <h2 className="mt-10 font-display text-2xl font-bold">Insignias y fondo</h2>
+      <p className="mt-2 text-muted-foreground">
+        Elegí qué insignia se muestra al lado de tu nombre y el fondo de tu perfil. Se guarda al elegir.
+      </p>
+      <div className="mt-4">
+        <CosmeticsForm catalog={catalog} earned={earned.map((e) => e.badge_slug)} current={cosmetics} />
       </div>
     </>
   );
