@@ -75,6 +75,27 @@ export default function RulesPage() {
           </li>
         </ul>
 
+        <h2 className={h2}>Insignias y fondos</h2>
+        <p className={p}>
+          Las insignias son un reconocimiento: no dan ninguna ventaja ni más peso en las votaciones. Se ven en tu
+          perfil, con una descripción al pasar el cursor, y cada una desbloquea un fondo para la cabecera.
+        </p>
+        <ul className={ul}>
+          <li>Se ganan solas al cumplir lo que pide cada una, y todas se ven en tu perfil como ganadas o bloqueadas.</li>
+          <li>Una insignia ganada se conserva aunque después borres la reseña con la que la conseguiste.</li>
+          <li>
+            Podés elegir cuál se muestra al lado de tu nombre y qué fondo usar desde{" "}
+            <Link href="/perfil" className="text-primary underline underline-offset-4">
+              tu perfil
+            </Link>
+            . Solo se puede elegir lo que ya desbloqueaste.
+          </li>
+          <li>
+            Algunas, como «Beta tester», las entrega el equipo a mano. Si una se entregó por error o se consiguió con
+            cuentas falsas o votos arreglados, se puede quitar.
+          </li>
+        </ul>
+
         <h2 className={h2}>Reportes</h2>
         <p className={p}>
           Si ves un juego o una reseña que no cumple estas reglas, usá el botón «Reportar». Elegí un motivo (ilegal,

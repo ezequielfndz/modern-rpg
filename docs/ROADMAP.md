@@ -68,8 +68,13 @@ Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](supe
 - [ ] Registro con email: por evaluar (enlace por email o contraseña, correo propio, captcha y condiciones para votar)
 - Detalles en [0012](decisiones/0012-acceso-con-google.md).
 
-## Fase 7: insignias y personalización
-Recompensas cosméticas para el perfil.
+## Fase 7: insignias y personalización (hecha)
+- [x] Base de datos: catálogo, insignias ganadas y elecciones del perfil, con reglas en triggers y pgTAP (`award_badges()` repetible)
+- [x] Ocho insignias: Primera reseña, Cronista, Cartografía, Cuatro estrellas, Reseña de la semana, Leyenda semanal, Pionero y Beta tester (manual, ver [guía](guias/insignias-manuales.md))
+- [x] Perfil público: insignia destacada al lado del nombre con descripción al pasar el cursor, y estantería de ganadas y bloqueadas
+- [x] Nueve fondos para la cabecera, con prueba de contraste (4.5:1) en claro y oscuro
+- [x] Elegir insignia destacada y fondo desde `/perfil`
+- Detalles en [0013](decisiones/0013-insignias-y-fondos.md).
 
 ## Fase 8: discusiones y sugerencias
 Hilos con moderación y reportes.
