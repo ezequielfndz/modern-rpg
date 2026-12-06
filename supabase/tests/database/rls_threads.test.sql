@@ -1,7 +1,7 @@
 -- Pruebas de hilos (discusiones y sugerencias) y respuestas. Se corren con: npx supabase test db
 
 begin;
-select plan(63);
+select plan(67);
 
 -- Ayudantes: ejecutan una sentencia con el rol y el usuario indicados.
 -- run_as devuelve 'ok' o el código de error (42501 = permiso denegado, 23514 = no cumple una regla de la tabla;
@@ -156,9 +156,9 @@ select is(pg_temp.count_as('authenticated', 'a0000000-0000-0000-0000-00000000000
 update public.threads set hidden = false where id = 'e0000000-0000-0000-0000-0000000000a3';
 
 -- Moderación. Quien no es administrador no cambia nada (la política de filas no le deja ver filas para actualizar).
-select pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000001', $$update public.threads set closed = true where id = 'e0000000-0000-0000-0000-000000000001'$$);
+select is(pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000001', $$update public.threads set closed = true where id = 'e0000000-0000-0000-0000-000000000001'$$), 'ok', 'the_attempt_to_close_is_ignored');
 select is((select closed from public.threads where id = 'e0000000-0000-0000-0000-000000000001'), false, 'a_regular_person_cannot_close_a_thread');
-select pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000001', $$update public.threads set hidden = true where id = 'e0000000-0000-0000-0000-000000000001'$$);
+select is(pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000001', $$update public.threads set hidden = true where id = 'e0000000-0000-0000-0000-000000000001'$$), 'ok', 'the_attempt_to_hide_is_ignored');
 select is((select hidden from public.threads where id = 'e0000000-0000-0000-0000-000000000001'), false, 'a_regular_person_cannot_hide_a_thread');
 select is(pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000001', $$update public.threads set title = 'Cambiado' where id = 'e0000000-0000-0000-0000-000000000001'$$), '42501', 'nobody_edits_a_thread_through_the_client');
 select is(pg_temp.run_as('authenticated', 'a0000000-0000-0000-0000-000000000001', $$update public.threads set closed = true where id = 'e0000000-0000-0000-0000-000000000001'$$), 'ok', 'admin_can_close_a_thread');
@@ -166,10 +166,10 @@ select is((select closed from public.threads where id = 'e0000000-0000-0000-0000
 select is(pg_temp.run_as('authenticated', 'a0000000-0000-0000-0000-000000000001', $$update public.threads set closed = false where id = 'e0000000-0000-0000-0000-000000000001'$$), 'ok', 'admin_can_reopen_a_thread');
 select is(pg_temp.run_as('authenticated', 'a0000000-0000-0000-0000-000000000001', $$update public.threads set status = 'en_estudio' where id = 'e0000000-0000-0000-0000-000000000002'$$), 'ok', 'admin_can_change_a_suggestion_status');
 select is(pg_temp.run_as('authenticated', 'a0000000-0000-0000-0000-000000000001', $$update public.threads set status = 'hecha' where id = 'e0000000-0000-0000-0000-000000000001'$$), '23514', 'a_discussion_has_no_status');
-select pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000002', $$update public.threads set status = 'hecha' where id = 'e0000000-0000-0000-0000-000000000002'$$);
+select is(pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000002', $$update public.threads set status = 'hecha' where id = 'e0000000-0000-0000-0000-000000000002'$$), 'ok', 'the_attempt_to_change_the_status_is_ignored');
 select is((select status from public.threads where id = 'e0000000-0000-0000-0000-000000000002'), 'en_estudio', 'the_author_cannot_change_the_status_of_their_suggestion');
 select is(pg_temp.run_as('authenticated', 'a0000000-0000-0000-0000-000000000001', $$update public.thread_replies set hidden = true where author_id = 'b0000000-0000-0000-0000-000000000002' and body = 'Respuesta 1'$$), 'ok', 'admin_can_hide_a_reply');
-select pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000003', $$update public.thread_replies set hidden = true where body = 'Respuesta 2'$$);
+select is(pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000003', $$update public.thread_replies set hidden = true where body = 'Respuesta 2'$$), 'ok', 'the_attempt_to_hide_a_reply_is_ignored');
 select is((select hidden from public.thread_replies where body = 'Respuesta 2'), false, 'a_regular_person_cannot_hide_a_reply');
 
 -- Borrar.
