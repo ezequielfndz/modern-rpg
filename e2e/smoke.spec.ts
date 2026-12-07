@@ -122,6 +122,21 @@ test("el pie enlaza a las reglas y el sitemap las lista", async ({ page, request
   expect(await sitemap.text()).toContain("/reglas");
 });
 
+test("las discusiones cargan y se pueden filtrar por categoría", async ({ page }) => {
+  await page.goto("/discusiones");
+  await expect(page.getByRole("heading", { name: "Discusiones", level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "Preguntas" }).click();
+  await expect(page).toHaveURL(/categoria=pregunta/);
+  await expect(page.getByRole("link", { name: "Preguntas" })).toHaveAttribute("aria-current", "page");
+});
+
+test("un hilo que no existe da 404", async ({ page }) => {
+  await page.goto("/discusiones/00000000-0000-4000-8000-000000000000");
+  await expect(page.getByText(/no se encontr|not found|404/i).first()).toBeVisible();
+  await page.goto("/discusiones/no-es-un-id");
+  await expect(page.getByText(/no se encontr|not found|404/i).first()).toBeVisible();
+});
+
 test("mi perfil pide iniciar sesión y vuelve ahí", async ({ page }) => {
   await page.goto("/mi-perfil");
   await expect(page).toHaveURL(/\/login\?next=%2Fmi-perfil/);
@@ -130,7 +145,7 @@ test("mi perfil pide iniciar sesión y vuelve ahí", async ({ page }) => {
 test.describe("pantalla chica (375 px)", () => {
   test.use({ viewport: { width: 375, height: 800 } });
 
-  for (const ruta of ["/", "/juegos", "/reglas", "/login", "/privacidad", "/terminos"]) {
+  for (const ruta of ["/", "/juegos", "/reglas", "/login", "/privacidad", "/terminos", "/discusiones"]) {
     test(`${ruta} no se desborda a lo ancho`, async ({ page }) => {
       await page.goto(ruta);
       const sobra = await page.evaluate(

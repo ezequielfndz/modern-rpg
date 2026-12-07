@@ -8,6 +8,7 @@ import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { EditorScore, GameReview, ProposedBy } from "@/components/games/game-review";
 import { GameReport } from "@/components/reports/game-report";
 import { ReviewsSection } from "@/components/reviews/reviews-section";
+import { GameThreadsSection } from "@/components/threads/game-threads-section";
 import { coverUrl } from "@/lib/games/cover";
 import { gameJsonLd } from "@/lib/games/jsonld";
 import { getGameBySlug } from "@/lib/games/queries";
@@ -120,6 +121,14 @@ async function GameDetail({ params }: { params: PageProps<"/juegos/[slug]">["par
           <ReviewsSection gameId={game.id} slug={game.slug} />
         </Suspense>
       </div>
+
+      {!game.is_placeholder && (
+        <div className="md:col-span-2">
+          <Suspense fallback={<p className="text-muted-foreground">Cargando discusiones…</p>}>
+            <GameThreadsSection gameId={game.id} slug={game.slug} title={game.title} />
+          </Suspense>
+        </div>
+      )}
 
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />}
     </div>
