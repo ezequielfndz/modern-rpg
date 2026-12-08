@@ -79,4 +79,11 @@ describe("ThreadCard", () => {
     expect(html).toContain("Anónimo");
     expect(html).not.toContain("<script");
   });
+
+  it("muestra el pie que le pasan (por ejemplo el control de estado) y sin pie no agrega nada", () => {
+    const withFooter = renderToStaticMarkup(<ThreadCard thread={thread()} footer={<button>Cambiar</button>} />);
+    expect(withFooter).toContain("<button>Cambiar</button>");
+
+    expect(renderToStaticMarkup(<ThreadCard thread={thread()} />)).not.toContain("<button");
+  });
 });

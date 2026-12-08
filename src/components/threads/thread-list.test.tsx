@@ -73,4 +73,29 @@ describe("ThreadList", () => {
     expect(second).toContain('href="/discusiones"');
     expect(second).not.toContain("Siguientes");
   });
+
+  it("pide un pie por cada hilo cuando le pasan renderFooter", () => {
+    const html = renderToStaticMarkup(
+      <ThreadList
+        threads={[t("a"), t("b")]}
+        hasMore={false}
+        page={1}
+        basePath="/sugerencias"
+        filters={{}}
+        emptyMessage="x"
+        renderFooter={(thread) => <em>pie de {thread.id}</em>}
+      />,
+    );
+
+    expect(html).toContain("<em>pie de a</em>");
+    expect(html).toContain("<em>pie de b</em>");
+  });
+
+  it("sin renderFooter no hay pies", () => {
+    const html = renderToStaticMarkup(
+      <ThreadList threads={[t("a")]} hasMore={false} page={1} basePath="/sugerencias" filters={{}} emptyMessage="x" />,
+    );
+
+    expect(html).not.toContain("<em>");
+  });
 });

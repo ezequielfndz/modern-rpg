@@ -136,6 +136,29 @@ test("abrir una discusión sin sesión lleva a iniciar sesión y vuelve ahí", a
   await expect(page).toHaveURL(/\/login\?next=%2Fdiscusiones%2Fnuevo/);
 });
 
+test("las sugerencias cargan y se pueden filtrar por estado", async ({ page }) => {
+  await page.goto("/sugerencias");
+  await expect(page.getByRole("heading", { name: "Sugerencias", level: 1 })).toBeVisible();
+  const estados = page.getByRole("navigation", { name: "Estados" });
+  await estados.getByRole("link", { name: "En estudio" }).click();
+  await expect(page).toHaveURL(/estado=en_estudio/);
+  await expect(estados.getByRole("link", { name: "En estudio" })).toHaveAttribute("aria-current", "page");
+});
+
+test("enviar una sugerencia sin sesión lleva a iniciar sesión y vuelve ahí", async ({ page }) => {
+  await page.goto("/sugerencias");
+  await page.getByRole("link", { name: "Nueva sugerencia" }).click();
+  await expect(page).toHaveURL(/\/login\?next=%2Fsugerencias%2Fnuevo/);
+});
+
+test("de las discusiones se llega a las sugerencias y de vuelta", async ({ page }) => {
+  await page.goto("/discusiones");
+  await page.getByRole("link", { name: "Ver las sugerencias" }).click();
+  await expect(page).toHaveURL(/\/sugerencias$/);
+  await page.getByRole("link", { name: "Ver las discusiones" }).click();
+  await expect(page).toHaveURL(/\/discusiones$/);
+});
+
 test("un hilo que no existe da 404", async ({ page }) => {
   await page.goto("/discusiones/00000000-0000-4000-8000-000000000000");
   await expect(page.getByText(/no se encontr|not found|404/i).first()).toBeVisible();
@@ -151,7 +174,7 @@ test("mi perfil pide iniciar sesión y vuelve ahí", async ({ page }) => {
 test.describe("pantalla chica (375 px)", () => {
   test.use({ viewport: { width: 375, height: 800 } });
 
-  for (const ruta of ["/", "/juegos", "/reglas", "/login", "/privacidad", "/terminos", "/discusiones"]) {
+  for (const ruta of ["/", "/juegos", "/reglas", "/login", "/privacidad", "/terminos", "/discusiones", "/sugerencias"]) {
     test(`${ruta} no se desborda a lo ancho`, async ({ page }) => {
       await page.goto(ruta);
       const sobra = await page.evaluate(

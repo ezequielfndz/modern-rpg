@@ -4,11 +4,12 @@ import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { idSchema, replyInputSchema, threadInputSchema, type ReplyInput, type ThreadInput } from "./schema";
-import type { ActionResult, ThreadResult } from "./types";
+import { STATUSES, type ActionResult, type SuggestionStatus, type ThreadResult } from "./types";
 
 const LOGIN = "Tenés que iniciar sesión para participar.";
 const PUBLISH_ERROR = "No se pudo publicar. Intentá de nuevo.";
 const DELETE_ERROR = "No se pudo borrar. Puede que ya no exista.";
+const STATUS_ERROR = "No se pudo cambiar el estado.";
 
 // Errores que lanzan los triggers de la base (ver la migración de hilos).
 const THREAD_ERRORS: Record<string, string> = {
@@ -100,5 +101,27 @@ export async function deleteReply(id: string): Promise<ActionResult> {
   if (error || !data || data.length === 0) return { ok: false, error: DELETE_ERROR };
 
   revalidatePath("/discusiones/[id]");
+  return { ok: true };
+}
+
+// Cambia el estado de una sugerencia. Solo la administración (la base también lo exige por RLS).
+export async function setSuggestionStatus(id: string, status: SuggestionStatus): Promise<ActionResult> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: LOGIN };
+  if (user.role !== "admin") return { ok: false, error: "Solo la administración puede cambiar el estado." };
+  if (!idSchema.safeParse(id).success || !STATUSES.some((s) => s.id === status)) return { ok: false, error: STATUS_ERROR };
+
+  // Filtra por tipo: un hilo de discusión no tiene estado (lo impide también la base).
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("threads")
+    .update({ status })
+    .eq("id", id)
+    .eq("kind", "sugerencia")
+    .select("id");
+  if (error || !data || data.length === 0) return { ok: false, error: STATUS_ERROR };
+
+  revalidatePath("/sugerencias");
+  revalidatePath(`/discusiones/${id}`);
   return { ok: true };
 }

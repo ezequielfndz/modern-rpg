@@ -32,6 +32,16 @@ export default function DiscussionsPage({ searchParams }: PageProps<"/discusione
       <p className="mt-2 max-w-prose text-muted-foreground">
         Un lugar para preguntar, compartir consejos y guías, y debatir sobre videojuegos.
       </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        ¿Tenés una idea para el sitio?{" "}
+        <Link
+          href="/sugerencias"
+          className="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          Ver las sugerencias
+        </Link>
+        .
+      </p>
       <Suspense fallback={<p className="mt-6 text-muted-foreground">Cargando discusiones…</p>}>
         <Discussions searchParams={searchParams} />
       </Suspense>

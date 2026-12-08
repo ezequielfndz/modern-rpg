@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { listHref, type ListFilters } from "@/lib/threads/url";
 import type { ThreadSummary } from "@/lib/threads/types";
 import { ThreadCard } from "./thread-card";
@@ -13,6 +14,7 @@ export function ThreadList({
   basePath,
   filters,
   emptyMessage,
+  renderFooter,
 }: {
   threads: ThreadSummary[];
   hasMore: boolean;
@@ -21,6 +23,8 @@ export function ThreadList({
   // Filtros activos: se conservan al cambiar de página.
   filters: Omit<ListFilters, "page">;
   emptyMessage: string;
+  // Pie opcional de cada tarjeta (por ejemplo, el control de estado para la administración).
+  renderFooter?: (thread: ThreadSummary) => ReactNode;
 }) {
   if (threads.length === 0) return <p className="mt-4">{emptyMessage}</p>;
 
@@ -29,7 +33,7 @@ export function ThreadList({
       <ul className="mt-4 flex flex-col gap-4">
         {threads.map((thread) => (
           <li key={thread.id}>
-            <ThreadCard thread={thread} />
+            <ThreadCard thread={thread} footer={renderFooter?.(thread)} />
           </li>
         ))}
       </ul>
