@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <h1 className="font-display text-3xl font-bold">Política de privacidad</h1>
         <p className={`${p} text-muted-foreground`}>
           Modern RPG es un proyecto personal, sin fines comerciales, de Ezequiel (ezequielfndz en GitHub). Acá
-          contamos qué datos guarda y qué hace con ellos. Última actualización: 5 de diciembre de 2026.
+          contamos qué datos guarda y qué hace con ellos. Última actualización: 8 de diciembre de 2026.
         </p>
 
         <h2 className={h2}>Qué datos guardamos</h2>
@@ -32,12 +32,13 @@ export default function PrivacyPage() {
         <ul className={ul}>
           <li>Tu usuario, descripción y personajes favoritos, si los completás.</li>
           <li>Tus reseñas, puntuaciones y juegos favoritos.</li>
+          <li>Tus discusiones, sugerencias y respuestas.</li>
           <li>Los juegos y portadas que proponés, y los reportes que enviás.</li>
           <li>Tu voto semanal por la reseña de la semana.</li>
         </ul>
         <p className={p}>
-          Son públicos tu nombre, usuario, foto, descripción, personajes favoritos y reseñas. Tu email no se muestra
-          a nadie. Tus votos son privados: solo vos ves el tuyo, y cuando la semana cierra se publica la cantidad de
+          Son públicos tu nombre, usuario, foto, descripción, personajes favoritos, reseñas, discusiones, sugerencias y
+          respuestas, y los ve cualquier persona, con o sin cuenta. Tu email no se muestra a nadie. Tus votos son privados: solo vos ves el tuyo, y cuando la semana cierra se publica la cantidad de
           votos de la reseña ganadora, no quién votó.
         </p>
 
@@ -76,6 +77,8 @@ export default function PrivacyPage() {
               GitHub
             </a>
             . Lo hacemos a mano, así que puede demorar unos días.
+          
+            Si se borra tu cuenta, se borran también tus reseñas, discusiones, sugerencias y respuestas.
           </li>
           <li>
             Tenés derecho de acceso, rectificación y supresión de tus datos personales (Ley 25.326 de Protección de

@@ -106,7 +106,7 @@ test("el panel de reportes pide iniciar sesión", async ({ page }) => {
 test("las reglas de la comunidad cargan con sus apartados", async ({ page }) => {
   await page.goto("/reglas");
   await expect(page.getByRole("heading", { name: "Reglas de la comunidad", level: 1 })).toBeVisible();
-  for (const name of ["Portadas", "Reseñas y perfiles", "Propuestas de juegos", "Reseña de la semana", "Insignias y fondos", "Reportes", "Qué pasa si no se cumplen"]) {
+  for (const name of ["Portadas", "Reseñas y perfiles", "Propuestas de juegos", "Reseña de la semana", "Insignias y fondos", "Discusiones y sugerencias", "Reportes", "Qué pasa si no se cumplen"]) {
     await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
   }
 });
@@ -189,7 +189,53 @@ test.describe("pantalla chica (375 px)", () => {
     const cabecera = page.getByRole("banner");
     await expect(cabecera.getByRole("link", { name: "Modern RPG" })).toBeVisible();
     await expect(cabecera.getByRole("button", { name: /tema|claro|oscuro/i })).toBeVisible();
+    await expect(cabecera.getByRole("link", { name: "Comunidad" })).toBeVisible();
   });
+});
+
+test("la cabecera ofrece Comunidad y lleva a las discusiones", async ({ page }) => {
+  await page.goto("/");
+  const cabecera = page.getByRole("banner");
+  await expect(cabecera.getByRole("link", { name: "Comunidad" })).toHaveAttribute("href", "/discusiones");
+  await cabecera.getByRole("link", { name: "Comunidad" }).click();
+  await expect(page).toHaveURL(/\/discusiones$/);
+  await expect(page.getByRole("heading", { name: "Discusiones", level: 1 })).toBeVisible();
+});
+
+test("la portada invita a conversar con la comunidad", async ({ page }) => {
+  await page.goto("/");
+  const banda = page.getByRole("region", { name: "Conversá con la comunidad" });
+  await expect(banda).toBeVisible();
+  await expect(banda.getByRole("link", { name: "Ir a las discusiones" })).toHaveAttribute("href", "/discusiones");
+  await expect(banda.getByRole("link", { name: "Ver las sugerencias" })).toHaveAttribute("href", "/sugerencias");
+});
+
+test("el pie enlaza a discusiones y sugerencias, y el sitemap las lista", async ({ page, request }) => {
+  await page.goto("/");
+  const pie = page.getByRole("contentinfo");
+  await expect(pie.getByRole("link", { name: "Discusiones" })).toHaveAttribute("href", "/discusiones");
+  await expect(pie.getByRole("link", { name: "Sugerencias" })).toHaveAttribute("href", "/sugerencias");
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/discusiones");
+  expect(sitemap).toContain("/sugerencias");
+  expect(sitemap).not.toContain("/nuevo");
+});
+
+test("las listas de discusiones y sugerencias se pueden indexar", async ({ page }) => {
+  for (const ruta of ["/discusiones", "/sugerencias"]) {
+    await page.goto(ruta);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  }
+});
+
+test("reglas, privacidad y términos hablan de lo que se publica en las discusiones", async ({ page }) => {
+  await page.goto("/reglas");
+  await expect(page.getByText("mensajes privados").first()).toBeVisible();
+  await page.goto("/privacidad");
+  await expect(page.getByText(/discusiones, sugerencias y respuestas/i).first()).toBeVisible();
+  await page.goto("/terminos");
+  await expect(page.getByText(/discusiones, sugerencias y respuestas/i).first()).toBeVisible();
 });
 
 test("la página de la semana carga con sus dos apartados", async ({ page }) => {

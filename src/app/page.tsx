@@ -107,6 +107,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="comunidad" className="mx-auto w-full max-w-6xl px-4 pb-8">
+        <div className="glass flex flex-col gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="max-w-xl">
+            <h2 id="comunidad" className="font-display text-2xl font-bold">
+              Conversá con la comunidad
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Hacé preguntas, compartí consejos y guías o debatí sobre tus juegos favoritos. Y si
+              tenés una idea para mejorar el sitio, dejala en las sugerencias.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button asChild size="lg">
+              <Link href="/discusiones">Ir a las discusiones</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/sugerencias">Ver las sugerencias</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="invitacion" className="mx-auto w-full max-w-6xl px-4 pb-8">
         <div className="glass relative overflow-hidden rounded-2xl p-8 sm:p-12">
           <div className="hero-glow absolute inset-0 opacity-60" aria-hidden="true" />

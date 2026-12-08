@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   title: "Discusiones | Modern RPG",
   description: "Preguntas, guías y debates sobre videojuegos RPG, entre quienes pasan por Modern RPG.",
   alternates: { canonical: "/discusiones" },
-  // Hasta que la moderación esté probada, no se indexa.
-  robots: { index: false },
 };
 
 export default function DiscussionsPage({ searchParams }: PageProps<"/discusiones">) {

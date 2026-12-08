@@ -4,7 +4,8 @@ import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 
 export const metadata: Metadata = {
   title: "Reglas de la comunidad | Modern RPG",
-  description: "Qué se puede publicar en Modern RPG: portadas, reseñas, propuestas de juegos, votos y reportes.",
+  description:
+    "Qué se puede publicar en Modern RPG: portadas, reseñas, propuestas de juegos, votos, discusiones, sugerencias y reportes.",
 };
 
 const h2 = "mt-10 font-display text-2xl font-bold";
@@ -96,11 +97,52 @@ export default function RulesPage() {
           </li>
         </ul>
 
+        <h2 className={h2}>Discusiones y sugerencias</h2>
+        <p className={p}>
+          Además de reseñar, podés participar en las{" "}
+          <Link href="/discusiones" className="text-primary underline underline-offset-4">
+            discusiones
+          </Link>{" "}
+          y dejar tus ideas en las{" "}
+          <Link href="/sugerencias" className="text-primary underline underline-offset-4">
+            sugerencias
+          </Link>
+          . Hace falta sesión para publicar y responder; leer es libre.
+        </p>
+        <ul className={ul}>
+          <li>
+            <span className="font-medium">De qué se habla:</span> de videojuegos y del sitio. Preguntas, guías y
+            consejos, y debates. Las sugerencias son para ideas de mejora del sitio: una idea por sugerencia, y cada
+            una pasa por los estados Pendiente, En estudio, Hecha o Descartada. Descartada no quiere decir que fuera una
+            mala idea, solo que no entra por ahora.
+          </li>
+          <li>
+            <span className="font-medium">Spoilers:</span> si contás algo de la trama, tildá «Contiene spoilers». El
+            texto queda tapado hasta que alguien pida verlo. El título nunca lleva spoilers, porque siempre se ve.
+          </li>
+          <li>
+            <span className="font-medium">Spam:</span> nada de publicidad, de repetir el mismo mensaje ni de abrir
+            hilos de relleno. Para cuidar el sitio hay un tope por día: hasta 3 hilos y 20 respuestas por persona.
+          </li>
+          <li>
+            <span className="font-medium">Sin enlaces:</span> todo se muestra como texto plano y los enlaces no se pueden
+            clickear, así que no hace falta ponerlos. Nombrá el juego o la fuente y listo.
+          </li>
+          <li>
+            <span className="font-medium">Qué se oculta:</span> se oculta lo que ataca a otras personas, el spam, los
+            datos personales, los spoilers sin marcar y todo lo ilegal o sexual. Un contenido oculto deja de verse para
+            el resto, pero no se pierde: se puede volver a mostrar si fue un error. También se pueden cerrar hilos: se
+            siguen leyendo, pero ya no admiten respuestas.
+          </li>
+          <li>Podés borrar lo que escribiste cuando quieras.</li>
+          <li>No hay mensajes privados: todo se conversa a la vista, lo que también ayuda a cuidar la comunidad.</li>
+        </ul>
+
         <h2 className={h2}>Reportes</h2>
         <p className={p}>
-          Si ves un juego o una reseña que no cumple estas reglas, usá el botón «Reportar». Elegí un motivo (ilegal,
-          sexual o inapropiado, spam, derechos de autor u otro) y, si querés, sumá un detalle. Un administrador lo
-          revisa. Cada persona puede reportar cada contenido una vez.
+          Si ves un juego, una reseña, un hilo o una respuesta que no cumple estas reglas, usá el botón «Reportar».
+          Elegí un motivo (ilegal, sexual o inapropiado, spam, derechos de autor u otro) y, si querés, sumá un detalle.
+          Un administrador lo revisa. Cada persona puede reportar cada contenido una vez.
         </p>
 
         <h2 className={h2}>Qué pasa si no se cumplen</h2>

@@ -21,12 +21,12 @@ export default function TermsPage() {
         <h1 className="font-display text-3xl font-bold">Términos del servicio</h1>
         <p className={`${p} text-muted-foreground`}>
           Modern RPG es un sitio de reseñas de juegos hecho como proyecto personal, sin fines comerciales. Al usarlo
-          aceptás estas condiciones. Última actualización: 5 de diciembre de 2026.
+          aceptás estas condiciones. Última actualización: 8 de diciembre de 2026.
         </p>
 
         <h2 className={h2}>Tu cuenta</h2>
         <ul className={ul}>
-          <li>Podés leer todo el sitio sin cuenta. Para reseñar, votar, proponer juegos o reportar, entrás con GitHub o Google.</li>
+          <li>Podés leer todo el sitio sin cuenta. Para reseñar, votar, proponer juegos, participar en las discusiones y sugerencias o reportar, entrás con GitHub o Google.</li>
           <li>Sos responsable de lo que se haga con tu cuenta. Una persona, una cuenta.</li>
           <li>Podés dejar de usar el sitio cuando quieras y pedir que se borre tu cuenta (ver la <Link href="/privacidad" className={link}>política de privacidad</Link>).</li>
         </ul>
@@ -35,19 +35,21 @@ export default function TermsPage() {
         <ul className={ul}>
           <li>Lo que escribís o subís sigue siendo tuyo. Nos das permiso para mostrarlo en el sitio mientras esté publicado.</li>
           <li>Tenés que tener derecho a usar lo que publicás, en especial las portadas.</li>
+          <li>Tus discusiones, sugerencias y respuestas son públicas: las puede leer cualquier persona, con o sin cuenta. No publiques datos personales tuyos ni de otras personas.</li>
+          <li>Lo que escriben otras personas lo escriben ellas: el sitio no lo revisa antes de que se vea, pero podés reportarlo.</li>
           <li>Todo tiene que cumplir las <Link href="/reglas" className={link}>reglas de la comunidad</Link>.</li>
         </ul>
 
         <h2 className={h2}>Moderación</h2>
         <p className={p}>
-          Podemos rechazar propuestas, quitar contenido y suspender cuentas que no cumplan las reglas o los términos.
+          Podemos rechazar propuestas, quitar contenido, ocultar o cerrar discusiones y respuestas, y suspender cuentas que no cumplan las reglas o los términos.
           Las decisiones de moderación se toman con criterio y pueden cambiar a medida que crece la comunidad.
         </p>
 
         <h2 className={h2}>Sin garantías</h2>
         <p className={p}>
           El sitio se ofrece tal como está, puede tener errores o dejar de funcionar sin aviso, y las opiniones de
-          reseñas y comentarios son de quienes las escriben. No nos hacemos responsables por daños derivados de usar el
+          reseñas, discusiones y respuestas son de quienes las escriben. No nos hacemos responsables por daños derivados de usar el
           sitio, salvo lo que la ley no permita excluir. Los nombres y portadas de los juegos pertenecen a sus
           respectivos dueños.
         </p>

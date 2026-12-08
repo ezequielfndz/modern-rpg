@@ -14,8 +14,6 @@ export const metadata: Metadata = {
   title: "Sugerencias | Modern RPG",
   description: "Ideas para mejorar Modern RPG, con el estado en que está cada una.",
   alternates: { canonical: "/sugerencias" },
-  // Hasta que la moderación esté probada, no se indexa.
-  robots: { index: false },
 };
 
 const LINK =

@@ -3,7 +3,10 @@ import { Suspense } from "react";
 import { AuthButton } from "@/components/auth/auth-button";
 import { ThemeToggle } from "./theme-toggle";
 
-const NAV: { href: string; label: string }[] = [{ href: "/juegos", label: "Juegos" }];
+const NAV: { href: string; label: string }[] = [
+  { href: "/juegos", label: "Juegos" },
+  { href: "/discusiones", label: "Comunidad" },
+];
 
 // En pantallas chicas la cabecera tiene dos filas: logo y tema arriba, enlaces abajo.
 // Desde md vuelve a una sola fila.
