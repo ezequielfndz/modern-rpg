@@ -1,6 +1,7 @@
 import { ReportButton } from "@/components/reports/report-button";
 import type { ThreadDetail } from "@/lib/threads/types";
 import { DeleteThreadButton } from "./delete-buttons";
+import { ModerationButtons } from "./moderation-buttons";
 
 export type Viewer = { id: string; isAdmin: boolean } | null;
 
@@ -17,6 +18,7 @@ export function ThreadActions({ thread, viewer }: { thread: ThreadDetail; viewer
     <div className="mt-3 flex flex-wrap items-center gap-2">
       {canDelete && <DeleteThreadButton id={thread.id} kind={thread.kind} />}
       {canReport && <ReportButton targetType="thread" targetId={thread.id} />}
+      {viewer.isAdmin && <ModerationButtons target={{ kind: "thread", id: thread.id, hidden: thread.hidden, closed: thread.closed }} />}
     </div>
   );
 }

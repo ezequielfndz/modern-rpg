@@ -1,3 +1,5 @@
+import type { ModerationTarget } from "@/lib/threads/types";
+
 export type ReportTargetType = "game" | "review" | "thread" | "reply";
 export type ReportReason = "ilegal" | "sexual" | "spam" | "derechos" | "otro";
 
@@ -13,5 +15,6 @@ export type OpenReport = {
   details: string | null;
   created_at: string;
   reporter: { username: string } | null;
-  target: { title: string; href: string; excerpt: string | null } | null;
+  // moderation solo viene en hilos y respuestas: es lo que la administración puede ocultar o cerrar.
+  target: { title: string; href: string; excerpt: string | null; moderation?: ModerationTarget } | null;
 };

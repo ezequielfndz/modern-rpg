@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 vi.mock("@/lib/threads/actions", () => ({ createThread: vi.fn(), createReply: vi.fn(), deleteThread: vi.fn(), deleteReply: vi.fn() }));
 vi.mock("@/lib/reports/actions", () => ({ reportContent: vi.fn() }));
+vi.mock("@/lib/threads/moderation", () => ({ setThreadHidden: vi.fn(), setThreadClosed: vi.fn(), setReplyHidden: vi.fn() }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
@@ -77,6 +78,25 @@ describe("ThreadActions", () => {
   it("el administrador puede borrarlo", () => {
     expect(renderToStaticMarkup(<ThreadActions thread={thread()} viewer={admin} />)).toContain("Borrar hilo");
   });
+
+  it("el administrador puede ocultarlo y cerrarlo; nadie más ve esos botones", () => {
+    const html = renderToStaticMarkup(<ThreadActions thread={thread()} viewer={admin} />);
+    expect(html).toContain("Ocultar hilo");
+    expect(html).toContain("Cerrar hilo");
+
+    for (const viewer of [null, own, other]) {
+      const other_html = renderToStaticMarkup(<ThreadActions thread={thread()} viewer={viewer} />);
+      expect(other_html).not.toContain("Ocultar hilo");
+      expect(other_html).not.toContain("Cerrar hilo");
+    }
+  });
+
+  it("para un hilo oculto y cerrado el administrador ve mostrarlo y reabrirlo", () => {
+    const html = renderToStaticMarkup(<ThreadActions thread={thread({ hidden: true, closed: true })} viewer={admin} />);
+
+    expect(html).toContain("Mostrar hilo");
+    expect(html).toContain("Reabrir hilo");
+  });
 });
 
 describe("ReplyList con acciones", () => {
@@ -103,5 +123,16 @@ describe("ReplyList con acciones", () => {
     const html = renderToStaticMarkup(<ReplyList replies={[reply()]} viewer={admin} />);
 
     expect(html).toContain("Borrar");
+  });
+
+  it("el administrador puede ocultar una respuesta y mostrar una oculta; el resto no ve esos botones", () => {
+    const html = renderToStaticMarkup(<ReplyList replies={[reply(), reply({ id: "r2", hidden: true })]} viewer={admin} />);
+    expect(html).toContain("Ocultar respuesta");
+    expect(html).toContain("Mostrar respuesta");
+
+    for (const viewer of [null, own, other]) {
+      const other_html = renderToStaticMarkup(<ReplyList replies={[reply()]} viewer={viewer} />);
+      expect(other_html).not.toContain("Ocultar respuesta");
+    }
   });
 });

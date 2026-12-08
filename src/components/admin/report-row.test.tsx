@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
 vi.mock("@/lib/reports/moderation", () => ({ resolveReport: vi.fn(), dismissReport: vi.fn() }));
+vi.mock("@/lib/threads/moderation", () => ({ setThreadHidden: vi.fn(), setThreadClosed: vi.fn(), setReplyHidden: vi.fn() }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
@@ -64,5 +65,71 @@ describe("ReportRow", () => {
 
     expect(html).not.toContain("<script>");
     expect(html).not.toContain("<b>y</b>");
+  });
+
+  it("un reporte de reseña o de juego no ofrece ocultar ni cerrar", () => {
+    const html = renderToStaticMarkup(<ReportRow report={report} />);
+
+    expect(html).not.toContain("Ocultar");
+    expect(html).not.toContain("Cerrar");
+  });
+
+  it("un reporte de hilo ofrece ocultar y cerrar el hilo, además de resolver o descartar", () => {
+    const thread: OpenReport = {
+      ...report,
+      target_type: "thread",
+      target_id: "t1",
+      target: {
+        title: "Hilo de @beto: Guía",
+        href: "/discusiones/t1",
+        excerpt: "Texto del hilo",
+        moderation: { kind: "thread", id: "t1", hidden: false, closed: false },
+      },
+    };
+    const html = renderToStaticMarkup(<ReportRow report={thread} />);
+
+    expect(html).toContain("Ocultar hilo");
+    expect(html).toContain("Cerrar hilo");
+    expect(html).toContain("Resuelto");
+    expect(html).toContain("Descartar");
+    expect(html).not.toContain("Oculto<");
+  });
+
+  it("si el hilo ya está oculto y cerrado lo dice en texto y ofrece revertirlo", () => {
+    const thread: OpenReport = {
+      ...report,
+      target_type: "thread",
+      target_id: "t1",
+      target: {
+        title: "Hilo de @beto: Guía",
+        href: "/discusiones/t1",
+        excerpt: "Texto del hilo",
+        moderation: { kind: "thread", id: "t1", hidden: true, closed: true },
+      },
+    };
+    const html = renderToStaticMarkup(<ReportRow report={thread} />);
+
+    expect(html).toContain("Oculto");
+    expect(html).toContain("Cerrado");
+    expect(html).toContain("Mostrar hilo");
+    expect(html).toContain("Reabrir hilo");
+  });
+
+  it("un reporte de respuesta ofrece ocultar la respuesta y no cerrar", () => {
+    const reply: OpenReport = {
+      ...report,
+      target_type: "reply",
+      target_id: "p1",
+      target: {
+        title: "Respuesta de @carla en Guía",
+        href: "/discusiones/t1#respuesta-p1",
+        excerpt: "Una respuesta",
+        moderation: { kind: "reply", id: "p1", hidden: false },
+      },
+    };
+    const html = renderToStaticMarkup(<ReportRow report={reply} />);
+
+    expect(html).toContain("Ocultar respuesta");
+    expect(html).not.toContain("Cerrar");
   });
 });

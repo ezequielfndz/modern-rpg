@@ -54,3 +54,8 @@ export type Reply = {
 
 export type ThreadResult = { ok: true; id: string } | { ok: false; error: string };
 export type ActionResult = { ok: true } | { ok: false; error: string };
+
+// Qué se modera y en qué estado está ahora (para ofrecer ocultar o mostrar, cerrar o reabrir).
+export type ModerationTarget =
+  | { kind: "thread"; id: string; hidden: boolean; closed: boolean }
+  | { kind: "reply"; id: string; hidden: boolean };

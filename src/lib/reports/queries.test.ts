@@ -107,7 +107,7 @@ describe("listOpenReports", () => {
   it("arma el reporte de un hilo con su autor, título y un extracto", async () => {
     const calls = fakeSupabase({
       reports: [{ ...base, id: "r4", target_type: "thread", target_id: "t1", reason: "spam" }],
-      threads: [{ id: "t1", title: "Guía de inicio", body: "y".repeat(400), profiles: { username: "beto" } }],
+      threads: [{ id: "t1", title: "Guía de inicio", body: "y".repeat(400), hidden: false, closed: true, profiles: { username: "beto" } }],
     });
 
     const [report] = await listOpenReports();
@@ -116,12 +116,15 @@ describe("listOpenReports", () => {
     expect(report.target?.title).toBe("Hilo de @beto: Guía de inicio");
     expect(report.target?.href).toBe("/discusiones/t1");
     expect(report.target?.excerpt?.length).toBeLessThanOrEqual(301);
+    expect(report.target?.moderation).toEqual({ kind: "thread", id: "t1", hidden: false, closed: true });
   });
 
   it("arma el reporte de una respuesta con su hilo y un enlace a la respuesta", async () => {
     const calls = fakeSupabase({
       reports: [{ ...base, id: "r5", target_type: "reply", target_id: "p1", reason: "otro" }],
-      thread_replies: [{ id: "p1", thread_id: "t1", body: "Una respuesta", profiles: { username: "carla" }, threads: { title: "Guía de inicio" } }],
+      thread_replies: [
+        { id: "p1", thread_id: "t1", body: "Una respuesta", hidden: true, profiles: { username: "carla" }, threads: { title: "Guía de inicio" } },
+      ],
     });
 
     const [report] = await listOpenReports();
@@ -131,7 +134,23 @@ describe("listOpenReports", () => {
       title: "Respuesta de @carla en Guía de inicio",
       href: "/discusiones/t1#respuesta-p1",
       excerpt: "Una respuesta",
+      moderation: { kind: "reply", id: "p1", hidden: true },
     });
+  });
+
+  it("los reportes de juegos y reseñas no llevan datos de moderación", async () => {
+    fakeSupabase({
+      reports: [
+        { ...base, id: "r8", target_type: "game", target_id: "g1", reason: "otro" },
+        { ...base, id: "r9", target_type: "review", target_id: "v1", reason: "otro" },
+      ],
+      games: [{ id: "g1", slug: "chrono", title: "Chrono Trigger" }],
+      reviews: [{ id: "v1", body: "x", profiles: { username: "beto" }, games: { slug: "chrono", title: "Chrono Trigger" } }],
+    });
+
+    const result = await listOpenReports();
+
+    expect(result.map((r) => r.target?.moderation)).toEqual([undefined, undefined]);
   });
 
   it("los reportes de hilos y respuestas cuyo contenido ya no existe quedan con target null", async () => {

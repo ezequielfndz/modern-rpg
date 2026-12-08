@@ -2,6 +2,7 @@ import { ReportButton } from "@/components/reports/report-button";
 import { formatThreadDate } from "@/lib/threads/format";
 import type { Reply } from "@/lib/threads/types";
 import { DeleteReplyButton } from "./delete-buttons";
+import { ModerationButtons } from "./moderation-buttons";
 import { SpoilerGate } from "./spoiler-gate";
 import type { Viewer } from "./thread-actions";
 import { AuthorLink } from "./thread-meta";
@@ -39,6 +40,7 @@ export function ReplyList({ replies, viewer = null }: { replies: Reply[]; viewer
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {canDelete && <DeleteReplyButton id={reply.id} />}
                 {canReport && <ReportButton targetType="reply" targetId={reply.id} />}
+                {viewer?.isAdmin && <ModerationButtons target={{ kind: "reply", id: reply.id, hidden: reply.hidden }} />}
               </div>
             )}
           </article>

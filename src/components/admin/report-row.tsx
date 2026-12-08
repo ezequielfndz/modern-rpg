@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { ModerationButtons } from "@/components/threads/moderation-buttons";
 import { Button } from "@/components/ui/button";
 import { dismissReport, resolveReport } from "@/lib/reports/moderation";
 import { reasonLabel } from "@/lib/reports/reasons";
@@ -54,6 +55,19 @@ export function ReportRow({ report }: { report: OpenReport }) {
               <p className="mt-2 whitespace-pre-line rounded-md border border-border p-3 text-sm">
                 {report.target.excerpt}
               </p>
+            )}
+            {report.target.moderation && (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {report.target.moderation.hidden && (
+                  <span className="rounded-md border border-destructive px-2 py-0.5 text-xs text-destructive">
+                    {report.target.moderation.kind === "thread" ? "Oculto" : "Oculta"}
+                  </span>
+                )}
+                {report.target.moderation.kind === "thread" && report.target.moderation.closed && (
+                  <span className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground">Cerrado</span>
+                )}
+                <ModerationButtons target={report.target.moderation} />
+              </div>
             )}
           </>
         ) : (

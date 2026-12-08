@@ -11,11 +11,12 @@ type ReviewRow = {
   games: { slug: string; title: string } | null;
 };
 
-type ThreadRow = { id: string; title: string; body: string; profiles: { username: string } | null };
+type ThreadRow = { id: string; title: string; body: string; hidden: boolean; closed: boolean; profiles: { username: string } | null };
 type ReplyRow = {
   id: string;
   thread_id: string;
   body: string;
+  hidden: boolean;
   profiles: { username: string } | null;
   threads: { title: string } | null;
 };
@@ -59,7 +60,7 @@ export async function listOpenReports(): Promise<OpenReport[]> {
 
   const threads = new Map<string, ThreadRow>();
   if (threadIds.length > 0) {
-    const { data: rows } = await supabase.from("threads").select("id, title, body, profiles(username)").in("id", threadIds);
+    const { data: rows } = await supabase.from("threads").select("id, title, body, hidden, closed, profiles(username)").in("id", threadIds);
     for (const t of (rows ?? []) as unknown as ThreadRow[]) threads.set(t.id, t);
   }
 
@@ -67,7 +68,7 @@ export async function listOpenReports(): Promise<OpenReport[]> {
   if (replyIds.length > 0) {
     const { data: rows } = await supabase
       .from("thread_replies")
-      .select("id, thread_id, body, profiles(username), threads(title)")
+      .select("id, thread_id, body, hidden, profiles(username), threads(title)")
       .in("id", replyIds);
     for (const r of (rows ?? []) as unknown as ReplyRow[]) replies.set(r.id, r);
   }
@@ -84,7 +85,12 @@ export async function listOpenReports(): Promise<OpenReport[]> {
       if (!t) return { ...report, target: null };
       return {
         ...report,
-        target: { title: `Hilo de ${whoOf(t.profiles)}: ${t.title}`, href: `/discusiones/${t.id}`, excerpt: excerptOf(t.body) },
+        target: {
+          title: `Hilo de ${whoOf(t.profiles)}: ${t.title}`,
+          href: `/discusiones/${t.id}`,
+          excerpt: excerptOf(t.body),
+          moderation: { kind: "thread", id: t.id, hidden: t.hidden, closed: t.closed },
+        },
       };
     }
     if (report.target_type === "reply") {
@@ -96,6 +102,7 @@ export async function listOpenReports(): Promise<OpenReport[]> {
           title: `Respuesta de ${whoOf(p.profiles)} en ${p.threads?.title ?? "un hilo"}`,
           href: `/discusiones/${p.thread_id}#respuesta-${p.id}`,
           excerpt: excerptOf(p.body),
+          moderation: { kind: "reply", id: p.id, hidden: p.hidden },
         },
       };
     }
