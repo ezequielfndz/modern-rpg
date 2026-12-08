@@ -1,7 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { GameThreads } from "./game-threads";
-import type { ThreadSummary } from "@/lib/threads/types";
 
 // Enlace simple: así la prueba no depende del enrutador de Next.
 vi.mock("next/link", () => ({
@@ -12,6 +10,8 @@ vi.mock("next/link", () => ({
   ),
 }));
 
+import { GameThreads } from "./game-threads";
+import type { ThreadSummary } from "@/lib/threads/types";
 
 const t = (id: string): ThreadSummary => ({
   id,
@@ -30,19 +30,22 @@ const t = (id: string): ThreadSummary => ({
 });
 
 describe("GameThreads", () => {
-  it("sin discusiones invita a empezar y enlaza a la lista del juego", () => {
+  it("sin discusiones invita a empezar y ofrece abrir una", () => {
     const html = renderToStaticMarkup(<GameThreads threads={[]} gameSlug="elden-ring" gameTitle="Elden Ring" />);
 
     expect(html).toMatch(/<h2[^>]*>Discusiones de este juego<\/h2>/);
     expect(html).toContain("Todavía no hay discusiones de este juego");
+    expect(html).toContain('href="/discusiones/nuevo?juego=elden-ring"');
+    expect(html).toContain("Abrir una discusión");
   });
 
-  it("muestra las últimas discusiones y enlaza a todas", () => {
+  it("muestra las últimas discusiones, enlaza a todas y también ofrece abrir una", () => {
     const html = renderToStaticMarkup(<GameThreads threads={[t("a"), t("b")]} gameSlug="elden-ring" gameTitle="Elden Ring" />);
 
     expect(html).toContain("Hilo a");
     expect(html).toContain("Hilo b");
     expect(html).toContain('href="/discusiones?juego=elden-ring"');
     expect(html).toContain("Ver todas");
+    expect(html).toContain('href="/discusiones/nuevo?juego=elden-ring"');
   });
 });

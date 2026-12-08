@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import Link from "next/link";
 import { Suspense } from "react";
 import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { ThreadList } from "@/components/threads/thread-list";
@@ -19,7 +20,15 @@ export default function DiscussionsPage({ searchParams }: PageProps<"/discusione
   return (
     <section className="relative overflow-x-clip mx-auto w-full max-w-4xl px-4 py-10">
       <ArcaneBackdrop className="top-40 -right-48 w-[58rem]" />
-      <h1 className="font-display text-3xl font-bold">Discusiones</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-3xl font-bold">Discusiones</h1>
+        <Link
+          href="/discusiones/nuevo"
+          className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          Nueva discusión
+        </Link>
+      </div>
       <p className="mt-2 max-w-prose text-muted-foreground">
         Un lugar para preguntar, compartir consejos y guías, y debatir sobre videojuegos.
       </p>

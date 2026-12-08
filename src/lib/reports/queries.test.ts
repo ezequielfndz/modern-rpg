@@ -58,6 +58,8 @@ describe("listOpenReports", () => {
     expect(await listOpenReports()).toEqual([]);
     expect(calls.games).toBeUndefined();
     expect(calls.reviews).toBeUndefined();
+    expect(calls.threads).toBeUndefined();
+    expect(calls.thread_replies).toBeUndefined();
   });
 
   it("pide solo los abiertos, del más viejo al más nuevo", async () => {
@@ -100,6 +102,51 @@ describe("listOpenReports", () => {
     expect(report.target?.title).toBe("Reseña de @beto en Chrono Trigger");
     expect(report.target?.href).toBe("/juegos/chrono");
     expect(report.target?.excerpt?.length).toBeLessThanOrEqual(301);
+  });
+
+  it("arma el reporte de un hilo con su autor, título y un extracto", async () => {
+    const calls = fakeSupabase({
+      reports: [{ ...base, id: "r4", target_type: "thread", target_id: "t1", reason: "spam" }],
+      threads: [{ id: "t1", title: "Guía de inicio", body: "y".repeat(400), profiles: { username: "beto" } }],
+    });
+
+    const [report] = await listOpenReports();
+
+    expect(calls.threads.ins).toContainEqual(["id", ["t1"]]);
+    expect(report.target?.title).toBe("Hilo de @beto: Guía de inicio");
+    expect(report.target?.href).toBe("/discusiones/t1");
+    expect(report.target?.excerpt?.length).toBeLessThanOrEqual(301);
+  });
+
+  it("arma el reporte de una respuesta con su hilo y un enlace a la respuesta", async () => {
+    const calls = fakeSupabase({
+      reports: [{ ...base, id: "r5", target_type: "reply", target_id: "p1", reason: "otro" }],
+      thread_replies: [{ id: "p1", thread_id: "t1", body: "Una respuesta", profiles: { username: "carla" }, threads: { title: "Guía de inicio" } }],
+    });
+
+    const [report] = await listOpenReports();
+
+    expect(calls.thread_replies.ins).toContainEqual(["id", ["p1"]]);
+    expect(report.target).toEqual({
+      title: "Respuesta de @carla en Guía de inicio",
+      href: "/discusiones/t1#respuesta-p1",
+      excerpt: "Una respuesta",
+    });
+  });
+
+  it("los reportes de hilos y respuestas cuyo contenido ya no existe quedan con target null", async () => {
+    fakeSupabase({
+      reports: [
+        { ...base, id: "r6", target_type: "thread", target_id: "borrado", reason: "otro" },
+        { ...base, id: "r7", target_type: "reply", target_id: "borrada", reason: "otro" },
+      ],
+      threads: [],
+      thread_replies: [],
+    });
+
+    const result = await listOpenReports();
+
+    expect(result.map((r) => r.target)).toEqual([null, null]);
   });
 
   it("si el contenido ya no existe, el reporte sigue y target es null", async () => {

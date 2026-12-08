@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const reportInputSchema = z.object({
-  target_type: z.enum(["game", "review"]),
+  target_type: z.enum(["game", "review", "thread", "reply"]),
   target_id: z.guid(),
   reason: z.enum(["ilegal", "sexual", "spam", "derechos", "otro"]),
   // Vacío queda en null: la tabla no admite detalles vacíos.

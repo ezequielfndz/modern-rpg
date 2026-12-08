@@ -1,4 +1,4 @@
-export type ReportTargetType = "game" | "review";
+export type ReportTargetType = "game" | "review" | "thread" | "reply";
 export type ReportReason = "ilegal" | "sexual" | "spam" | "derechos" | "otro";
 
 // Resultado de reportContent, resolveReport y dismissReport.

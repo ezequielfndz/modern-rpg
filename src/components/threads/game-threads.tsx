@@ -10,14 +10,22 @@ export function GameThreads({ threads, gameSlug, gameTitle }: { threads: ThreadS
         <h2 id="discusiones-juego" className="font-display text-2xl font-bold">
           Discusiones de este juego
         </h2>
-        {threads.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3">
+          {threads.length > 0 && (
+            <Link
+              href={`/discusiones?juego=${gameSlug}`}
+              className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              Ver todas
+            </Link>
+          )}
           <Link
-            href={`/discusiones?juego=${gameSlug}`}
-            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            href={`/discusiones/nuevo?juego=${gameSlug}`}
+            className="inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            Ver todas
+            Abrir una discusión
           </Link>
-        )}
+        </div>
       </div>
       {threads.length === 0 ? (
         <p className="mt-3 text-muted-foreground">Todavía no hay discusiones de este juego ({gameTitle}).</p>

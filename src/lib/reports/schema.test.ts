@@ -17,8 +17,8 @@ describe("reportInputSchema", () => {
     if (r.success) expect(r.data.details).toBeNull();
   });
 
-  it("acepta los dos tipos de contenido", () => {
-    for (const target_type of ["game", "review"]) {
+  it("acepta los cuatro tipos de contenido", () => {
+    for (const target_type of ["game", "review", "thread", "reply"]) {
       expect(reportInputSchema.safeParse({ ...valid, target_type }).success).toBe(true);
     }
   });

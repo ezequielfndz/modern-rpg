@@ -11,7 +11,17 @@ type ReviewRow = {
   games: { slug: string; title: string } | null;
 };
 
+type ThreadRow = { id: string; title: string; body: string; profiles: { username: string } | null };
+type ReplyRow = {
+  id: string;
+  thread_id: string;
+  body: string;
+  profiles: { username: string } | null;
+  threads: { title: string } | null;
+};
+
 const EXCERPT = 300;
+const excerptOf = (text: string) => (text.length > EXCERPT ? `${text.slice(0, EXCERPT)}…` : text);
 
 // Los reportes abiertos, del más viejo al más nuevo, con el contenido reportado.
 export async function listOpenReports(): Promise<OpenReport[]> {
@@ -29,6 +39,8 @@ export async function listOpenReports(): Promise<OpenReport[]> {
   const idsOf = (type: string) => reports.filter((r) => r.target_type === type).map((r) => r.target_id);
   const gameIds = idsOf("game");
   const reviewIds = idsOf("review");
+  const threadIds = idsOf("thread");
+  const replyIds = idsOf("reply");
 
   const games = new Map<string, GameRow>();
   if (gameIds.length > 0) {
@@ -45,20 +57,56 @@ export async function listOpenReports(): Promise<OpenReport[]> {
     for (const r of (rows ?? []) as unknown as ReviewRow[]) reviews.set(r.id, r);
   }
 
+  const threads = new Map<string, ThreadRow>();
+  if (threadIds.length > 0) {
+    const { data: rows } = await supabase.from("threads").select("id, title, body, profiles(username)").in("id", threadIds);
+    for (const t of (rows ?? []) as unknown as ThreadRow[]) threads.set(t.id, t);
+  }
+
+  const replies = new Map<string, ReplyRow>();
+  if (replyIds.length > 0) {
+    const { data: rows } = await supabase
+      .from("thread_replies")
+      .select("id, thread_id, body, profiles(username), threads(title)")
+      .in("id", replyIds);
+    for (const r of (rows ?? []) as unknown as ReplyRow[]) replies.set(r.id, r);
+  }
+
+  const whoOf = (profile: { username: string } | null) => (profile?.username ? `@${profile.username}` : "alguien");
+
   return reports.map((report) => {
     if (report.target_type === "game") {
       const g = games.get(report.target_id);
       return { ...report, target: g ? { title: g.title, href: `/juegos/${g.slug}`, excerpt: null } : null };
     }
+    if (report.target_type === "thread") {
+      const t = threads.get(report.target_id);
+      if (!t) return { ...report, target: null };
+      return {
+        ...report,
+        target: { title: `Hilo de ${whoOf(t.profiles)}: ${t.title}`, href: `/discusiones/${t.id}`, excerpt: excerptOf(t.body) },
+      };
+    }
+    if (report.target_type === "reply") {
+      const p = replies.get(report.target_id);
+      if (!p) return { ...report, target: null };
+      return {
+        ...report,
+        target: {
+          title: `Respuesta de ${whoOf(p.profiles)} en ${p.threads?.title ?? "un hilo"}`,
+          href: `/discusiones/${p.thread_id}#respuesta-${p.id}`,
+          excerpt: excerptOf(p.body),
+        },
+      };
+    }
     const r = reviews.get(report.target_id);
     if (!r) return { ...report, target: null };
-    const who = r.profiles?.username ? `@${r.profiles.username}` : "alguien";
     return {
       ...report,
       target: {
-        title: `Reseña de ${who} en ${r.games?.title ?? "un juego"}`,
+        title: `Reseña de ${whoOf(r.profiles)} en ${r.games?.title ?? "un juego"}`,
         href: r.games ? `/juegos/${r.games.slug}` : "/juegos",
-        excerpt: r.body.length > EXCERPT ? `${r.body.slice(0, EXCERPT)}…` : r.body,
+        excerpt: excerptOf(r.body),
       },
     };
   });

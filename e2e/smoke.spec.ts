@@ -130,6 +130,12 @@ test("las discusiones cargan y se pueden filtrar por categoría", async ({ page 
   await expect(page.getByRole("link", { name: "Preguntas" })).toHaveAttribute("aria-current", "page");
 });
 
+test("abrir una discusión sin sesión lleva a iniciar sesión y vuelve ahí", async ({ page }) => {
+  await page.goto("/discusiones");
+  await page.getByRole("link", { name: "Nueva discusión" }).click();
+  await expect(page).toHaveURL(/\/login\?next=%2Fdiscusiones%2Fnuevo/);
+});
+
 test("un hilo que no existe da 404", async ({ page }) => {
   await page.goto("/discusiones/00000000-0000-4000-8000-000000000000");
   await expect(page.getByText(/no se encontr|not found|404/i).first()).toBeVisible();
