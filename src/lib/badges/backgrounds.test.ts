@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BACKGROUND_IDS, BACKGROUNDS, DEFAULT_BACKGROUND, isBackgroundId } from "./backgrounds";
 
 describe("fondos del perfil", () => {
-  it("conoce los nueve fondos, el estándar primero", () => {
+  it("conoce los diez fondos, el estándar primero", () => {
     expect(BACKGROUND_IDS).toEqual([
       "pergamino",
       "brasas",
@@ -12,6 +12,7 @@ describe("fondos del perfil", () => {
       "corona",
       "aurora",
       "pergamino_dorado",
+      "taberna",
       "plano",
     ]);
     expect(DEFAULT_BACKGROUND).toBe("pergamino");

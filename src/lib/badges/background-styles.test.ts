@@ -60,4 +60,13 @@ describe("estilos de los fondos del perfil", () => {
     }
     expect(true).toBe(true);
   });
+
+  it("la Taberna dibuja una luz cálida y vetas de madera, con dos tonos", () => {
+    const style = BACKGROUND_STYLES.taberna;
+
+    expect(style.tints).toHaveLength(2);
+    expect(typeof backgroundStyle("taberna")?.backgroundImage).toBe("string");
+    expect(backgroundStyle("taberna")?.backgroundImage).toContain("repeating-linear-gradient");
+    expect(style.maxShare).toBeLessThanOrEqual(24);
+  });
 });

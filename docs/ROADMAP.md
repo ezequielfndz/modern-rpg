@@ -76,8 +76,15 @@ Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](supe
 - [x] Elegir insignia destacada y fondo desde `/perfil`
 - Detalles en [0013](decisiones/0013-insignias-y-fondos.md).
 
-## Fase 8: discusiones y sugerencias
-Hilos con moderación y reportes.
+## Fase 8: discusiones y sugerencias (hecha)
+- [x] Base de datos: hilos, respuestas, topes por día, ocultar y cerrar, y reportes de hilos y respuestas, con pgTAP
+- [x] Discusiones (`/discusiones`) con categorías y filtros, spoilers tapados y sección en la ficha de cada juego
+- [x] Escribir, responder, borrar y reportar, con límites claros
+- [x] Sugerencias (`/sugerencias`) con estado (Pendiente, En estudio, Hecha, Descartada) que cambia la administración
+- [x] Moderación desde `/admin/reportes` y desde la página del hilo: ocultar, mostrar, cerrar y reabrir
+- [x] Invitaciones: «Comunidad» en la cabecera, banda en la portada, enlaces en el pie y el sitemap, y reglas, privacidad y términos al día
+- [x] Insignia «Voz de la comunidad» (una discusión y cinco respuestas en las de otras personas) y fondo «Taberna»
+- Detalles en [0014](decisiones/0014-discusiones-y-sugerencias.md).
 
 ## Fase 9: trivias
 Pospuesta hasta definir las reglas de puntos.

@@ -103,7 +103,7 @@ select 'b0000000-0000-0000-0000-000000000001', c, 'c0000000-0000-0000-0000-00000
 from unnest(array['historia', 'jugabilidad', 'banda_sonora']) as c;
 
 -- Catálogo y permisos.
-select is(pg_temp.count_as('anon', null, $$select count(*)::int from public.badges$$), 8, 'anyone_can_read_the_catalog');
+select is(pg_temp.count_as('anon', null, $$select count(*)::int from public.badges$$), 9, 'anyone_can_read_the_catalog');
 select is(
   pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000001', $$update public.badges set name = 'X'$$),
   '42501', 'catalog_cannot_be_edited_from_the_client'

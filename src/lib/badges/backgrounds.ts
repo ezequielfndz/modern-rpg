@@ -8,6 +8,7 @@ export const BACKGROUNDS = {
   corona: { id: "corona", label: "Corona" },
   aurora: { id: "aurora", label: "Aurora" },
   pergamino_dorado: { id: "pergamino_dorado", label: "Pergamino dorado" },
+  taberna: { id: "taberna", label: "Taberna" },
   plano: { id: "plano", label: "Plano" },
 } as const;
 

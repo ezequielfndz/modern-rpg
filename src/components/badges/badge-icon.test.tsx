@@ -11,6 +11,7 @@ const SLUGS = [
   "leyenda_semanal",
   "pionero",
   "beta_tester",
+  "voz_comunidad",
 ];
 
 describe("BadgeIcon", () => {
@@ -30,5 +31,12 @@ describe("BadgeIcon", () => {
     const html = renderToStaticMarkup(<BadgeIcon slug="nueva" />);
     expect(html).toContain("<svg");
     expect(html).toContain("<circle");
+  });
+
+  it("«Voz de la comunidad» tiene su ícono propio y no el genérico", () => {
+    const own = renderToStaticMarkup(<BadgeIcon slug="voz_comunidad" />);
+
+    expect(own).not.toBe(renderToStaticMarkup(<BadgeIcon slug="nueva" />));
+    expect(own).toContain("<path");
   });
 });

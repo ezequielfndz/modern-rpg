@@ -41,6 +41,12 @@ export const BACKGROUND_STYLES: Record<BackgroundId, Style> = {
     maxShare: 16,
     image: `linear-gradient(120deg, ${soft("#30c0a0", 16)}, transparent 45%, ${soft("#8050d0", 14)} 100%)`,
   },
+  // Luz de farol arriba a la izquierda y vetas finas de madera. maxShare: 14 de la luz + 4 de las vetas.
+  taberna: {
+    tints: ["#e0a43a", "#8a5a2b"],
+    maxShare: 18,
+    image: `radial-gradient(ellipse 60% 70% at 12% 0%, ${soft("#e0a43a", 14)}, transparent 70%), repeating-linear-gradient(0deg, ${soft("#8a5a2b", 4)} 0 2px, transparent 2px 24px)`,
+  },
   pergamino_dorado: {
     tints: ["#d9a441"],
     maxShare: 18,

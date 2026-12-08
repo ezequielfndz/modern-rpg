@@ -21,6 +21,8 @@ const PATHS: Record<string, React.ReactNode> = {
   pionero: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
   // Matraz
   beta_tester: <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8" />,
+  // Globo de diálogo
+  voz_comunidad: <path d="M4 5h16v11h-9l-4 4v-4H4ZM8 9h8M8 12.5h5" />,
 };
 
 export function BadgeIcon({ slug, className }: { slug: string; className?: string }) {
