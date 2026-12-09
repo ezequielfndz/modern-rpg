@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoginButtons } from "@/components/auth/login-buttons";
+import { loginErrorMessage } from "@/lib/auth/errors";
 
 export const metadata: Metadata = {
   title: "Iniciar sesión | Modern RPG",
@@ -31,11 +32,12 @@ async function LoginError({
   searchParams: PageProps<"/login">["searchParams"];
 }) {
   const { error } = await searchParams;
-  if (!error) return null;
+  const message = loginErrorMessage(error);
+  if (!message) return null;
 
   return (
     <p role="alert" className="mt-6 text-sm text-primary">
-      No se pudo completar el inicio de sesión. Intenta de nuevo.
+      {message}
     </p>
   );
 }
