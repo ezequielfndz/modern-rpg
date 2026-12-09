@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <body style="margin:0;padding:24px;background:#f4efe6;font-family:Arial,Helvetica,sans-serif;color:#2a2118;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #d9cdb8;border-radius:12px;">
+      <tr>
+        <td style="padding:32px 28px;">
+          <p style="margin:0 0 4px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#6b4a14;">Modern RPG</p>
+          <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#2a2118;">Elegí una contraseña nueva</h1>
+          <p style="margin:0 0 24px;font-size:16px;line-height:1.5;">Pediste restablecer tu contraseña de Modern RPG. Tocá el botón para elegir una nueva.</p>
+          <p style="margin:0 0 24px;">
+            <a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery" style="display:inline-block;padding:12px 22px;background:#6b4a14;color:#ffffff;text-decoration:none;border-radius:8px;font-size:16px;font-weight:bold;">Elegir contraseña nueva</a>
+          </p>
+          <p style="margin:0 0 8px;font-size:14px;line-height:1.5;color:#5a4d3c;">Si el botón no funciona, copiá este enlace en tu navegador:</p>
+          <p style="margin:0 0 24px;font-size:13px;line-height:1.5;word-break:break-all;color:#5a4d3c;">{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=recovery</p>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:#5a4d3c;">Si no lo pediste vos, ignorá este mensaje: tu contraseña actual sigue igual. El enlace deja de servir en poco tiempo.</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
