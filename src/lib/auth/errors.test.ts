@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { authErrorMessage, isSessionMissing, isUnconfirmed, loginErrorMessage } from "./errors";
 
 const GENERIC = "No pudimos completar la acción. Probá de nuevo.";
+const MAIL = "No pudimos enviar el mail ahora. Probá de nuevo en un rato.";
 const RATE = "Hiciste muchos intentos. Esperá un rato y probá de nuevo.";
 
 describe("authErrorMessage", () => {
@@ -40,6 +41,17 @@ describe("authErrorMessage", () => {
     expect(authErrorMessage({ name: "AuthSessionMissingError", message: "Auth session missing!" }, "reset")).toBe(
       "El enlace venció. Pedí uno nuevo.",
     );
+  });
+
+  it("si Supabase no puede enviar el mail (por ejemplo, el correo propio está mal configurado), lo dice", () => {
+    expect(authErrorMessage({ code: "unexpected_failure", message: "Error sending confirmation email" }, "register")).toBe(MAIL);
+    expect(authErrorMessage({ code: "unexpected_failure", message: "Error sending recovery email" }, "recover")).toBe(MAIL);
+    expect(authErrorMessage({ status: 500, message: "Error sending confirmation email" }, "register")).toBe(MAIL);
+  });
+
+  it("otras fallas inesperadas siguen con el mensaje genérico", () => {
+    expect(authErrorMessage({ code: "unexpected_failure", message: "Database error saving new user" }, "register")).toBe(GENERIC);
+    expect(authErrorMessage({ status: 500 }, "register")).toBe(GENERIC);
   });
 
   it("lo desconocido o ausente da el mensaje genérico, sin mostrar el texto de Supabase", () => {

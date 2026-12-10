@@ -13,7 +13,8 @@ Supabase, con su correo por defecto, solo envía a miembros de tu organización 
 1. Creá la cuenta en brevo.com con tu email.
 2. Entrá a *SMTP y API* (menú de tu cuenta) → pestaña *SMTP*. Anotá el **servidor** (`smtp-relay.brevo.com`), el **puerto** (587) y tu **login**.
 3. Generá una **clave SMTP** (*Generar una nueva clave SMTP*). Se muestra una sola vez: guardala en tu gestor de contraseñas. **No la pegues en el repo ni en el chat.**
-4. En *Remitentes, dominios e IP dedicadas → Remitentes*, agregá un remitente (tu email, con un nombre como «Modern RPG») y confirmalo con el mail que te llega.
+4. En *Remitentes, dominios e IP dedicadas → Remitentes*, agregá un remitente (tu email, con un nombre como «Modern RPG») y confirmalo con el mail que te llega. Verás avisos de DKIM y DMARC: es lo esperado sin dominio propio y no impide enviar.
+5. **Desactivá el bloqueo de IP para claves SMTP.** En *Settings → Seguridad → IP autorizadas*, en la fila **Claves SMTP**, tocá **Desactivar para claves SMTP**. Brevo bloquea por defecto las IP que no conoce y las de Supabase cambian, así que sin este paso los mails fallan con el error `525 5.7.1 Unauthorized IP address`. Tu cuenta sigue protegida por la clave SMTP: guardala bien y no la compartas.
 
 ## 2. Cargar el SMTP en Supabase
 
@@ -54,6 +55,7 @@ Supabase, con su correo por defecto, solo envía a miembros de tu organización 
 ## Si algo falla
 
 - **No llega el mail**: revisá en Supabase *Authentication → Logs* si el envío dio error, y en Brevo *Transaccional → Logs*. Un error de autenticación casi siempre es una clave SMTP mal copiada.
+- **«No pudimos enviar el mail ahora» al registrarte**: Supabase no pudo entregarle el mail a Brevo. El motivo real está en *Logs → Auth*: tildá **Auth**, abrí la fila con error y mirá **Raw JSON**, campo `error`. Los más comunes: `525 5.7.1 Unauthorized IP address` (falta el paso 5 de Brevo), `535 Authentication failed` (usuario o clave SMTP mal puestos) o un remitente que no coincide con el verificado.
 - **«Hiciste muchos intentos»**: llegaste al tope de mails por hora; esperá o subilo en *Rate Limits*.
 - **El enlace dice que venció**: pedí otro desde la pantalla de ingreso («Reenviar»).
 - **Quedó sin SMTP y querés apagarlo**: sacá la variable de Vercel y volvé a desplegar; los botones de GitHub y Google siguen andando.

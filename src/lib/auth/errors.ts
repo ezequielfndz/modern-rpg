@@ -6,6 +6,7 @@ export type AuthContext = "login" | "register" | "recover" | "reset";
 
 const GENERIC = "No pudimos completar la acción. Probá de nuevo.";
 const RATE_LIMIT = "Hiciste muchos intentos. Esperá un rato y probá de nuevo.";
+const MAIL_FAILED = "No pudimos enviar el mail ahora. Probá de nuevo en un rato.";
 const EXPIRED = "El enlace venció. Pedí uno nuevo.";
 
 const RATE_LIMIT_CODES = ["over_email_send_rate_limit", "over_request_rate_limit"];
@@ -17,6 +18,8 @@ export function authErrorMessage(error: AuthErrorLike | null | undefined, contex
   if (error.status === 429 || (code && RATE_LIMIT_CODES.includes(code))) return RATE_LIMIT;
   if (code === "invalid_credentials" && context === "login") return "Email o contraseña incorrectos.";
   if (code === "email_not_confirmed") return "Todavía no confirmaste tu email.";
+  // Supabase no pudo entregar el mail al correo propio (SMTP). Se reconoce por el mensaje, no se muestra.
+  if (/error sending .* email/i.test(error.message ?? "")) return MAIL_FAILED;
   if (code === "weak_password") return "La contraseña es muy débil. Probá con una más larga.";
   if (code === "same_password" && context === "reset") return "Elegí una contraseña distinta a la anterior.";
   if (code === "otp_expired" || isSessionMissing(error)) return EXPIRED;

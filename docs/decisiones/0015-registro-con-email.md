@@ -19,6 +19,7 @@ Restricciones que pesaron: el correo por defecto de Supabase solo envía a miemb
 - **Mismo email que otra cuenta:** Supabase vincula identidades con el mismo email verificado. No se agrega lógica propia.
 - **Se enciende con `NEXT_PUBLIC_EMAIL_LOGIN=1`**, igual que Google. Apagado, `/registro`, `/recuperar` y `/restablecer` dan 404 y `/login` queda como antes: el formulario nunca aparece antes de que el correo funcione. Es una variable de compilación; cambiarla pide un deploy nuevo.
 - **Correo propio por SMTP.** Con SMTP propio Supabase aplica un tope de 30 mails por hora (se puede subir). La guía [registro-con-email](../guias/registro-con-email.md) arma el correo con Brevo: plan gratuito y remitente sin dominio propio.
+- **Brevo bloquea por defecto las IP que no conoce**, y las de Supabase cambian, así que hay que desactivar el bloqueo para claves SMTP (la clave sigue protegiendo la cuenta). Se descubrió en la primera prueba real: error `525 5.7.1 Unauthorized IP address`. Cuando el envío falla, la pantalla dice «No pudimos enviar el mail ahora. Probá de nuevo en un rato.».
 - **Captcha: dejado para después.** Las pantallas tienen un lugar marcado para sumarlo (Turnstile o hCaptcha, que Supabase soporta en registro, ingreso y recuperación). Mientras tanto frenan los abusos la confirmación del email y el tope de mails por hora.
 
 ## Qué se descartó
