@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { EmailLoginForm } from "@/components/auth/email-login-form";
 import { LoginButtons } from "@/components/auth/login-buttons";
+import { isEmailLoginEnabled } from "@/lib/auth/email-login";
 import { loginErrorMessage } from "@/lib/auth/errors";
+import { safeNextPath } from "@/lib/auth/next-path";
 
 export const metadata: Metadata = {
   title: "Iniciar sesión | Modern RPG",
@@ -22,8 +25,30 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
       <div className="mt-8">
         <LoginButtons />
       </div>
+
+      {isEmailLoginEnabled() && (
+        <>
+          <div role="separator" className="my-6 flex items-center gap-3 text-sm text-muted-foreground">
+            <span aria-hidden="true" className="h-px flex-1 bg-border" />
+            o con tu email
+            <span aria-hidden="true" className="h-px flex-1 bg-border" />
+          </div>
+          <Suspense fallback={null}>
+            <EmailLoginSection searchParams={searchParams} />
+          </Suspense>
+        </>
+      )}
     </section>
   );
+}
+
+async function EmailLoginSection({
+  searchParams,
+}: {
+  searchParams: PageProps<"/login">["searchParams"];
+}) {
+  const { next } = await searchParams;
+  return <EmailLoginForm next={safeNextPath(typeof next === "string" ? next : undefined)} />;
 }
 
 async function LoginError({

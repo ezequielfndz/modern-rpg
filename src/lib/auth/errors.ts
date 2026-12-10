@@ -1,7 +1,7 @@
 // Traduce los errores de Supabase Auth a mensajes en español. Nunca se muestra el texto
 // original: puede revelar datos (por ejemplo, si un email existe) o salir en inglés.
 
-export type AuthErrorLike = { code?: string; message?: string; status?: number };
+export type AuthErrorLike = { code?: string; name?: string; message?: string; status?: number };
 export type AuthContext = "login" | "register" | "recover" | "reset";
 
 const GENERIC = "No pudimos completar la acción. Probá de nuevo.";
@@ -19,9 +19,14 @@ export function authErrorMessage(error: AuthErrorLike | null | undefined, contex
   if (code === "email_not_confirmed") return "Todavía no confirmaste tu email.";
   if (code === "weak_password") return "La contraseña es muy débil. Probá con una más larga.";
   if (code === "same_password" && context === "reset") return "Elegí una contraseña distinta a la anterior.";
-  if (code === "otp_expired" || code === "session_not_found") return EXPIRED;
+  if (code === "otp_expired" || isSessionMissing(error)) return EXPIRED;
 
   return GENERIC;
+}
+
+// Pasa cuando se abre /restablecer sin un enlace válido: no hay sesión de recuperación.
+export function isSessionMissing(error: AuthErrorLike | null | undefined): boolean {
+  return error?.name === "AuthSessionMissingError" || error?.code === "session_not_found";
 }
 
 export function isUnconfirmed(error: AuthErrorLike | null | undefined): boolean {

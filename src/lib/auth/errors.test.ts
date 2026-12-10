@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authErrorMessage, isUnconfirmed, loginErrorMessage } from "./errors";
+import { authErrorMessage, isSessionMissing, isUnconfirmed, loginErrorMessage } from "./errors";
 
 const GENERIC = "No pudimos completar la acción. Probá de nuevo.";
 const RATE = "Hiciste muchos intentos. Esperá un rato y probá de nuevo.";
@@ -36,6 +36,12 @@ describe("authErrorMessage", () => {
     expect(authErrorMessage({ code: "session_not_found" }, "reset")).toBe("El enlace venció. Pedí uno nuevo.");
   });
 
+  it("la sesión de recuperación que falta (AuthSessionMissingError) también pide pedir otro enlace", () => {
+    expect(authErrorMessage({ name: "AuthSessionMissingError", message: "Auth session missing!" }, "reset")).toBe(
+      "El enlace venció. Pedí uno nuevo.",
+    );
+  });
+
   it("lo desconocido o ausente da el mensaje genérico, sin mostrar el texto de Supabase", () => {
     expect(authErrorMessage(null, "login")).toBe(GENERIC);
     expect(authErrorMessage(undefined, "register")).toBe(GENERIC);
@@ -52,6 +58,15 @@ describe("isUnconfirmed", () => {
     expect(isUnconfirmed({ code: "email_not_confirmed" })).toBe(true);
     expect(isUnconfirmed({ code: "invalid_credentials" })).toBe(false);
     expect(isUnconfirmed(null)).toBe(false);
+  });
+});
+
+describe("isSessionMissing", () => {
+  it("detecta la sesión que falta, por código o por nombre", () => {
+    expect(isSessionMissing({ name: "AuthSessionMissingError" })).toBe(true);
+    expect(isSessionMissing({ code: "session_not_found" })).toBe(true);
+    expect(isSessionMissing({ code: "weak_password" })).toBe(false);
+    expect(isSessionMissing(null)).toBe(false);
   });
 });
 
