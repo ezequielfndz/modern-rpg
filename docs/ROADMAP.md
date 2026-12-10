@@ -63,10 +63,12 @@ Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](supe
 - [x] Reglas de la votación en `/reglas`
 - Detalles en [0011](decisiones/0011-resena-de-la-semana.md).
 
-## Fase 6 bis: formas de entrar (en curso)
+## Fase 6 bis: formas de entrar (hecha)
 - [x] Acceso con Google (código listo; se activa con la guía [login-con-google](guias/login-con-google.md))
-- [ ] Registro con email: por evaluar (enlace por email o contraseña, correo propio, captcha y condiciones para votar)
-- Detalles en [0012](decisiones/0012-acceso-con-google.md).
+- [x] Registro con email y contraseña: confirmación por mail, ingreso y recuperación de la contraseña (código listo; se activa con la guía [registro-con-email](guias/registro-con-email.md))
+- [ ] Captcha en los formularios (Turnstile o hCaptcha), cuando haga falta
+- [ ] Cambiar el email o la contraseña y borrar la cuenta desde `/perfil`
+- Detalles en [0012](decisiones/0012-acceso-con-google.md) y [0015](decisiones/0015-registro-con-email.md).
 
 ## Fase 7: insignias y personalización (hecha)
 - [x] Base de datos: catálogo, insignias ganadas y elecciones del perfil, con reglas en triggers y pgTAP (`award_badges()` repetible)

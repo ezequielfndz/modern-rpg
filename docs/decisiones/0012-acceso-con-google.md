@@ -13,7 +13,7 @@ Hasta ahora solo se entraba con GitHub, que mucha gente que juega RPG no tiene. 
 - **Cuentas con el mismo email** (GitHub y Google): Supabase las vincula cuando el email está verificado en ambos proveedores. No se agrega lógica propia.
 
 ## Qué se descartó
-- **Registro con email y contraseña por ahora:** pide correo propio (el de Supabase tiene un límite muy bajo), recuperación de contraseña, captcha y rever la votación semanal, porque crear cuentas falsas sería mucho más fácil. Queda como siguiente paso, tal vez con enlace por email, sin contraseña.
+- **Registro con email y contraseña por ahora** (se retomó después, ver [0015](0015-registro-con-email.md)): pide correo propio (el de Supabase tiene un límite muy bajo), recuperación de contraseña, captcha y rever la votación semanal, porque crear cuentas falsas sería mucho más fácil. Queda como siguiente paso, tal vez con enlace por email, sin contraseña.
 - **Sacar el usuario del email:** puede revelar datos personales en una dirección pública.
 
 ## Cómo se verifica

@@ -37,7 +37,16 @@ describe("Términos del servicio", () => {
     const garantias = html.slice(html.indexOf("Sin garantías"));
 
     expect(garantias).toMatch(/discusiones/i);
-    expect(html).toContain("8 de diciembre de 2026");
+    expect(html).toContain("9 de diciembre de 2026");
+  });
+
+  it("permite registrarse con email, pide uno real y confirmado, y que la contraseña se cuide", () => {
+    const cuenta = html.slice(html.indexOf("Tu cuenta"), html.indexOf("Lo que publicás"));
+
+    expect(cuenta).toMatch(/con tu email y una contraseña/i);
+    expect(cuenta).toMatch(/uno real y tuyo/i);
+    expect(cuenta).toMatch(/confirmarlo para poder entrar/i);
+    expect(cuenta).toMatch(/contraseña que no uses en otros sitios/i);
   });
 
   it("conserva los apartados de antes", () => {

@@ -21,13 +21,16 @@ export default function PrivacyPage() {
         <h1 className="font-display text-3xl font-bold">Política de privacidad</h1>
         <p className={`${p} text-muted-foreground`}>
           Modern RPG es un proyecto personal, sin fines comerciales, de Ezequiel (ezequielfndz en GitHub). Acá
-          contamos qué datos guarda y qué hace con ellos. Última actualización: 8 de diciembre de 2026.
+          contamos qué datos guarda y qué hace con ellos. Última actualización: 9 de diciembre de 2026.
         </p>
 
         <h2 className={h2}>Qué datos guardamos</h2>
         <p className={p}>
-          Para entrar usás tu cuenta de GitHub o de Google. De ahí recibimos solo tu email, tu nombre y tu foto de
-          perfil. Además guardamos lo que vos publicás en el sitio:
+          Para entrar usás tu cuenta de GitHub o de Google, o creás una con tu email y una contraseña. De GitHub o
+          Google recibimos solo tu email, tu nombre y tu foto de perfil. Si te registrás con email, guardamos ese
+          email, el nombre que quieras ponerle a tu perfil (es opcional), la fecha en que aceptaste los términos y tu
+          contraseña, que se guarda cifrada: ni nosotros ni nadie del sitio puede leerla. Además guardamos lo que vos
+          publicás en el sitio:
         </p>
         <ul className={ul}>
           <li>Tu usuario, descripción y personajes favoritos, si los completás.</li>
@@ -45,6 +48,7 @@ export default function PrivacyPage() {
         <h2 className={h2}>Para qué los usamos</h2>
         <ul className={ul}>
           <li>Para que puedas iniciar sesión y mantener tu sesión abierta.</li>
+          <li>Para enviarte los mails de confirmación de tu cuenta y de recuperación de contraseña. No te enviamos otros mails.</li>
           <li>Para mostrar tu perfil y tus reseñas en el sitio.</li>
           <li>Para moderar el contenido según las <Link href="/reglas" className={link}>reglas de la comunidad</Link>.</li>
         </ul>
@@ -58,11 +62,13 @@ export default function PrivacyPage() {
         <ul className={ul}>
           <li>Supabase: base de datos, autenticación y almacenamiento de portadas.</li>
           <li>Vercel: alojamiento del sitio.</li>
+          <li>Brevo: envío de los mails de confirmación y de recuperación de contraseña.</li>
           <li>Google y GitHub: el inicio de sesión.</li>
         </ul>
 
         <h2 className={h2}>Tus derechos</h2>
         <ul className={ul}>
+          <li>Si olvidás tu contraseña, podés elegir una nueva desde la pantalla de inicio de sesión.</li>
           <li>
             Podés cambiar tu nombre, usuario y descripción en{" "}
             <Link href="/perfil" className={link}>

@@ -21,12 +21,13 @@ export default function TermsPage() {
         <h1 className="font-display text-3xl font-bold">Términos del servicio</h1>
         <p className={`${p} text-muted-foreground`}>
           Modern RPG es un sitio de reseñas de juegos hecho como proyecto personal, sin fines comerciales. Al usarlo
-          aceptás estas condiciones. Última actualización: 8 de diciembre de 2026.
+          aceptás estas condiciones. Última actualización: 9 de diciembre de 2026.
         </p>
 
         <h2 className={h2}>Tu cuenta</h2>
         <ul className={ul}>
-          <li>Podés leer todo el sitio sin cuenta. Para reseñar, votar, proponer juegos, participar en las discusiones y sugerencias o reportar, entrás con GitHub o Google.</li>
+          <li>Podés leer todo el sitio sin cuenta. Para reseñar, votar, proponer juegos, participar en las discusiones y sugerencias o reportar, entrás con GitHub, con Google o con tu email y una contraseña.</li>
+          <li>Si te registrás con email, usá uno real y tuyo: tenés que confirmarlo para poder entrar. Elegí una contraseña que no uses en otros sitios y no la compartas.</li>
           <li>Sos responsable de lo que se haga con tu cuenta. Una persona, una cuenta.</li>
           <li>Podés dejar de usar el sitio cuando quieras y pedir que se borre tu cuenta (ver la <Link href="/privacidad" className={link}>política de privacidad</Link>).</li>
         </ul>
