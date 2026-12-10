@@ -1,4 +1,5 @@
-export const MAX_COVER_BYTES = 5 * 1024 * 1024;
+// Vercel corta los pedidos de más de 4,5 MB antes de que lleguen al código: 4 MB deja margen para el resto del formulario.
+export const MAX_COVER_BYTES = 4 * 1024 * 1024;
 
 export const COVER_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -19,13 +20,19 @@ type StorageClient = {
   };
 };
 
+// Mensaje si la imagen no sirve como portada, o null si está bien. Lo usan el navegador (al elegirla) y el servidor.
+export function coverProblem(file: { size: number; type: string }): string | null {
+  if (!(file.type in COVER_TYPES)) return "La portada debe ser JPG, PNG o WebP.";
+  if (file.size > MAX_COVER_BYTES) return "La portada no puede pesar más de 4 MB.";
+  return null;
+}
+
 // Devuelve la portada elegida (o null si no se eligió ninguna) o un mensaje de error.
 export function readCover(formData: FormData): File | null | { error: string } {
   const file = formData.get("cover");
   if (!(file instanceof File) || file.size === 0) return null;
-  if (!(file.type in COVER_TYPES)) return { error: "La portada debe ser JPG, PNG o WebP." };
-  if (file.size > MAX_COVER_BYTES) return { error: "La portada no puede pesar más de 5 MB." };
-  return file;
+  const problem = coverProblem(file);
+  return problem ? { error: problem } : file;
 }
 
 // folder: carpeta dentro del bucket (los usuarios solo pueden escribir en `users/<su id>`).

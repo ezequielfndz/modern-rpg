@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { communityGameInputSchema } from "./community-schema";
+import { COVER_TYPES, readCover } from "./cover-upload";
 import { gameInputSchema } from "./schema";
 import { slugify, uniqueSlug } from "./slug";
 import { z } from "zod";
@@ -11,12 +12,6 @@ import { z } from "zod";
 type FieldErrors = Record<string, string[]>;
 type SaveResult = { ok: true; slug: string } | { ok: false; errors: FieldErrors };
 
-const MAX_COVER_BYTES = 5 * 1024 * 1024;
-const COVER_TYPES: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
 
 // "PC, PS5" o varios campos con el mismo nombre -> ["PC", "PS5"]
 function readList(formData: FormData, name: string): string[] {
@@ -48,15 +43,6 @@ function parseGame(formData: FormData, allowCommunity = false) {
     review_body: readText(formData, "review_body"),
     rating: readText(formData, "rating"),
   }) as z.ZodSafeParseResult<GameFields>;
-}
-
-// Devuelve la portada elegida (o null si no se eligió ninguna) o un mensaje de error.
-function readCover(formData: FormData): File | null | { error: string } {
-  const file = formData.get("cover");
-  if (!(file instanceof File) || file.size === 0) return null;
-  if (!(file.type in COVER_TYPES)) return { error: "La portada debe ser JPG, PNG o WebP." };
-  if (file.size > MAX_COVER_BYTES) return { error: "La portada no puede pesar más de 5 MB." };
-  return file;
 }
 
 async function uploadCover(

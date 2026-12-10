@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Proposal, ProposalResult } from "@/lib/proposals/types";
+import { coverProblem } from "@/lib/games/cover-upload";
 
 type Props = {
   action: (formData: FormData) => Promise<ProposalResult>;
@@ -74,6 +75,16 @@ export function ProposalForm({ action, submitLabel, proposal, coverUrl = null }:
   function onCoverChange(event: React.ChangeEvent<HTMLInputElement>) {
     if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
     const file = event.target.files?.[0];
+    const problem = file ? coverProblem(file) : null;
+    if (problem) {
+      // Una imagen que no sirve nunca llega al servidor: se descarta acá y se explica el motivo.
+      event.target.value = "";
+      blobUrl.current = null;
+      setPreview(coverUrl);
+      setErrors((prev) => ({ ...prev, cover: [problem] }));
+      return;
+    }
+    setErrors((prev) => Object.fromEntries(Object.entries(prev).filter(([key]) => key !== "cover")));
     if (file) {
       blobUrl.current = URL.createObjectURL(file);
       setPreview(blobUrl.current);
@@ -136,7 +147,7 @@ export function ProposalForm({ action, submitLabel, proposal, coverUrl = null }:
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="cover">Portada (JPG, PNG o WebP, hasta 5 MB)</Label>
+        <Label htmlFor="cover">Portada (JPG, PNG o WebP, hasta 4 MB)</Label>
         <Input {...field("cover")} type="file" accept="image/jpeg,image/png,image/webp" onChange={onCoverChange} />
         {fieldError("cover")}
         {preview && (

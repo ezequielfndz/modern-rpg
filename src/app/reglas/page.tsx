@@ -31,7 +31,7 @@ export default function RulesPage() {
           <li>Imágenes sexualizadas o de tono subido.</li>
           <li>Imágenes que no tenés derecho a usar. Subí la portada oficial del juego o una propia, y confirmá en el formulario que podés usarla.</li>
         </ul>
-        <p className={p}>Formatos JPG, PNG o WebP, de hasta 5 MB.</p>
+        <p className={p}>Formatos JPG, PNG o WebP, de hasta 4 MB.</p>
 
         <h2 className={h2}>Reseñas y perfiles</h2>
         <ul className={ul}>

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { MAX_COVER_BYTES, readCover, uploadCover } from "./cover-upload";
+import { MAX_COVER_BYTES, coverProblem, readCover, uploadCover } from "./cover-upload";
 
 function formWith(file?: File) {
   const fd = new FormData();
@@ -25,12 +25,12 @@ describe("readCover", () => {
     expect(result).toEqual({ error: "La portada debe ser JPG, PNG o WebP." });
   });
 
-  it("rechaza portadas de más de 5 MB", () => {
+  it("rechaza portadas de más de 4 MB", () => {
     const big = new File([new Uint8Array(MAX_COVER_BYTES + 1)], "grande.png", { type: "image/png" });
-    expect(readCover(formWith(big))).toEqual({ error: "La portada no puede pesar más de 5 MB." });
+    expect(readCover(formWith(big))).toEqual({ error: "La portada no puede pesar más de 4 MB." });
   });
 
-  it("acepta una portada de exactamente 5 MB", () => {
+  it("acepta una portada de exactamente 4 MB", () => {
     const exact = new File([new Uint8Array(MAX_COVER_BYTES)], "justa.png", { type: "image/png" });
     expect(readCover(formWith(exact))).toBe(exact);
   });
@@ -66,5 +66,23 @@ describe("uploadCover", () => {
     const { client } = fakeStorage(true);
 
     expect(await uploadCover(client, file)).toEqual({ error: "No se pudo subir la portada." });
+  });
+});
+
+describe("coverProblem", () => {
+  it("el límite es de 4 MB, por debajo del tope de 4,5 MB de Vercel", () => {
+    expect(MAX_COVER_BYTES).toBe(4 * 1024 * 1024);
+  });
+
+  it("acepta una imagen válida y no pasada de peso", () => {
+    expect(coverProblem({ size: 1000, type: "image/png" })).toBeNull();
+    expect(coverProblem({ size: MAX_COVER_BYTES, type: "image/webp" })).toBeNull();
+  });
+
+  it("explica por qué rechaza el tipo o el peso", () => {
+    expect(coverProblem({ size: 1000, type: "image/gif" })).toBe("La portada debe ser JPG, PNG o WebP.");
+    expect(coverProblem({ size: MAX_COVER_BYTES + 1, type: "image/jpeg" })).toBe(
+      "La portada no puede pesar más de 4 MB.",
+    );
   });
 });

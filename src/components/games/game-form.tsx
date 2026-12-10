@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { GameRow, SaveResult } from "@/lib/games/types";
+import { coverProblem } from "@/lib/games/cover-upload";
 
 type Props = {
   action: (formData: FormData) => Promise<SaveResult>;
@@ -77,6 +78,16 @@ export function GameForm({ action, submitLabel, game, coverUrl = null, optionalR
   function onCoverChange(event: React.ChangeEvent<HTMLInputElement>) {
     if (blobUrl.current) URL.revokeObjectURL(blobUrl.current);
     const file = event.target.files?.[0];
+    const problem = file ? coverProblem(file) : null;
+    if (problem) {
+      // Una imagen que no sirve nunca llega al servidor: se descarta acá y se explica el motivo.
+      event.target.value = "";
+      blobUrl.current = null;
+      setPreview(coverUrl);
+      setErrors((prev) => ({ ...prev, cover: [problem] }));
+      return;
+    }
+    setErrors((prev) => Object.fromEntries(Object.entries(prev).filter(([key]) => key !== "cover")));
     if (file) {
       blobUrl.current = URL.createObjectURL(file);
       setPreview(blobUrl.current);
@@ -161,7 +172,7 @@ export function GameForm({ action, submitLabel, game, coverUrl = null, optionalR
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="cover">Portada (JPG, PNG o WebP, hasta 5 MB)</Label>
+        <Label htmlFor="cover">Portada (JPG, PNG o WebP, hasta 4 MB)</Label>
         <Input {...field("cover")} type="file" accept="image/jpeg,image/png,image/webp" onChange={onCoverChange} />
         {fieldError("cover")}
         {preview && (
