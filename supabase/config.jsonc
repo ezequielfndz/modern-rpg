@@ -270,6 +270,17 @@
       "otp_length": 6,
       // Number of seconds before the email OTP expires (defaults to 1 hour).
       "otp_expiry": 3600,
+      
+          "template": {
+      "confirmation": {
+        "subject": "Confirmá tu email en Modern RPG",
+        "content_path": "./supabase/templates/confirmacion.html",
+      },
+      "recovery": {
+        "subject": "Elegí una contraseña nueva en Modern RPG",
+        "content_path": "./supabase/templates/recuperacion.html",
+      },
+    },
 
       // Use a production-ready SMTP server
       // "smtp": {
