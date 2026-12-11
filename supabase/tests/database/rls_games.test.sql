@@ -177,8 +177,8 @@ select is(
 -- 12. Las portadas se pueden ver sin cuenta.
 select is(
   pg_temp.count_as('anon', null, $$select count(*)::int from storage.objects where bucket_id = 'covers'$$),
-  1,
-  'covers_public_read'
+  0,
+  'covers_cannot_be_listed_by_visitors'
 );
 
 -- 13. Un usuario común no puede subir portadas.

@@ -330,8 +330,8 @@ select is(
 -- 36.
 select is(
   pg_temp.count_as('anon', null, $$select count(*)::int from storage.objects where bucket_id = 'covers' and name = 'fixtures/portada.png'$$),
-  1,
-  'covers_remain_public_to_read'
+  0,
+  'covers_cannot_be_listed_by_visitors'
 );
 
 select * from finish();

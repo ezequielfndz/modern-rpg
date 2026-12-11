@@ -116,7 +116,7 @@ select is(
   pg_temp.run_as('authenticated', 'b0000000-0000-0000-0000-000000000001', $$delete from public.user_badges$$),
   '42501', 'user_badges_cannot_be_deleted_from_the_client'
 );
-select is(pg_temp.run_as('anon', null, $$select public.award_badges()$$), 'ok', 'anyone_can_run_award_badges');
+select is(pg_temp.run_as('anon', null, $$select public.award_badges()$$), '42501', 'visitors_cannot_run_award_badges');
 
 -- Otorgar (la migración ya la corrió una vez; las pruebas arrancan con una ejecución limpia).
 select public.award_badges();
