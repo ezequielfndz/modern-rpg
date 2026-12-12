@@ -88,8 +88,15 @@ Desde el 2026-11-30 el proyecto crece hacia una comunidad. Ver [el diseño](supe
 - [x] Insignia «Voz de la comunidad» (una discusión y cinco respuestas en las de otras personas) y fondo «Taberna»
 - Detalles en [0014](decisiones/0014-discusiones-y-sugerencias.md).
 
-## Fase 9: trivias
-Pospuesta hasta definir las reglas de puntos.
+## Fase 9: trivia (hecha)
+- [x] Reglas y diseño: 10 preguntas, 10 s cada una, puntos por acierto, bono de velocidad y racha, 3 partidas por día
+- [x] Base de datos: preguntas (solo admin), partidas con copia de las preguntas, resultados y rankings, con pgTAP
+- [x] Lógica del servidor: empezar, preguntar y responder, con el tiempo medido en la base
+- [x] Pantallas de juego y de resultado, con teclado (1 a 4) y reloj
+- [x] `/trivia` con modos (Mezcla o un juego) y rankings semanal e histórico
+- [x] Panel de admin para las preguntas (`/admin/trivia`): alta, edición, filtro y borrado
+- [x] 102 preguntas iniciales verificadas en la web
+- Detalles en [0017](decisiones/0017-trivia.md).
 
 ## Fase 10: pulido final
 SEO, accesibilidad, rendimiento, README final y entrada en el portafolio.

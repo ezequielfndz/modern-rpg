@@ -21,6 +21,13 @@ describe("sitemap", () => {
     expect(urls.some((url) => /\/discusiones\/./.test(url))).toBe(false);
   });
 
+  it("lista la portada de la trivia, pero no las partidas ni los resultados", async () => {
+    const urls = (await sitemap()).map((entry) => entry.url);
+
+    expect(urls.some((url) => url.endsWith("/trivia"))).toBe(true);
+    expect(urls.some((url) => url.includes("/trivia/"))).toBe(false);
+  });
+
   it("conserva las páginas de siempre y los juegos", async () => {
     const urls = (await sitemap()).map((entry) => entry.url);
 

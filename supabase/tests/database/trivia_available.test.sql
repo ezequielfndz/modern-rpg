@@ -29,6 +29,9 @@ insert into public.games (id, slug, title, studio, release_year, platforms, genr
 insert into public.games (id, slug, title, studio, release_year, platforms, genres, from_community, status, proposed_by)
 values ('c0000000-0000-0000-0000-000000000003', 'pendiente', 'Pendiente', 'E', 2021, array['PC'], array['RPG'], true, 'pending', 'b0000000-0000-0000-0000-000000000001');
 
+-- Parte de cero: la migración de preguntas iniciales ya cargó preguntas reales (se deshace al terminar).
+delete from public.trivia_questions;
+
 -- 12 generales, 10 del juego 1, 3 del juego 2, 10 de un juego sin publicar y 8 borradores del juego 2.
 insert into public.trivia_questions (game_id, body, options, correct_index, published)
 select null, 'Pregunta general ' || i, array['Correcta', 'B', 'C', 'D'], 0, true from generate_series(1, 12) i;

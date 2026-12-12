@@ -6,6 +6,7 @@ import { ThemeToggle } from "./theme-toggle";
 const NAV: { href: string; label: string }[] = [
   { href: "/juegos", label: "Juegos" },
   { href: "/discusiones", label: "Comunidad" },
+  { href: "/trivia", label: "Trivia" },
 ];
 
 // En pantallas chicas la cabecera tiene dos filas: logo y tema arriba, enlaces abajo.

@@ -104,6 +104,9 @@ insert into public.games (id, slug, title, studio, release_year, platforms, genr
   ('c0000000-0000-0000-0000-000000000002', 'juego-2', 'Dos', 'E', 2020, array['PC'], array['RPG'], 8, 'Reseña del editor.');
 
 -- 12 generales publicadas, 10 del juego 1, 3 del juego 2 y 1 borrador. La opción correcta de todas es la primera.
+-- Parte de cero: la migración de preguntas iniciales ya cargó preguntas reales (se deshace al terminar).
+delete from public.trivia_questions;
+
 insert into public.trivia_questions (game_id, body, options, correct_index, explanation, published)
 select null, 'Pregunta general ' || i, array['Correcta', 'Opción B', 'Opción C', 'Opción D'], 0, 'Explicación ' || i, true from generate_series(1, 12) i;
 insert into public.trivia_questions (game_id, body, options, correct_index, explanation, published)

@@ -18,6 +18,9 @@ export default function AdminGamesPage() {
           <Button asChild variant="outline">
             <Link href="/admin/reportes">Reportes</Link>
           </Button>
+          <Button asChild variant="outline">
+            <Link href="/admin/trivia">Trivia</Link>
+          </Button>
           <Button asChild>
             <Link href="/admin/juegos/nuevo">Agregar juego</Link>
           </Button>

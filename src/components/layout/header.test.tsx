@@ -31,4 +31,10 @@ describe("Header", () => {
     expect(html).toContain('aria-label="Principal"');
     expect(html).toMatch(/<a href="\/discusiones"[^>]*>Comunidad<\/a>/);
   });
+
+  it("ofrece «Trivia», que lleva a la portada de la trivia, dentro de la navegación principal", () => {
+    const html = renderToStaticMarkup(<Header />);
+
+    expect(html).toMatch(/<a href="\/trivia"[^>]*>Trivia<\/a>/);
+  });
 });

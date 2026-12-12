@@ -6,7 +6,7 @@ En línea: <https://modern-rpg.vercel.app>
 
 Es también una pieza de portafolio: frontend cuidado (tema oscuro y claro, estilo glass), base de datos con permisos reales (RLS) probados con pgTAP, autenticación con GitHub, Google y email, un CRUD completo y documentación del proceso.
 
-> Estado: fases 0 a 8 hechas (incluida la revisión de diseño) y el registro con email. Siguen las trivias y el pulido final. Ver el [roadmap](docs/ROADMAP.md).
+> Estado: fases 0 a 9 hechas (incluida la trivia) y el registro con email. Sigue el pulido final. Ver el [roadmap](docs/ROADMAP.md).
 
 ## Qué se puede hacer hoy
 
@@ -16,9 +16,10 @@ Es también una pieza de portafolio: frontend cuidado (tema oscuro y claro, esti
 - Votar la reseña de la semana (`/semana`): un voto por semana, definitivo.
 - Ganar insignias (Primera reseña, Cronista, Pionero, Voz de la comunidad y más), destacar una al lado del nombre y elegir el fondo del perfil desde `/perfil`.
 - Participar en las discusiones (`/discusiones`): preguntar, compartir guías y consejos y debatir, con spoilers tapados hasta que alguien los pida, y dejar ideas para el sitio en las sugerencias (`/sugerencias`), que muestran su estado.
+- Jugar a la trivia (`/trivia`): 10 preguntas de RPG con reloj, puntos por acierto, velocidad y racha, y ranking semanal e histórico.
 - Proponer un juego con su portada (`/aportes`), ver si está en revisión, publicado o rechazado (con el motivo) y corregirlo.
 - Reportar juegos, reseñas, discusiones y respuestas que no cumplan las [reglas](https://modern-rpg.vercel.app/reglas).
-- Si sos admin: aprobar o rechazar propuestas (`/admin/propuestas`), resolver reportes y ocultar o cerrar hilos (`/admin/reportes`), cambiar el estado de las sugerencias y crear, editar y borrar juegos con portada desde el panel (`/admin/juegos`).
+- Si sos admin: aprobar o rechazar propuestas (`/admin/propuestas`), resolver reportes y ocultar o cerrar hilos (`/admin/reportes`), cambiar el estado de las sugerencias, crear, editar y borrar juegos con portada desde el panel (`/admin/juegos`) y cargar las preguntas de la trivia (`/admin/trivia`).
 
 ## Stack
 
