@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { GameCard } from "@/components/games/game-card";
 import { GamesFilter } from "@/components/games/games-filter";
+import { GamesSkeleton } from "@/components/games/games-skeleton";
 import { filterGames, listGenres } from "@/lib/games/filter";
 import { listGames } from "@/lib/games/queries";
 
@@ -18,7 +19,7 @@ export default function GamesPage({ searchParams }: PageProps<"/juegos">) {
     <section className="relative overflow-x-clip mx-auto w-full max-w-6xl px-4 py-10">
       <ArcaneBackdrop className="top-40 -right-48 w-[58rem]" />
       <h1 className="font-display text-3xl font-bold">Juegos</h1>
-      <Suspense fallback={<p className="mt-6 text-muted-foreground">Cargando juegos…</p>}>
+      <Suspense fallback={<GamesSkeleton />}>
         <GamesList searchParams={searchParams} />
       </Suspense>
     </section>

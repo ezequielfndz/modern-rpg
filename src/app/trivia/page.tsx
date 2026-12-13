@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ArcaneBackdrop } from "@/components/decor/arcane-backdrop";
 import { RankingList } from "@/components/trivia/ranking-list";
 import { StartPanel } from "@/components/trivia/start-panel";
+import { TriviaSkeleton } from "@/components/trivia/trivia-skeleton";
 import { getCurrentUser } from "@/lib/auth/session";
 import { withNext } from "@/lib/auth/redirect";
 import { DAILY_RUNS, QUESTIONS_PER_RUN, TIME_LIMIT_SECONDS } from "@/lib/trivia/constants";
@@ -44,7 +45,7 @@ export default function TriviaPage() {
         </ul>
       </section>
 
-      <Suspense fallback={<p className="mt-8 text-muted-foreground">Cargando…</p>}>
+      <Suspense fallback={<TriviaSkeleton />}>
         <TriviaContent />
       </Suspense>
     </div>

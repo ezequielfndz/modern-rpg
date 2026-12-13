@@ -42,14 +42,14 @@ export function GameCard({ game }: { game: GameSummary }) {
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="text-lg font-bold leading-tight">
+        <h2 className="text-lg font-bold leading-tight">
           <Link
             href={`/juegos/${game.slug}`}
             className="outline-none after:absolute after:inset-0 focus-visible:underline"
           >
             {game.title}
           </Link>
-        </h3>
+        </h2>
         <p className="line-clamp-1 text-sm text-muted-foreground">
           {game.studio} · {game.release_year}
         </p>
