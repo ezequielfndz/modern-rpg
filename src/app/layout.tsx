@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Alegreya_Sans, Metamorphous } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { siteMetadata } from "@/lib/site-metadata";
 import "./globals.css";
 
 // Metamorphous solo existe en un peso (400); las negritas se desactivan en globals.css
@@ -19,11 +20,7 @@ const alegreya = Alegreya_Sans({
   weight: ["400", "500", "700"],
 });
 
-export const metadata: Metadata = {
-  title: "Modern RPG | Reseñas de juegos RPG",
-  description:
-    "Reseñas, guías y trivias de juegos RPG, con la opinión de la comunidad.",
-};
+export const metadata: Metadata = siteMetadata;
 
 // Fija el tema antes de pintar la página para evitar un destello de otro color.
 // Por defecto es oscuro; solo pasa a claro si la persona lo eligió.
