@@ -20,6 +20,7 @@ export function TriviaPlayer({ runId, question }: { runId: string; question: Tri
   const [nextPending, startTransition] = useTransition();
   const phaseRef = useRef(state.phase);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     phaseRef.current = state.phase;
@@ -81,6 +82,12 @@ export function TriviaPlayer({ runId, question }: { runId: string; question: Tri
     return () => window.removeEventListener("keydown", onKey);
   }, [choose]);
 
+  // Cada pregunta es un componente nuevo (key={pos}): el foco va al enunciado para que se lea la pregunta nueva
+  // y no se pierda el lugar cuando desaparece el botón "Siguiente".
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
   // Al responder, el foco pasa a "Siguiente" para seguir con el teclado.
   useEffect(() => {
     if (state.phase === "answered") nextRef.current?.focus();
@@ -105,6 +112,7 @@ export function TriviaPlayer({ runId, question }: { runId: string; question: Tri
       onNext={next}
       nextPending={nextPending}
       nextRef={nextRef}
+      headingRef={headingRef}
     />
   );
 }

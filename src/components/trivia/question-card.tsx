@@ -18,6 +18,7 @@ type Props = {
   onNext: () => void;
   nextPending?: boolean;
   nextRef?: React.Ref<HTMLButtonElement>;
+  headingRef?: React.Ref<HTMLHeadingElement>;
 };
 
 const OPTION =
@@ -31,7 +32,7 @@ const STATUS_CLASS = {
 const STATUS_TEXT = { neutral: "", chosen: "Elegida", correct: "Correcta", wrong: "Tu respuesta" } as const;
 
 // La pregunta, sus opciones y el aviso de lo que pasó. No tiene estado propio: lo maneja trivia-player.
-export function QuestionCard({ question, state, secondsLeft, onChoose, onNext, nextPending = false, nextRef }: Props) {
+export function QuestionCard({ question, state, secondsLeft, onChoose, onNext, nextPending = false, nextRef, headingRef }: Props) {
   const asking = state.phase === "asking";
   const bonusNow = liveBonus(secondsLeft);
 
@@ -52,9 +53,15 @@ export function QuestionCard({ question, state, secondsLeft, onChoose, onNext, n
         </p>
       </div>
 
-      <h1 id="pregunta" className="mt-6 font-display text-2xl font-bold leading-snug sm:text-3xl">
+      <h1
+        id="pregunta"
+        ref={headingRef}
+        tabIndex={-1}
+        className="mt-6 font-display text-2xl font-bold leading-snug focus:outline-none sm:text-3xl"
+      >
         {question.body}
       </h1>
+      {asking && <p className="sr-only">Tenés {Math.ceil(question.secondsLeft)} segundos para responder.</p>}
 
       <ul className="mt-6 grid gap-3">
         {question.options.map((option, index) => {
